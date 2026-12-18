@@ -1,0 +1,127 @@
+
+
+/* TABLE ALIGNMENT */
+.permission-table th,
+.permission-table td {
+    vertical-align: middle !important;
+}
+
+/* ROLE SELECT BLACK + FIX HEIGHT ISSUE */
+.custom-select-role {
+    border: 1px solid #000 !important;
+    color: #000 !important;
+    font-weight: 500;
+
+    height: auto !important;
+    min-height: 38px;
+    padding: 6px 10px !important;
+    line-height: 1.4 !important;
+}
+
+.custom-select-role:focus {
+    border-color: #000 !important;
+    box-shadow: none !important;
+}
+
+/* TABLE PADDING (CLEAN UI) */
+.permission-table td {
+    padding: 8px !important;
+    font-size: 13px;
+}
+
+/* =========================
+   TOGGLE SWITCH (SMALL UI)
+   ========================= */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* background */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #dcdcdc;
+    transition: .3s;
+}
+
+/* circle */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+}
+
+/* checked background */
+input:checked + .slider {
+    background-color: #000;
+}
+
+/* move circle */
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* no focus glow */
+input:focus + .slider {
+    box-shadow: none;
+}
+
+/* rounded */
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #53a92c;
+}
+
+/* Read-only switch look */
+.switch input[disabled] {
+    cursor: not-allowed;
+}
+
+/* Whole switch wrapper */
+.switch {
+    position: relative;
+    display: inline-block;
+}
+
+/* When disabled, make it feel inactive */
+.switch input[disabled] + .slider {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Hover effect remove */
+.switch input[disabled] + .slider:hover {
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Optional: tooltip feel */
+.switch[title] {
+    cursor: not-allowed;
+}

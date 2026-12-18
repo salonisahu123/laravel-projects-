@@ -1,0 +1,66 @@
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+/* vertical line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+/* each item */
+.timeline-item {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+/* dot */
+.timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: #3b82f6;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #e5e7eb;
+}
+
+/* content box */
+.timeline-content {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.timeline-content strong {
+    font-size: 14px;
+}
+
+.page-title {
+    font-weight: 600;
+}
+
+/* PROJECT HEADER */
+.project-block {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.project-title {
+    font-size: 15px;
+    font-weight: 600;   
+    color: #111827;
+    letter-spacing: 0.2px;
+}

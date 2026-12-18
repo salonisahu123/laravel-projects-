@@ -1,0 +1,49 @@
+name: Portal Status Sync
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: "Specific project ID for on-demand sync"
+        required: false
+        type: string
+
+jobs:
+  sync-portals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run portal sync
+        run: npm run sync
+        env:
+          HEAL_API_BASE_URL: ${{ secrets.HEAL_API_BASE_URL }}
+          HEAL_PORTAL_SYNC_TOKEN: ${{ secrets.HEAL_PORTAL_SYNC_TOKEN }}
+          PROJECT_ID: ${{ github.event.inputs.project_id }}
+
+      - name: Upload failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-failure-evidence-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 14

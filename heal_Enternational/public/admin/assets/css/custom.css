@@ -1,0 +1,696 @@
+table.dataTable {
+    border-collapse: collapse !important;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 8px;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+}
+
+.dataTables_wrapper .dataTables_length select {
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.dataTables_wrapper .dt-buttons button {
+    background: #53a92c !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    margin-right: 5px;
+    padding: 5px 12px;
+}
+
+.dataTables_wrapper .dt-buttons button:hover {
+    background: #4f5037 !important;
+}
+
+/* DataTable top area spacing */
+.dataTables_wrapper .dt-buttons {
+    margin-bottom: 12px;
+}
+
+.dataTables_wrapper .dataTables_filter {
+    margin-bottom: 12px;
+}
+
+/* space between top controls and table */
+.dataTables_wrapper .dataTables_length {
+    margin-bottom: 12px;
+}
+
+/* overall table top gap */
+.dataTables_wrapper {
+    padding-top: 10px;
+}
+
+/* ===== Equal-width Priority & Status badges in task table ===== */
+table#taskTable tbody tr td .badge,
+table#taskTable tbody tr td span.badge {
+    display: inline-block !important;
+    min-width: 90px !important;
+    width: 90px !important;
+    text-align: center !important;
+    padding: 5px 0 !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+}
+
+/* table overall spacing improvement */
+table.dataTable tbody tr td {
+    padding: 12px 10px;
+}
+
+/* "No data available" spacing fix */
+.dataTables_empty {
+    padding: 20px !important;
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+
+/* empty table wrapper spacing */
+.dataTables_wrapper .dataTables_info {
+    padding-top: 10px;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+    padding-top: 10px;
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+    content: ">";
+    color: #999;
+}
+
+.breadcrumb a {
+    font-size: 14px;
+}
+
+.breadcrumb-item.active {
+    color: #53a92c;
+    font-weight: 600;
+}
+
+select.form-control {
+    color: #53a92c !important;
+    background-color: #fff !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+}
+
+/* focus state */
+select.form-control:focus {
+    border-color: #53a92c !important;
+    box-shadow: 0 0 0 0.15rem rgba(103, 104, 70, 0.25) !important;
+    color: #53a92c !important;
+}
+
+/* dropdown options */
+select.form-control option {
+    color: #000;
+}
+
+.table i {
+    font-size: 12px;
+    /* adjust size */
+}
+
+.btn-outline-primary:hover i,
+.btn-outline-warning:hover i,
+.btn-outline-danger:hover i {
+    color: #fff !important;
+}
+
+.btn-outline-primary:hover {
+    background: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-outline-warning:hover {
+    background: #ffc107;
+    border-color: #ffc107;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-outline-danger {
+    border: 1px solid !important;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    border-color: #dc3545 !important;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.gallery-img {
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #eee;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-img:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-color: #53a92c;
+}
+
+.zoom-img {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.zoom-img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Fixed Sidebar ===== */
+.sidebar {
+    position: fixed !important;
+    /*top: 60px;*/
+    left: 0;
+    height: calc(100vh - 60px) !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 100;
+}
+
+/* Scrollbar styling for sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+}
+
+/* Push main content so it doesn't hide behind the fixed sidebar */
+.page-body-wrapper .main-panel {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+}
+
+/* ===== Sidebar icon-only (minimized) alignment ===== */
+.sidebar-icon-only .sidebar .nav .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-icon-only .sidebar .nav .nav-item .nav-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 !important;
+    width: 100%;
+    text-align: center;
+}
+
+.sidebar-icon-only .sidebar .nav .nav-item .nav-link .menu-icon {
+    margin: 0 auto !important;
+    display: block;
+    text-align: center;
+}
+
+/* Collapsed sidebar main-panel adjustment */
+.sidebar-icon-only .page-body-wrapper .main-panel {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+}
+
+.sidebar-icon-only .sidebar {
+    width: 70px;
+}
+
+/* =============================================
+   RESPONSIVE — Mobile & Tablet
+   ============================================= */
+
+/* Tablet (≤ 991px) */
+@media (max-width: 991px) {
+
+    /* Navbar must sit ABOVE the sidebar */
+    .navbar {
+        z-index: 1001 !important;
+    }
+
+    /* Brand wrapper — green background, fits the full logo and hamburger */
+    .navbar-brand-wrapper {
+        width: 200px !important;
+        min-width: 200px !important;
+        background: #53a92c !important;
+        padding: 0 12px !important;
+        justify-content: space-between !important;
+        border-right: none !important;
+        box-shadow: none !important;
+    }
+
+    .navbar-brand-wrapper .brand-logo {
+        display: inline-block !important;
+    }
+
+    .navbar-brand-wrapper .brand-logo img {
+        height: 38px !important;
+        width: auto !important;
+        max-width: 130px !important;
+    }
+
+    .navbar-brand-wrapper .brand-logo-mini {
+        display: none !important;
+    }
+
+    .navbar-brand-wrapper .navbar-brand-inner-wrapper {
+        margin: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    /* Show the desktop minimize button inside the brand wrapper on mobile */
+    .navbar-brand-wrapper button[data-toggle="minimize"] {
+        display: block !important;
+        color: #ffffff !important;
+        background: transparent !important;
+        border: none !important;
+        font-size: 1.25rem !important;
+        padding: 4px 8px !important;
+        margin: 0 !important;
+        opacity: 0.9 !important;
+    }
+
+    /* Menu wrapper takes remaining space */
+    .navbar-menu-wrapper {
+        flex: 1;
+        padding: 0 12px;
+    }
+
+    /* Hide the duplicate mobile toggler button */
+    .navbar-toggler-right {
+        display: none !important;
+    }
+
+    /* Notification dropdown — don't overflow off right edge */
+    .custom-notification-dropdown {
+        width: 92vw !important;
+        max-width: 360px !important;
+        right: 0 !important;
+        left: auto !important;
+    }
+
+    /* Sidebar hidden off-screen by default */
+    .sidebar {
+        left: -260px !important;
+        transition: left 0.3s ease;
+        z-index: 999 !important;
+    }
+
+    /* Sidebar open on mobile */
+    body.sidebar-open .sidebar {
+        left: 0 !important;
+    }
+
+    /* Main panel full width on mobile */
+    .page-body-wrapper .main-panel {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Overlay when sidebar is open */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 998;
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        display: block;
+    }
+
+    /* Icon-only mode also takes full width */
+    .sidebar-icon-only .page-body-wrapper .main-panel {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Dashboard stat cards: 2 per row on mobile */
+@media (max-width: 575px) {
+    .dashboard-stat-card .card-body {
+        padding: 12px;
+    }
+
+    .dashboard-stat-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-stat-card h6 {
+        font-size: 12px;
+    }
+
+    .dashboard-card-icon {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 14px !important;
+    }
+
+    /* Filter bar stacks fully on small screens */
+    .filter-btn {
+        flex: 1;
+    }
+
+    /* Audit log pagination wraps */
+    .pagination {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    /* Content wrapper padding */
+    .content-wrapper {
+        padding: 16px !important;
+    }
+
+    /* Hide profile name to fit layout */
+    .navbar .navbar-menu-wrapper .nav-profile-name {
+        display: none !important;
+    }
+}
+
+/* Tablet landscape: keep charts readable */
+@media (max-width: 767px) {
+    canvas {
+        max-height: 250px !important;
+    }
+
+    .history-top {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length {
+        float: none;
+        text-align: left;
+    }
+}
+
+/* =============================================
+   PREMIUM AUTHENTICATION SPLIT LAYOUT
+   ============================================= */
+.auth-split-container {
+    font-family: 'Inter', sans-serif;
+    background-color: #f7f9fa;
+    overflow-x: hidden;
+}
+
+.auth-visual-side {
+    position: relative;
+    background: linear-gradient(135deg, #1b380f 0%, #397321 50%, #53a92c 100%);
+    background-size: cover;
+    background-position: center;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    box-shadow: inset -20px 0 80px rgba(0,0,0,0.15);
+}
+
+/* Subtle graphic design overlays on the visual side */
+.auth-visual-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.auth-visual-side::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.auth-visual-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background-image: radial-gradient(#ffffff 0.5px, transparent 0.5px), radial-gradient(#ffffff 0.5px, #1b380f 0.5px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.auth-brand-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    z-index: 2;
+    position: relative;
+}
+
+.auth-visual-body {
+    z-index: 2;
+    position: relative;
+    max-width: 520px;
+}
+
+.auth-visual-body h1 {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.auth-visual-body h1 span.highlight {
+    background: linear-gradient(to right, #ffffff, #b6ff7b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.max-w-500 {
+    max-width: 500px;
+}
+
+.max-w-400 {
+    max-width: 400px;
+}
+
+.opacity-80 {
+    opacity: 0.8;
+}
+
+.auth-visual-footer {
+    z-index: 2;
+    position: relative;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.auth-form-side {
+    background: #ffffff;
+    position: relative;
+}
+
+/* Auth card formatting */
+.auth-form-card {
+    padding: 20px 10px;
+}
+
+.auth-form-card .brand-logo img {
+    margin-bottom: 25px;
+    transition: transform 0.3s ease;
+}
+
+.auth-form-card .brand-logo img:hover {
+    transform: scale(1.05);
+}
+
+.auth-form-card h3 {
+    font-family: 'Outfit', sans-serif;
+    color: #1a2515;
+    font-weight: 700;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.auth-form-card p.subtitle {
+    color: #6a7c64;
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Premium input controls */
+.auth-form-card .form-group label {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: #2b3a24;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+.auth-form-card .form-control-lg {
+    font-size: 14.5px;
+    height: 50px;
+    padding: 12px 18px;
+    border: 1.5px solid #e1e8df;
+    border-radius: 10px !important;
+    background-color: #fbfcfb;
+    color: #2b3a24;
+    transition: all 0.25s ease-in-out;
+}
+
+.auth-form-card .form-control-lg::placeholder {
+    color: #92a38d;
+}
+
+.auth-form-card .form-control-lg:focus {
+    background-color: #ffffff;
+    border-color: #53a92c;
+    color: #1a2515;
+    box-shadow: 0 0 0 4px rgba(83, 169, 44, 0.15) !important;
+    outline: none;
+}
+
+/* Eye buttons in login and reset */
+.auth-form-card .input-eye-btn {
+    color: #8fa089;
+    transition: color 0.2s ease;
+}
+
+.auth-form-card .input-eye-btn:hover {
+    color: #53a92c;
+}
+
+/* Button style */
+.auth-form-card .btn-premium {
+    height: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #53a92c 0%, #448f21 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(83, 169, 44, 0.25);
+    transition: all 0.3s ease;
+    color: #ffffff !important;
+}
+
+.auth-form-card .btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(83, 169, 44, 0.4);
+    background: linear-gradient(135deg, #5dbb32 0%, #4c9e25 100%) !important;
+}
+
+.auth-form-card .btn-premium:active {
+    transform: translateY(0);
+}
+
+.auth-form-card a.auth-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #53a92c !important;
+    transition: color 0.2s ease;
+}
+
+.auth-form-card a.auth-link:hover {
+    color: #3b7c1f !important;
+    text-decoration: underline !important;
+}
+
+/* OTP design additions */
+.otp-inputs-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.otp-box {
+    width: 100%;
+    height: 52px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    border: 2px solid #e1e8df;
+    border-radius: 10px;
+    background-color: #fbfcfb;
+    transition: all 0.2s ease-in-out;
+}
+
+.otp-box:focus {
+    border-color: #53a92c;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(83, 169, 44, 0.15) !important;
+    outline: none;
+}
+
+/* Space between button icons and text globally (fallback) */
+.btn i:first-child:not(:last-child) {
+    margin-right: 6px !important;
+}
+
+.btn i:last-child:not(:first-child) {
+    margin-left: 6px !important;
+}
+
+/*////////////// dropdown ////////////////*/
+
+/* Select placeholder default color */
+select.form-control {
+    color: #4b5563 !important;
+}
+
+/* When dropdown opens / gets focus, keep same color */
+select.form-control:focus {
+    color: #4b5563 !important;
+    border-color: #ced4da !important;
+    box-shadow: none !important;
+}
+
+/* Placeholder option */
+select.form-control option[value=""] {
+    color: #4b5563 !important;
+}
+
+/* All normal options */
+select.form-control option {
+    color: #212529 !important;
+}

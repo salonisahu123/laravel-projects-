@@ -1,0 +1,247 @@
+/* =========================
+   CUSTOM MULTI SELECT (ADMIN STYLE)
+========================= */
+
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* MAIN BOX (same as form-control) */
+.custom-select-box {
+    min-height: 40px;
+    border: 1px solid #ddd !important;;
+    border-radius: 6px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* TAG AREA */
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    width: 100%;
+}
+
+/* PLACEHOLDER */
+.selected-tags .placeholder {
+    color: #999;
+    font-size: 13px;
+}
+
+/* TAG STYLE */
+.tag {
+    background: #53a92c;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tag i {
+    cursor: pointer;
+    font-size: 11px;
+}
+
+/* DROPDOWN */
+.custom-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 6px;
+    margin-top: 4px;
+    display: none;
+    z-index: 9999;
+    max-height: 250px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* SEARCH BOX */
+.custom-dropdown input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #eee;
+    padding: 8px 10px;
+    outline: none;
+    font-size: 13px;
+}
+
+/* OPTIONS LIST */
+.options {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* OPTION ITEM */
+.option {
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.option:hover {
+    background: #53a92c;
+    color: #fff;
+}
+
+.custom-select-box i {
+   color: #ddd !important;
+}
+
+.status-badge{
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+    min-width: 105px;
+    text-align: center;
+}
+
+/* Pending */
+.status-pending{
+    background: #6c757d;
+}
+
+/* In Progress */
+.status-in_progress{
+    background: #0d6efd;
+}
+
+/* Hold */
+.status-hold{
+    background: #ffc107;
+    color: #212529;
+}
+
+/* Overdue */
+.status-overdue{
+    background: #dc3545;
+}
+
+/* Completed */
+.status-completed{
+    background: #198754;
+}
+
+/* Cancelled */
+.status-cancelled{
+    background: #343a40;
+}
+
+.form-check-input{
+    border:2px solid #6c757d;
+    cursor:pointer;
+}
+
+.form-check-label{
+    cursor:pointer;
+}
+
+.card-header label{
+    font-weight:600;
+}
+
+.document-section-title{
+    border-left: 4px solid #000;
+    padding: 8px 12px;
+    margin: 15px 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    background: #f8f9fa;
+    color: #212529;
+    border-radius: 4px;
+}
+
+.form-check .form-check-input {
+    margin-left: 0 !important;
+}
+
+.staff-avatar-group{
+    display:flex;
+    align-items:center;
+}
+
+.staff-avatar{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #fff;
+    margin-left:-8px;
+    box-shadow:0 1px 4px rgba(0,0,0,.15);
+}
+
+.staff-avatar:first-child{
+    margin-left:0;
+}
+
+.staff-more{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#6c757d;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:600;
+    margin-left:-8px;
+}
+
+/* Consistent width for status select & overdue button in Actions column */
+.project-status-control {
+    width: 120px !important;
+    height: 32px !important;
+    font-size: 12px !important;
+    padding: 0 8px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.stage-badge {
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+.stage-1 { background-color: #6c757d; } /* Client Onboarded */
+.stage-2 { background-color: #0d6efd; } /* Document Collection */
+.stage-3 { background-color: #6f42c1; } /* Verification */
+.stage-4 { background-color: #d97706; } /* Application Drafting */
+.stage-5 { background-color: #343a40; } /* Submitted to Portal */
+.stage-6 { background-color: #0f766e; } /* Under Review */
+.stage-7 { background-color: #dc3545; } /* Query Raised */
+.stage-8 { background-color: #198754; } /* Compliance Submitted */
+.stage-9 { background-color: #198754; } /* Approved / Rejected */
+
+/* ////////////////////////// Query section css ///////////////////////////// */
+ #staffPlaceholder {
+    pointer-events: none;
+}
+    
+    
+    
+
+    
