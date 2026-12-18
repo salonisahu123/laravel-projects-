@@ -1,0 +1,404 @@
+/*
+Template Name: Velzon - Admin & Dashboard Template
+ETIOP MEAN - Global Typography & Scaling Stylesheet
+*/
+
+/* ============================================================== */
+/* 1. ROOT & BODY BASE SCALE                                      */
+/* ============================================================== */
+:root, [data-bs-theme=light], [data-bs-theme=dark] {
+    --vz-body-font-size: 0.9375rem !important; /* 15px */
+}
+
+html {
+    font-size: 16px !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: #212529 !important;
+}
+
+/* ============================================================== */
+/* 2. HEADINGS & TITLES SCALE                                     */
+/* ============================================================== */
+h1, .h1 {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+h2, .h2 {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+}
+h3, .h3 {
+    font-size: 21px !important;
+    font-weight: 600 !important;
+}
+h4, .h4 {
+    font-size: 18.5px !important;
+    font-weight: 600 !important;
+}
+h5, .h5, .card-title {
+    font-size: 16.5px !important;
+    font-weight: 600 !important;
+}
+h6, .h6 {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+/* Page title & breadcrumbs */
+.page-title-box h4 {
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+}
+.breadcrumb-item, .breadcrumb-item a {
+    font-size: 13.5px !important;
+}
+
+/* ============================================================== */
+/* 3. VELZON FONT-SIZE UTILITY CLASSES (.fs-10 to .fs-24)         */
+/* ============================================================== */
+.fs-10 { font-size: 12px !important; }
+.fs-11 { font-size: 12.5px !important; }
+.fs-12 { font-size: 13.5px !important; }
+.fs-13 { font-size: 14.5px !important; }
+.fs-14 { font-size: 15.5px !important; }
+.fs-15 { font-size: 16.5px !important; }
+.fs-16 { font-size: 17.5px !important; }
+.fs-17 { font-size: 18.5px !important; }
+.fs-18 { font-size: 20px !important; }
+.fs-20 { font-size: 22px !important; }
+.fs-22 { font-size: 24.5px !important; }
+.fs-24 { font-size: 27px !important; }
+
+/* ============================================================== */
+/* 4. TABLES & DATATABLES                                         */
+/* ============================================================== */
+.table th, .table thead th {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+}
+.table td, .table tbody td, .table tbody th {
+    font-size: 14.5px !important;
+}
+.dataTables_wrapper .dataTables_info {
+    font-size: 13.5px !important;
+}
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_length select {
+    font-size: 13.5px !important;
+}
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_filter label,
+.dataTables_wrapper .dataTables_filter input {
+    font-size: 14px !important;
+}
+.dataTables_wrapper .pagination,
+.dataTables_wrapper .page-item .page-link {
+    font-size: 13.5px !important;
+}
+
+/* ============================================================== */
+/* 5. FORMS, INPUTS & CONTROLS                                    */
+/* ============================================================== */
+.form-label, label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+.form-control, .form-select {
+    font-size: 14.5px !important;
+}
+.form-control::placeholder {
+    font-size: 14px !important;
+}
+.input-group-text {
+    font-size: 14.5px !important;
+}
+.form-check-label {
+    font-size: 14px !important;
+}
+.form-text, .invalid-feedback, .valid-feedback {
+    font-size: 12.5px !important;
+}
+
+/* ============================================================== */
+/* 6. BUTTONS & BADGES                                            */
+/* ============================================================== */
+.btn {
+    font-size: 14px !important;
+}
+.btn-sm {
+    font-size: 13px !important;
+}
+.btn-lg {
+    font-size: 16px !important;
+}
+.badge {
+    font-size: 12px !important;
+}
+.etiop-role-badge {
+    font-size: 13px !important;
+}
+
+/* ============================================================== */
+/* 7. SIDEBAR MENU                                                */
+/* ============================================================== */
+.app-menu.navbar-menu .navbar-nav .menu-title {
+    font-size: 12.5px !important;
+    letter-spacing: 0.08em !important;
+    font-weight: 700 !important;
+}
+.app-menu.navbar-menu .navbar-nav .nav-link {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+.app-menu.navbar-menu .navbar-nav .nav-link i.etiop-icon,
+.app-menu.navbar-menu .navbar-nav .nav-link i {
+    font-size: 1.25rem !important;
+}
+.app-menu.navbar-menu .navbar-nav .menu-dropdown .nav-link {
+    font-size: 14px !important;
+}
+
+/* ============================================================== */
+/* 8. TOPBAR & USER MENU                                          */
+/* ============================================================== */
+.user-name-text {
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+}
+.user-name-sub-text {
+    font-size: 12.5px !important;
+}
+.dropdown-menu .dropdown-item {
+    font-size: 14px !important;
+}
+.notification-item h6 {
+    font-size: 14px !important;
+}
+
+/* ============================================================== */
+/* 9. DASHBOARD STATS & METRIC CARDS                              */
+/* ============================================================== */
+.stat-title {
+    font-size: 12.5px !important;
+    letter-spacing: 0.05em !important;
+    font-weight: 700 !important;
+}
+.stat-value {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+.stat-badge {
+    font-size: 12px !important;
+}
+
+/* ============================================================== */
+/* 10. FOOTER & MODALS                                            */
+/* ============================================================== */
+footer.footer, .footer {
+    font-size: 13.5px !important;
+}
+.swal2-title {
+    font-size: 20px !important;
+}
+.swal2-html-container {
+    font-size: 14.5px !important;
+}
+
+/* ============================================================== */
+/* 11. ETIOP BRAND THEME OVERRIDES (#851425)                       */
+/* ============================================================== */
+:root {
+    --etiop-primary: #851425;
+    --etiop-primary-hover: #6e0f1e;
+    --etiop-primary-subtle: rgba(133, 20, 37, 0.08);
+    --etiop-primary-glow: rgba(133, 20, 37, 0.2);
+}
+
+/* Primary Buttons */
+.btn-primary {
+    background-color: var(--etiop-primary) !important;
+    border-color: var(--etiop-primary) !important;
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 6px rgba(133, 20, 37, 0.25) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active, .show > .btn-primary.dropdown-toggle {
+    background-color: var(--etiop-primary-hover) !important;
+    border-color: var(--etiop-primary-hover) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(133, 20, 37, 0.35) !important;
+    transform: translateY(-1px);
+}
+.btn-outline-primary {
+    color: var(--etiop-primary) !important;
+    border-color: var(--etiop-primary) !important;
+}
+.btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active {
+    background-color: var(--etiop-primary) !important;
+    border-color: var(--etiop-primary) !important;
+    color: #ffffff !important;
+}
+.btn-soft-primary {
+    background-color: var(--etiop-primary-subtle) !important;
+    color: var(--etiop-primary) !important;
+    border: none !important;
+}
+.btn-soft-primary:hover {
+    background-color: var(--etiop-primary) !important;
+    color: #ffffff !important;
+}
+
+/* DataTables Styling */
+.dataTables_wrapper .pagination .page-item.active .page-link {
+    background-color: var(--etiop-primary) !important;
+    border-color: var(--etiop-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(133, 20, 37, 0.35) !important;
+}
+.dataTables_wrapper .pagination .page-item .page-link {
+    color: #495057 !important;
+    border-radius: 6px !important;
+    margin: 0 2px !important;
+    border: 1px solid #e9ebec !important;
+    transition: all 0.15s ease-in-out;
+}
+.dataTables_wrapper .pagination .page-item .page-link:hover {
+    background-color: var(--etiop-primary-subtle) !important;
+    border-color: rgba(133, 20, 37, 0.3) !important;
+    color: var(--etiop-primary) !important;
+}
+table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control:before,
+table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control:before {
+    background-color: var(--etiop-primary) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 3px rgba(133, 20, 37, 0.4) !important;
+}
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+    border-color: var(--etiop-primary) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 0.2rem var(--etiop-primary-glow) !important;
+}
+
+/* Card & Table Styling */
+.card-header {
+    border-bottom: 1px solid #f1f5f9 !important;
+    background-color: #ffffff !important;
+    padding: 16px 20px !important;
+}
+.card-title {
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    font-size: 16.5px !important;
+}
+.table thead th {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    padding: 12px 14px !important;
+    vertical-align: middle !important;
+}
+.table tbody td {
+    padding: 12px 14px !important;
+    vertical-align: middle !important;
+    color: #334155 !important;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(248, 250, 252, 0.7) !important;
+}
+.table tbody tr:hover {
+    background-color: rgba(133, 20, 37, 0.02) !important;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb-item a:hover {
+    color: var(--etiop-primary) !important;
+}
+
+/* Modern Rounded Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 22px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: 0.3s;
+    border-radius: 50px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+input:checked + .slider {
+    background-color: #0ab39c;
+}
+input:checked + .slider:before {
+    transform: translateX(16px);
+}
+
+/* ETIOP Avatar Component */
+.etiop-avatar-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.etiop-avatar-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.etiop-avatar-initial {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--etiop-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(133, 20, 37, 0.25);
+    border: 2px solid #ffffff;
+    text-transform: uppercase;
+    user-select: none;
+}
+
