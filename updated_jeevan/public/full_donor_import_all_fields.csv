@@ -1,0 +1,3 @@
+prefix,first_name,mobile,gender,age,dob,donor_id_proof,blood_group,address,state,district,donation_date,donation_time,bag_type,manufacturer,batch_number,segment,weight,hb,bp,pulse,last_donated,profession
+Mr,Rahul Sharma,9876543210,Male,28,,Aadhar-123456789012,A+,Flat 101 Green Park,Maharashtra,Buldhana,2026-10-16,11:00,DS_350,Polymed,26071983,26G0099914,65,13.5,120/80,84,,Service
+Mrs,Pooja Verma,9876543211,Female,26,,Aadhar-987654321098,B+,MG Road City Center,Maharashtra,Buldhana,2026-10-16,11:15,SINGLE_350,Terumo,26071984,26G0099915,55,12.8,118/78,80,,Business
