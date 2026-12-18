@@ -1,0 +1,76 @@
+.form-check-label {
+    font-weight: 500;
+}
+
+.permission-item {
+    padding: 6px 10px;
+    min-height: 45px;
+}
+
+.btn-primary {
+    background-color: #405189 !important;
+    color: #fff !important;
+    border-color: #405189 !important;
+}
+
+.btn-primary:hover {
+    background-color: #405189 !important;
+    color: #fff !important;
+}
+
+.module-title {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+}
+
+
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 20px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 20px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: #364574;
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(12px);
+}

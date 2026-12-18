@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive User Manual & Role Guide - Project Management Suite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #eff6ff;
+            --dark: #0f172a;
+            --gray-text: #475569;
+            --border: #e2e8f0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--dark);
+            background: #f8fafc;
+            line-height: 1.65;
+            padding-bottom: 60px;
+        }
+        .manual-container {
+            max-width: 1040px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+            padding: 40px 50px;
+            border: 1px solid var(--border);
+        }
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 24px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .action-btns {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-custom {
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .btn-print {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+        }
+        .btn-print:hover {
+            background-color: #1d4ed8;
+            color: #ffffff;
+        }
+        .btn-download-md {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-download-md:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+        h1, h2, h3, h4 {
+            color: #0f172a;
+            font-weight: 700;
+        }
+        h2 {
+            border-left: 5px solid #2563eb;
+            padding-left: 14px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        h3 {
+            margin-top: 24px;
+            font-size: 1.25rem;
+            color: #1e3a8a;
+        }
+        .alert-box {
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .alert-important {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+        .alert-note {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+        }
+        .alert-tip {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+        .matrix-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            margin: 24px 0;
+            width: 100%;
+        }
+        .matrix-table th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 14px;
+            text-align: center;
+        }
+        .matrix-table th:first-child {
+            text-align: left;
+        }
+        .matrix-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            text-align: center;
+        }
+        .matrix-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .matrix-table tr:last-child td {
+            border-bottom: none;
+        }
+        .matrix-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .mermaid {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .role-badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .role-adm { background: #fee2e2; color: #dc2626; }
+        .role-com { background: #dbeafe; color: #1d4ed8; }
+        .role-emp { background: #fef3c7; color: #d97706; }
+        .role-cli { background: #dcfce7; color: #16a34a; }
+        .step-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .step-number {
+            display: inline-flex;
+            width: 26px;
+            height: 26px;
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .manual-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin: 0;
+                max-width: 100%;
+            }
+            .header-bar .action-btns, .no-print {
+                display: none !important;
+            }
+            h2 {
+                page-break-before: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="manual-container">
+    <div class="header-bar">
+        <div>
+            <h1 class="h3 mb-1"><i class="ri-book-open-line text-primary me-2"></i>Comprehensive User Manual & Role Guide</h1>
+            <p class="text-muted mb-0 small">Multi-Tenant Project Management, CRM, Collaboration & Service Desk Suite</p>
+        </div>
+        <div class="action-btns no-print">
+            <button onclick="window.print()" class="btn-custom btn-print">
+                <i class="ri-printer-line"></i> Print / Save as PDF
+            </button>
+            <a href="User_Manual_Project_Management.md" download class="btn-custom btn-download-md">
+                <i class="ri-markdown-line"></i> Download Markdown (.md)
+            </a>
+        </div>
+    </div>
+
+    <!-- 1. SYSTEM OVERVIEW -->
+    <h2>📌 1. System Overview & Architecture</h2>
+    <p>
+        This platform is a unified <strong>Multi-Tenant Project Management, CRM, Collaboration, and Service Desk Suite</strong>. It empowers organizations to seamlessly manage leads, quotations, projects, deliverables, employees, and clients across isolated company environments or under a global corporate view.
+    </p>
+
+    <div class="mermaid">
+flowchart TD
+    SA["🌐 Super Admin (ADM)<br/>Master View & Multi-Company Control"] --> CA["🏢 Company / Tenant Admin (COM)<br/>ACT T CONNECT / Company Workspace"]
+    CA --> EMP["👨‍💻 Employees (EMP)<br/>Execution, Tasks, Timesheets, Plans"]
+    CA --> CLI["🤝 Clients (CLI)<br/>Client Portal, Deliverables, Support"]
+    EMP <-->|"Real-Time Project Chat & Tickets"| CLI
+    </div>
+
+    <h3>Core System Pillars</h3>
+    <ul>
+        <li><strong>Multi-Tenant Scoping:</strong> Full workspace isolation between different companies (e.g., ACT T CONNECT, Tech Nova Solutions) with a single-click Company Switcher for authorized administrators.</li>
+        <li><strong>CRM & Lead Conversion:</strong> End-to-end lead tracking, automated quotations with GST calculations, and one-click opportunity conversion.</li>
+        <li><strong>Project Delivery Workspace:</strong> Agile/Waterfall tracking with Deliverables, Dev Modules, QA Test Cases, Mobile Screens, Branding Kits, and Git Log sync.</li>
+        <li><strong>Employee Productivity & Governance:</strong> Timesheets, Weekly/Monthly Plan reviews, Day/Week/Month/Year activity audits, and dynamic performance scoring.</li>
+        <li><strong>Client Portal Experience:</strong> Dedicated transparency dashboard for clients to review deliverables, monitor milestones, chat with assigned engineers, and raise support tickets.</li>
+    </ul>
+
+    <hr class="my-4">
+
+    <!-- 2. SUPER ADMIN -->
+    <h2>👑 2. Super Admin Guide <span class="role-badge role-adm">ADM</span></h2>
+    <div class="alert-box alert-important">
+        <i class="ri-shield-keyhole-line fs-4"></i>
+        <div>
+            <strong>Super Admin Privilege:</strong> Super Admin (`ADM`) holds complete, unconstrained administrative authority across the entire application, all company workspaces, security parameters, and databases.
+        </div>
+    </div>
+
+    <h3>2.1 Login & Company Workspace Switcher</h3>
+    <ul>
+        <li><strong>Login:</strong> Access via the official login portal with registered Super Admin credentials.</li>
+        <li><strong>Top Header Company Switcher:</strong>
+            <ul>
+                <li><strong>Global View (Master View):</strong> Select <code>All Companies (Global View)</code> to view aggregate metrics, all projects (111+), all leads (541+), and all employees across all registered companies.</li>
+                <li><strong>Company-Specific Scope:</strong> Select a specific company (e.g., <code>ACT T CONNECT [COM0001]</code>). The application dynamically filters all data, metrics, permissions, and workloads strictly to that selected tenant.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>2.2 Core Responsibilities & How to Use</h3>
+    <div class="step-card">
+        <div class="fw-bold mb-1"><span class="step-number">1</span> Multi-Company Management</div>
+        <p class="text-muted mb-0">Navigate to <code>My Companies</code> from the sidebar. View, create, and configure tenant companies (Name, Company Code, Domain, Status).</p>
+    </div>
+    <div class="step-card">
+        <div class="fw-bold mb-1"><span class="step-number">2</span> Global Dashboards & Live Performance Analytics</div>
+        <p class="text-muted mb-0">Filter real-time KPIs by Weekly, Monthly, Yearly. Review Average Performance Score, Period Completion Rate, On-Time Delivery percentages, and overdue tasks across departments.</p>
+    </div>
+    <div class="step-card">
+        <div class="fw-bold mb-1"><span class="step-number">3</span> Role & Granular Permission Management</div>
+        <p class="text-muted mb-0">Navigate to <code>Access & Security</code> &gt; <code>Role</code> and <code>Permission</code>. Configure permissions for custom roles (Lead viewing, task assignment, credential view, client portal visibility toggles).</p>
+    </div>
+    <div class="step-card">
+        <div class="fw-bold mb-1"><span class="step-number">4</span> Client & Confidential Contact Governance</div>
+        <p class="text-muted mb-0">Super Admin is the only role with unrestricted visibility to confidential client and employee contact details (personal email, phone numbers, and address).</p>
+    </div>
+    <div class="step-card">
+        <div class="fw-bold mb-1"><span class="step-number">5</span> System Activity & Audit Log</div>
+        <p class="text-muted mb-0">Track every action performed in the system (status changes, project edits, task assignments, deletions) through the centralized <code>Activity</code> logging engine.</p>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- 3. COMPANY ADMIN -->
+    <h2>🏢 3. Company / Tenant Admin Guide <span class="role-badge role-com">COM</span></h2>
+    <div class="alert-box alert-note">
+        <i class="ri-building-line fs-4"></i>
+        <div>
+            <strong>Company Scope:</strong> Company Admin (`COM`) manages an autonomous company branch (such as <em>ACT T CONNECT</em>). All data created by this role is automatically assigned to their respective <code>company_id</code>.
+        </div>
+    </div>
+
+    <h3>3.1 Organization Setup</h3>
+    <ul>
+        <li><strong>Departments & Teams:</strong> Navigate to <code>Organization</code> &gt; <code>Department</code>. Create operational departments (Development, Digital Marketing, Sales, QA, HR). Group employees under specialized squads in <code>Teams</code>.</li>
+        <li><strong>Staff Onboarding:</strong> Navigate to <code>Organization</code> &gt; <code>Employee</code> &gt; <code>Add Employee</code>. Provide Employee Code, Department, Role, Email, Mobile, and credentials.</li>
+    </ul>
+
+    <h3>3.2 Sales & CRM Pipeline</h3>
+    <ul>
+        <li><strong>Lead Management:</strong> Navigate to <code>CRM & Sales</code> &gt; <code>Leads</code>. Add new leads, set Lead Source (LinkedIn, Website, Referral), Lead Status, and assign a Lead Owner.</li>
+        <li><strong>Quotation Generation:</strong> Navigate to <code>CRM & Sales</code> &gt; <code>Quotation</code> &gt; <code>Create Quotation</code>. Enter client name, contact, line items, and amount. System auto-calculates GST. Download professional PDF quotations.</li>
+        <li><strong>Opportunity Conversion:</strong> When a lead is finalized, convert it into an Opportunity (<code>lead_quotations</code>).</li>
+    </ul>
+
+    <h3>3.3 Project Lifecycle & Delivery</h3>
+    <ul>
+        <li><strong>Create Project:</strong> Navigate to <code>Work & Delivery</code> &gt; <code>Projects</code> &gt; <code>Add Project</code>. Select Client, Category (Development / Digital Marketing), Timeline, and assign team members.</li>
+        <li><strong>Project Workspace Hub:</strong>
+            <ul>
+                <li><strong>Deliverables:</strong> Define client-facing milestones, upload asset files, and manage approval status.</li>
+                <li><strong>Dev Modules:</strong> Break down development into micro-modules with assignees.</li>
+                <li><strong>Test Cases:</strong> QA team submits test suites and bug reports.</li>
+                <li><strong>Git Repositories:</strong> Link GitHub/GitLab repositories to monitor development commits.</li>
+                <li><strong>Credentials Vault:</strong> Securely store staging URLs, server logins, and API keys.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <hr class="my-4">
+
+    <!-- 4. EMPLOYEE GUIDE -->
+    <h2>👨‍💻 4. Employee Guide <span class="role-badge role-emp">EMP</span></h2>
+    <div class="alert-box alert-tip">
+        <i class="ri-user-star-line fs-4"></i>
+        <div>
+            <strong>Execution Hub:</strong> Employees have a dedicated execution interface focused on assigned tasks, time tracking, daily planning, and team collaboration.
+        </div>
+    </div>
+
+    <div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor EMP as Employee
+    participant P as Portal / Workspace
+    participant TM as Team / Manager
+    participant CLI as Client
+
+    EMP->>P: Login & Check My Dashboard / My Tasks
+    EMP->>P: Submit Weekly / Monthly Work Plan
+    EMP->>P: Start Task -> Update status to "In Progress"
+    EMP->>P: Log Timesheet hours at end of day
+    EMP->>CLI: Communicate via Centralized Project Chat
+    EMP->>P: Upload Deliverable / Dev Module for Review
+    TM->>P: Approve Timesheet & Work Deliverable
+    </div>
+
+    <h3>4.1 Daily Workflow & Task Execution</h3>
+    <ul>
+        <li><strong>Personal Dashboard:</strong> View assigned projects, active tickets, pending tasks, and meeting schedules.</li>
+        <li><strong>Task Management:</strong> In <code>Work & Delivery</code> &gt; <code>Task</code>, view tasks assigned to you. Change status (<em>To Do &rarr; In Progress &rarr; Testing &rarr; Completed</em>). Attach files and log execution remarks.</li>
+        <li><strong>Weekly / Monthly Plans:</strong> In <code>Weekly / Monthly Plans</code>, create your forward-looking roadmap for the week/month to give managers visibility into planned output.</li>
+    </ul>
+
+    <h3>4.2 Timesheets & Productivity Tracking</h3>
+    <ul>
+        <li><strong>Daily Timesheet Logging:</strong> In <code>Timesheet</code> &gt; <code>Add Entry</code>, select Project, date, hours worked, and achievements. Submit for manager approval.</li>
+        <li><strong>Self-Performance Activity:</strong> Under <code>My Profile</code> &gt; <code>Activity Tab</code>, view your day-wise, week-wise, month-wise, and year-wise software activity logs.</li>
+    </ul>
+
+    <h3>4.3 Collaboration & Meetings</h3>
+    <ul>
+        <li><strong>Centralized WhatsApp-Style Chat:</strong> Access project chats from the top header or <code>Collaboration</code> &gt; <code>Chats</code>. Chat in real-time, share files, images, and code snippets.</li>
+        <li><strong>Meetings:</strong> Check <code>Events & Meetings</code> calendar. Join virtual conferences (Google Meet / Zoom) directly from the dashboard.</li>
+    </ul>
+
+    <hr class="my-4">
+
+    <!-- 5. CLIENT PORTAL -->
+    <h2>🤝 5. Client Portal Guide <span class="role-badge role-cli">CLI</span></h2>
+    <div class="alert-box alert-note">
+        <i class="ri-user-smile-line fs-4"></i>
+        <div>
+            <strong>Client Privacy:</strong> Clients access a clean, branded, confidential Client Portal. They cannot view internal company discussions, private employee phone numbers, or other clients' information.
+        </div>
+    </div>
+
+    <h3>5.1 Portal Dashboard</h3>
+    <ul>
+        <li><strong>Projects Overview:</strong> View all ongoing, in-review, and completed projects contracted with the company.</li>
+        <li><strong>Delivery Milestones:</strong> Real-time visual progress bar tracking project completion rate.</li>
+    </ul>
+
+    <h3>5.2 Reviewing & Approving Deliverables</h3>
+    <ul>
+        <li>Navigate to your project workspace.</li>
+        <li>View completed deliverables, demo links, mobile screen mockups, and test results.</li>
+        <li>Click <strong>Approve</strong> to accept the milestone or click <strong>Request Revision</strong> with specific feedback notes.</li>
+    </ul>
+
+    <h3>5.3 Real-Time Project Chat</h3>
+    <ul>
+        <li>Communicate directly with the assigned project management team and lead engineers via the secure client channel.</li>
+        <li>Upload requirement documents, assets, and design feedback in one central thread.</li>
+    </ul>
+
+    <h3>5.4 Support Ticket Desk</h3>
+    <ul>
+        <li><strong>Submit Ticket:</strong> In <code>Ticket</code> &gt; <code>Create Ticket</code>, select Project, Priority, and describe the query or bug.</li>
+        <li><strong>Track Progress:</strong> Monitor ticket status (Pending, Assigned, In Progress, Resolved, Closed). Receive automated email notifications when an engineer updates status.</li>
+    </ul>
+
+    <hr class="my-4">
+
+    <!-- 6. MATRIX TABLE -->
+    <h2>📊 6. Role Comparison & Permission Matrix</h2>
+    <div class="table-responsive">
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th>Module / Feature</th>
+                    <th>Super Admin (ADM)</th>
+                    <th>Company Admin (COM)</th>
+                    <th>Employee (EMP)</th>
+                    <th>Client (CLI)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Multi-Company Switcher</td>
+                    <td>✅ Full Access</td>
+                    <td>❌ Own Company Only</td>
+                    <td>❌ Own Company Only</td>
+                    <td>❌ Own Portal Only</td>
+                </tr>
+                <tr>
+                    <td>Company Management</td>
+                    <td>✅ Create / Edit / Delete</td>
+                    <td>❌ Own Profile Only</td>
+                    <td>❌ No Access</td>
+                    <td>❌ No Access</td>
+                </tr>
+                <tr>
+                    <td>CRM (Leads & Opportunities)</td>
+                    <td>✅ Full Control</td>
+                    <td>✅ Company Leads</td>
+                    <td>🔒 Assigned Leads Only</td>
+                    <td>❌ No Access</td>
+                </tr>
+                <tr>
+                    <td>Quotations & GST PDF</td>
+                    <td>✅ Full Control</td>
+                    <td>✅ Create & Export</td>
+                    <td>🔒 View Only (If Granted)</td>
+                    <td>❌ No Access</td>
+                </tr>
+                <tr>
+                    <td>Project Creation</td>
+                    <td>✅ All Companies</td>
+                    <td>✅ Company Projects</td>
+                    <td>🔒 If Permission Given</td>
+                    <td>❌ No Access</td>
+                </tr>
+                <tr>
+                    <td>Project Workspace</td>
+                    <td>✅ Full Oversight</td>
+                    <td>✅ Full Workspace Admin</td>
+                    <td>✅ Assigned Modules/Tasks</td>
+                    <td>👁️ Client Deliverables View</td>
+                </tr>
+                <tr>
+                    <td>Task Management</td>
+                    <td>✅ All Tasks</td>
+                    <td>✅ Manage & Reassign</td>
+                    <td>✅ My Tasks / Team Tasks</td>
+                    <td>👁️ Milestone Tasks View</td>
+                </tr>
+                <tr>
+                    <td>Timesheets</td>
+                    <td>✅ Global View</td>
+                    <td>✅ Review & Approve</td>
+                    <td>✅ Daily Log Submission</td>
+                    <td>❌ No Access</td>
+                </tr>
+                <tr>
+                    <td>Weekly / Monthly Plans</td>
+                    <td>✅ Review All</td>
+                    <td>✅ Review & Approve</td>
+                    <td>✅ Submit & Update</td>
+                    <td>❌ No Access</td>
+                </tr>
+                <tr>
+                    <td>Centralized Chat</td>
+                    <td>✅ Access All</td>
+                    <td>✅ Company Chats</td>
+                    <td>✅ Assigned Project Chats</td>
+                    <td>✅ Client Channel Only</td>
+                </tr>
+                <tr>
+                    <td>Helpdesk / Tickets</td>
+                    <td>✅ Full Access</td>
+                    <td>✅ Company Tickets</td>
+                    <td>✅ Assigned Tickets</td>
+                    <td>✅ Raise & Track Own</td>
+                </tr>
+                <tr>
+                    <td>Confidential Contact Info</td>
+                    <td>✅ Full Visibility</td>
+                    <td>🔒 Company Team View</td>
+                    <td>🔒 Names Only</td>
+                    <td>🔒 Names Only</td>
+                </tr>
+                <tr>
+                    <td>Performance Analytics</td>
+                    <td>✅ Global KPIs</td>
+                    <td>✅ Company KPIs</td>
+                    <td>✅ Personal Scorecard</td>
+                    <td>👁️ Project Progress Only</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- 7. OPERATIONAL WORKFLOW -->
+    <h2>🔄 7. End-to-End Operational Workflow</h2>
+    <div class="mermaid">
+flowchart LR
+    A["1. Lead Captured<br/>(Sales / Marketing)"] --> B["2. Quotation Sent<br/>(GST & Pricing PDF)"]
+    B --> C["3. Lead Converted<br/>(Opportunity Won)"]
+    C --> D["4. Project Created<br/>(Client & Team Assigned)"]
+    D --> E["5. Work Delivery<br/>(Tasks, Modules, Plans)"]
+    E --> F["6. QA & Testing<br/>(Test Cases Verified)"]
+    F --> G["7. Client Sign-Off<br/>(Deliverables Approved)"]
+    G --> H["8. Support & SLA<br/>(Ticketing Desk)"]
+    </div>
+
+    <h3>Best Practice Recommendations</h3>
+    <ol>
+        <li><strong>For Super Admin:</strong> Use the Header Switcher (Top Header Switcher) to switch to <code>ACT T CONNECT</code> for operational work, and toggle to <code>Global View</code> only when reviewing multi-company corporate reporting.</li>
+        <li><strong>For Company Admins:</strong> Ensure every project has defined Deliverables and a linked Client account so the client portal can display live progress.</li>
+        <li><strong>For Employees:</strong> Log timesheet hours at the end of every working day and submit weekly plans by Monday morning.</li>
+        <li><strong>For Clients:</strong> Raise queries through the Ticket Desk for formal bug tracking and use Project Chat for quick clarifications.</li>
+    </ol>
+
+    <div class="text-center text-muted mt-5 pt-3 border-top small">
+        Document Version 2.0 • Last Updated: November 2026 • © ACT T CONNECT Multi-Tenant Suite. All Rights Reserved.
+    </div>
+</div>
+
+<script>
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+</body>
+</html>

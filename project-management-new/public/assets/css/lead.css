@@ -1,0 +1,82 @@
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.timeline-icon {
+    position: absolute;
+    top: 1.3rem;
+    left: -4px;
+}
+
+.arrow-radio.bg-success {
+    background-color: #198754 !important;
+    color: white;
+}
+
+.arrow-radio.bg-primary {
+    background-color: #0d6efd !important;
+    color: white;
+}
+
+.arrow-radio-group {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+.arrow-radio {
+    position: relative;
+    appearance: none;
+    outline: none;
+    width: 160px;
+    height: 40px;
+    background-color: #e1eaf7;
+    /* Default color */
+    clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%, 5% 50%);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-right: -1px;
+}
+
+.arrow-radio::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    color: #000;
+}
+
+.arrow-radio.current[data-value="pending"] {
+    background-color: #8cf5f0;
+}
+
+.arrow-radio.current[data-value="negotiation"] {
+    background-color: #214261;
+    color: #fff;
+}
+
+.arrow-radio.current[data-value="closed"] {
+    background-color: #edf5f4;
+}
+
+.arrow-radio.done {
+    background-color: #8bf7ec;
+}
+
+.arrow-radio.closed-lost {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.arrow-radio:hover {
+    background-color: #2f4569;
+    color: #fff;
+}

@@ -1,0 +1,24 @@
+ .task-row td,
+        .task-row th {
+            padding-top: 4px !important;
+            padding-bottom: 4px !important;
+        }
+
+/* Table spacing */
+#role-table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Header styling */
+#role-table thead {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+/* Row hover effect */
+#role-table tbody tr:hover {
+    background-color: #f1f5f9;
+    transition: 0.2s;
+}
+

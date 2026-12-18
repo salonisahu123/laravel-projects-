@@ -1,0 +1,56 @@
+    .form-control, .choices__inner {
+        height: 45px !important;
+        border-radius: 8px;
+    }
+
+    textarea.form-control {
+        height: auto !important;
+    }
+
+    .choices__inner {
+        padding: 5px 10px !important;
+    }
+
+    .choices__list--multiple .choices__item {
+        background-color: #556ee6;
+        border: none;
+    }
+
+    /* /////////////////////show page//////////////////// */
+     .nav-tabs .nav-link.active {
+        color: #0d6efd;
+        background-color: #fff;
+        border-color: #dee2e6 #dee2e6 #fff;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .card small {
+        font-size: 12px;
+        opacity: 0.8;
+    }
+
+    .stat-card {
+        height: 100%;
+        min-height: 90px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .table td,
+    .table th {
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+    .badge {
+        font-size: 12px;
+        border-radius: 6px;
+    }

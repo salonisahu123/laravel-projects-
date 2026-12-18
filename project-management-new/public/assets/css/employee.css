@@ -1,0 +1,96 @@
+.task-row td,
+    .task-row th {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+    }
+
+    
+/* Premium Card */
+.premium-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.premium-card:hover {
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* Table Style */
+.table thead {
+    background: #f8fafc;
+    font-weight: 600;
+}
+
+.table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+/* Badge */
+.badge {
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-state img {
+    width: 120px;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.empty-state h5 {
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.empty-state p {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.profile-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.05);
+    background: #fff;
+}
+
+.table thead {
+    background: #f8fafc;
+}
+
+.table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.badge {
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 500;
+}
+
+.nav-pills .nav-link {
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 500;
+}
+
+.nav-pills .nav-link.active {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.empty-box {
+    text-align:center;
+    padding:40px;
+    color:#94a3b8;
+}
