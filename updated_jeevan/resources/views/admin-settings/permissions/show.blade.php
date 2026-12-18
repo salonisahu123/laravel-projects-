@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Permission</title>
+
+<style>
+    body { background:#f6f7fb; }
+
+    .module-title {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        padding-left: 4px;
+        color:#364574;
+    }
+
+    .module-container {
+        background: #fff;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #dcdcdc;
+        margin-bottom: 10px;
+    }
+
+    .permission-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fafafa;
+        border: 1px solid #e5e5e5;
+        padding: 3px 6px;
+        border-radius: 4px;
+    }
+
+    .permission-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    /* Disabled Toggle */
+    .toggle-switch {
+        position: relative;
+        width: 22px;
+        height: 12px;
+    }
+
+    .toggle-switch input { display:none; }
+
+    .toggle-slider {
+        position:absolute;
+        inset:0;
+        background:#c7c7c7;
+        border-radius:20px;
+        opacity: 0.6;
+    }
+
+    input:checked + .toggle-slider {
+        background:#364574;
+        opacity: 0.6;
+    }
+
+    .toggle-slider:before {
+        content:"";
+        position:absolute;
+        width:10px;
+        height:10px;
+        top:1px;
+        left:1px;
+        background:white;
+        border-radius:50%;
+        transition:.2s;
+    }
+
+    input:checked + .toggle-slider:before {
+        transform:translateX(10px);
+    }
+
+    /* Grid layout */
+    .perm-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 6px;
+    }
+</style>
+
+@php
+    $company = strtolower(preg_replace('/\s+/', '', Auth::user()->blood_bank_name ?? ''));
+@endphp
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+
+</head>
+
+<body>
+
+<div id="main-wrapper"
+     data-theme="light"
+     data-layout="vertical"
+     data-navbarbg="skin6"
+     data-sidebartype="full">
+
+    <x-header />
+    <x-sidebar />
+
+    <div class="page-wrapper">
+        <div class="container-fluid">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <h4>Permission Details</h4>
+
+                    {{-- ROLE SHOW --}}
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Role</label>
+                        <input type="text" class="form-control" value="{{ $permission->role->role_name }}" disabled>
+                    </div>
+
+                    @php
+                        $modules = [
+                            "Dashboard" => [
+                                "dashboard_view_own" => "View Own",
+                                "dashboard_view_bank" => "View Bank",
+                                "dashboard_view_all" => "View All",
+                            ],
+
+                            "Patient" => [
+                                "patient_view_own" => "View Own",
+                                "patient_view_bank" => "View Bank",
+                                "patient_view_all" => "View All",
+                                "patient_add" => "Add",
+                                "patient_edit" => "Edit",
+                                "patient_delete" => "Delete",
+                                "patient_print" => "Print",
+                            ],
+
+                            "Donor" => [
+                                "donor_view_own" => "View Own",
+                                "donor_view_bank" => "View Bank",
+                                "donor_view_all" => "View All",
+                                "donor_add" => "Add",
+                                "donor_edit" => "Edit",
+                                "donor_delete" => "Delete",
+                                "donor_print" => "Print",
+                            ],
+
+                            "Patient Journey" => [
+                                "patient_journey_view_own" => "View Own",
+                                "patient_journey_view_bank" => "View Bank",
+                                "patient_journey_view_all" => "View All",
+                                "patient_journey_print_issue_report" => "Issue Report Print",
+                                "patient_journey_print_issue_stiker" => "Sticker Print",
+                                "patient_journey_print_cm_stiker" => "CM Sticker Print",
+                            ],
+
+                            "Donor Journey" => [
+                                "donor_journey_view_own" => "View Own",
+                                "donor_journey_view_bank" => "View Bank",
+                                "donor_journey_view_all" => "View All",
+                            ],
+
+                            "Blood Stock" => [
+                                "blood_stock_view_own" => "View Own",
+                                "blood_stock_view_bank" => "View Bank",
+                                "blood_stock_view_all" => "View All",
+                            ],
+
+                            "Consumables Stock" => [
+                                "consumbles_stock_view_own" => "View Own",
+                                "consumbles_stock_view_bank" => "View Bank",
+                                "consumbles_stock_view_all" => "View All",
+                                "consumbles_stock_add" => "Add",
+                                "consumbles_stock_edit" => "Edit",
+                                "consumbles_stock_delete" => "Delete",
+                            ],
+
+                            "Issue Consumables Stock" => [
+                                "issue_consumbles_stock_view_own" => "View Own",
+                                "issue_consumbles_stock_view_bank" => "View Bank",
+                                "issue_consumbles_stock_view_all" => "View All",
+                                "issue_consumbles_stock_add" => "Add",
+                            ],
+
+                            "Loan Master" => [
+                                "loan_master_view_own" => "View Own",
+                                "loan_master_view_bank" => "View Bank",
+                                "loan_master_view_all" => "View All",
+                                "loan_master_add" => "Add",
+                                "loan_master_edit" => "Edit",
+                                "loan_master_delete" => "Delete",
+                            ],
+
+                            "Allocate Fraction" => [
+                                "allocate_fraction_view_own" => "View Own",
+                                "allocate_fraction_view_bank" => "View Bank",
+                                "allocate_fraction_view_all" => "View All",
+                                "allocate_fraction_add" => "Add",
+                                "allocate_fraction_edit" => "Edit",
+                                "allocate_fraction_delete" => "Delete",
+                            ],
+
+                            "Send Fraction" => [
+                                "send_fraction_view_own" => "View Own",
+                                "send_fraction_view_bank" => "View Bank",
+                                "send_fraction_view_all" => "View All",
+                                "send_fraction_add" => "Add",
+                                "send_fraction_edit" => "Edit",
+                                "send_fraction_delete" => "Delete",
+                            ],
+
+                            "Received Outward" => [
+                                "received_outward_view_own" => "View Own",
+                                "received_outward_view_bank" => "View Bank",
+                                "received_outward_view_all" => "View All",
+                                "received_outward_add" => "Add",
+                                "received_outward_delete" => "Delete",
+                            ],
+
+                            "Loan Outward" => [
+                                "loan_outward_view_own" => "View Own",
+                                "loan_outward_view_bank" => "View Bank",
+                                "loan_outward_view_all" => "View All",
+                                "loan_outward_add" => "Add",
+                                "loan_outward_edit" => "Edit",
+                                "loan_outward_delete" => "Delete",
+                            ],
+
+                            "Camp Registration" => [
+                                "camp_registration_view_own" => "View Own",
+                                "camp_registration_view_bank" => "View Bank",
+                                "camp_registration_view_all" => "View All",
+                                "camp_registration_add" => "Add",
+                                "camp_registration_edit" => "Edit",
+                                "camp_registration_delete" => "Delete",
+                            ],
+
+                            "Camp Checklist" => [
+                                "camp_checklist_view_own" => "View Own",
+                                "camp_checklist_view_bank" => "View Bank",
+                                "camp_checklist_view_all" => "View All",
+                                "camp_checklist_add" => "Add",
+                                "camp_checklist_edit" => "Edit",
+                                "camp_checklist_delete" => "Delete",
+                            ],
+
+                            "Camp Duty" => [
+                                "camp_duty_view_own" => "View Own",
+                                "camp_duty_view_bank" => "View Bank",
+                                "camp_duty_view_all" => "View All",
+                                "camp_duty_add" => "Add",
+                                "camp_duty_edit" => "Edit",
+                                "camp_duty_delete" => "Delete",
+                            ],
+
+                            "Reports" => [
+                                "patient_report_view_own" => "Patient Report Own",
+                                "patient_report_view_bank" => "Patient Report Bank",
+                                "patient_report_view_all" => "Patient Report All",
+
+                                "donor_report_view_own" => "Donor Report Own",
+                                "donor_report_view_bank" => "Donor Report Bank",
+                                "donor_report_view_all" => "Donor Report All",
+
+                                "component_report_view_own" => "Component Report Own",
+                                "component_report_view_bank" => "Component Report Bank",
+                                "component_report_view_all" => "Component Report All",
+
+                                "mis_report_view_own" => "MIS Report Own",
+                                "mis_report_view_bank" => "MIS Report Bank",
+                                "mis_report_view_all" => "MIS Report All",
+
+                                "loan_report_view_own" => "Loan Report Own",
+                                "loan_report_view_bank" => "Loan Report Bank",
+                                "loan_report_view_all" => "Loan Report All",
+
+                                "counter_report_view_own" => "Counter Report Own",
+                                "counter_report_view_bank" => "Counter Report Bank",
+                                "counter_report_view_all" => "Counter Report All",
+
+                                "tti_report_view_own" => "TTI Report Own",
+                                "tti_report_view_bank" => "TTI Report Bank",
+                                "tti_report_view_all" => "TTI Report All",
+
+                                "qc_report_view_own" => "QC Report Own",
+                                "qc_report_view_bank" => "QC Report Bank",
+                                "qc_report_view_all" => "QC Report All",
+
+                                "blood_bag_report_view_own" => "Blood Bag Report Own",
+                                "blood_bag_report_view_bank" => "Blood Bag Report Bank",
+                                "blood_bag_report_view_all" => "Blood Bag Report All",
+
+                                "patient_disease_report_view_own" => "Disease Report Own",
+                                "patient_disease_report_view_bank" => "Disease Report Bank",
+                                "patient_disease_report_view_all" => "Disease Report All",
+                            ],
+
+                            "Blood Bank Master" => [
+                                "blood_bank_m_view_own" => "View Own",
+                                "blood_bank_m_view_bank" => "View Bank",
+                                "blood_bank_m_view_all" => "View All",
+                                "blood_bank_m_add" => "Add",
+                                "blood_bank_m_edit" => "Edit",
+                                "blood_bank_m_delete" => "Delete",
+                            ],
+
+                            "Blood Bank Staff" => [
+                                "blood_bank_staff_view_own" => "View Own",
+                                "blood_bank_staff_view_bank" => "View Bank",
+                                "blood_bank_staff_view_all" => "View All",
+                                "blood_bank_staff_add" => "Add",
+                                "blood_bank_staff_edit" => "Edit",
+                                "blood_bank_staff_delete" => "Delete",
+                            ],
+
+                            "Role Permission" => [
+                                "role_permission_view_own" => "View Own",
+                                "role_permission_view_bank" => "View Bank",
+                                "role_permission_view_all" => "View All",
+                                "role_permission_add" => "Add",
+                                "role_permission_edit" => "Edit",
+                                "role_permission_delete" => "Delete",
+                            ],
+
+                            "Banner" => [
+                                "banner_view_own" => "View Own",
+                                "banner_view_bank" => "View Bank",
+                                "banner_view_all" => "View All",
+                                "banner_add" => "Add",
+                                "banner_edit" => "Edit",
+                                "banner_delete" => "Delete",
+                            ],
+
+                            "Component" => [
+                                "component_view_own" => "View Own",
+                                "component_view_bank" => "View Bank",
+                                "component_view_all" => "View All",
+                                "component_add" => "Add",
+                                "component_edit" => "Edit",
+                                "component_delete" => "Delete",
+                            ],
+
+                            "Audit" => [
+                                "audit_view_own" => "View Own",
+                                "audit_view_bank" => "View Bank",
+                                "audit_view_all" => "View All",
+                            ],
+                        ];
+                    @endphp
+
+                    {{-- PERMISSION GRID (Readonly) --}}
+                   {{-- PERMISSION GRID (Show ONLY Enabled Permissions) --}}
+@foreach($modules as $module => $items)
+
+@php
+    // check if at least one permission is enabled in this module
+    $hasEnabled = false;
+    foreach($items as $key => $label){
+        if($permission->$key){
+            $hasEnabled = true;
+            break;
+        }
+    }
+@endphp
+
+@if($hasEnabled)
+<div class="module-container">
+    <div class="module-title">{{ $module }}</div>
+
+    <div class="perm-grid">
+
+        @foreach($items as $key => $label)
+
+            @if($permission->$key) {{-- show only enabled permission --}}
+            <div class="permission-box">
+                <span class="permission-label">{{ $label }}</span>
+
+                <label class="toggle-switch">
+                    <input type="checkbox" checked disabled>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            @endif
+
+        @endforeach
+
+    </div>
+</div>
+@endif
+
+@endforeach
+
+
+                    <div class="mt-3 text-end">
+                        <a href="{{ route('permissions.index', $company) }}" class="btn btn-secondary btn-sm">Back</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <x-footer />
+    </div>
+
+</div>
+
+</body>
+</html>
