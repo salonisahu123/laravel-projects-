@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <rect width="400" height="400" rx="40" fill="#44136e"/>
+  <g fill="#ffffff">
+    <!-- Circle -->
+    <circle cx="200" cy="165" r="95" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <!-- Lightbulb with Fountain Pen Nib inside -->
+    <path d="M200,105 C178,105 160,123 160,145 C160,160 168,172 178,185 L178,198 L222,198 L222,185 C232,172 240,160 240,145 C240,123 222,105 200,105 Z" fill="#ffffff"/>
+    <rect x="182" y="202" width="36" height="5" rx="2" fill="#ffffff"/>
+    <rect x="186" y="210" width="28" height="5" rx="2" fill="#ffffff"/>
+    <!-- Pen nib silhouette cutout -->
+    <polygon points="200,132 188,162 196,162 196,182 204,182 204,162 212,162" fill="#44136e"/>
+    <circle cx="200" cy="150" r="3" fill="#44136e"/>
+    <line x1="200" y1="132" x2="200" y2="150" stroke="#44136e" stroke-width="2"/>
+    <!-- Paintbrush Left -->
+    <path d="M132,178 L146,140 C146,140 148,135 152,142 C154,146 142,185 138,190 C134,195 128,188 132,178 Z" fill="#ffffff"/>
+    <!-- Pencil Right -->
+    <path d="M268,178 L254,140 C254,140 252,135 248,142 C246,146 258,185 262,190 C266,195 272,188 268,178 Z" fill="#ffffff"/>
+    <!-- Rays above bulb -->
+    <line x1="200" y1="85" x2="200" y2="95" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <line x1="172" y1="92" x2="178" y2="100" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <line x1="228" y1="92" x2="222" y2="100" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <!-- Laurel Wreath Left -->
+    <path d="M100,225 C80,180 85,130 115,90 C110,105 112,125 125,138 C115,120 115,100 128,82 C132,98 140,112 152,120 C140,105 140,88 150,72 C158,88 168,98 180,102 C170,88 172,72 182,58 C185,68 188,75 195,80 C182,105 168,140 162,175 C155,210 135,235 100,225 Z" opacity="0.95"/>
+    <!-- Laurel Wreath Right -->
+    <path d="M300,225 C320,180 315,130 285,90 C290,105 288,125 275,138 C285,120 285,100 272,82 C268,98 260,112 248,120 C260,105 260,88 250,72 C242,88 232,98 220,102 C230,88 228,72 218,58 C215,68 212,75 205,80 C218,105 232,140 238,175 C245,210 265,235 300,225 Z" opacity="0.95"/>
+    <path d="M130,240 Q200,270 270,240 Q200,255 130,240 Z" fill="#ffffff"/>
+    <polygon points="200,242 205,250 200,258 195,250" fill="#ffffff"/>
+  </g>
+  <text x="200" y="325" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">CREATIVITY</text>
+  <text x="200" y="360" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="8">CLUB</text>
+</svg>

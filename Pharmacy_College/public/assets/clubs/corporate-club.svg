@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <rect width="400" height="400" rx="40" fill="#740d17"/>
+  <g fill="#ffffff">
+    <!-- Globe Circle -->
+    <circle cx="200" cy="165" r="95" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <!-- Globe grid lines -->
+    <ellipse cx="200" cy="165" rx="55" ry="92" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="8 4"/>
+    <line x1="105" y1="165" x2="295" y2="165" stroke="#ffffff" stroke-width="4"/>
+    <ellipse cx="200" cy="165" rx="88" ry="48" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <!-- 3 Corporate Figures -->
+    <!-- Center Person -->
+    <circle cx="200" cy="128" r="18" fill="#ffffff"/>
+    <path d="M178,155 L222,155 L218,225 L182,225 Z" fill="#ffffff"/>
+    <polygon points="200,160 196,182 200,205 204,182" fill="#740d17"/>
+    <!-- Left Person -->
+    <circle cx="162" cy="148" r="14" fill="#ffffff"/>
+    <path d="M144,170 L174,170 L170,225 L148,225 Z" fill="#ffffff"/>
+    <polygon points="162,174 159,190 162,205 165,190" fill="#740d17"/>
+    <!-- Right Person -->
+    <circle cx="238" cy="148" r="14" fill="#ffffff"/>
+    <path d="M226,170 L256,170 L252,225 L230,225 Z" fill="#ffffff"/>
+    <polygon points="238,174 235,190 238,205 241,190" fill="#740d17"/>
+    <!-- Ascending Bar Chart & Arrow -->
+    <rect x="172" y="210" width="16" height="25" rx="2" fill="#ffffff" stroke="#740d17" stroke-width="2"/>
+    <rect x="192" y="195" width="16" height="40" rx="2" fill="#ffffff" stroke="#740d17" stroke-width="2"/>
+    <rect x="212" y="175" width="16" height="60" rx="2" fill="#ffffff" stroke="#740d17" stroke-width="2"/>
+    <path d="M165,230 Q220,210 270,172 L260,170 L275,165 L274,180 Z" fill="#ffffff"/>
+    <!-- Laurel Wreath Left -->
+    <path d="M100,225 C80,180 85,130 115,90 C110,105 112,125 125,138 C115,120 115,100 128,82 C132,98 140,112 152,120 C140,105 140,88 150,72 C158,88 168,98 180,102 C170,88 172,72 182,58 C185,68 188,75 195,80 C182,105 168,140 162,175 C155,210 135,235 100,225 Z" opacity="0.95"/>
+    <!-- Laurel Wreath Right -->
+    <path d="M300,225 C320,180 315,130 285,90 C290,105 288,125 275,138 C285,120 285,100 272,82 C268,98 260,112 248,120 C260,105 260,88 250,72 C242,88 232,98 220,102 C230,88 228,72 218,58 C215,68 212,75 205,80 C218,105 232,140 238,175 C245,210 265,235 300,225 Z" opacity="0.95"/>
+    <path d="M130,240 Q200,270 270,240 Q200,255 130,240 Z" fill="#ffffff"/>
+  </g>
+  <text x="200" y="325" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">CORPORATE</text>
+  <text x="200" y="360" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="8">CLUB</text>
+</svg>

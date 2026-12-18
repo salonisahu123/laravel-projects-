@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <rect width="400" height="400" rx="40" fill="#003594"/>
+  <g fill="#ffffff">
+    <!-- Circle -->
+    <circle cx="200" cy="165" r="95" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <!-- Athlete Running Silhouette -->
+    <circle cx="240" cy="120" r="14" fill="#ffffff"/>
+    <path d="M228,138 L254,152 L242,168 L220,154 L198,168 L170,148 L178,140 L198,154 L218,142 L228,138 Z" fill="#ffffff"/>
+    <path d="M210,158 L180,188 L142,225 L152,230 L188,198 L218,172 Z" fill="#ffffff"/>
+    <path d="M228,165 L242,192 L225,225 L238,230 L255,195 L238,165 Z" fill="#ffffff"/>
+    <!-- Laurel Wreath Left -->
+    <path d="M100,225 C80,180 85,130 115,90 C110,105 112,125 125,138 C115,120 115,100 128,82 C132,98 140,112 152,120 C140,105 140,88 150,72 C158,88 168,98 180,102 C170,88 172,72 182,58 C185,68 188,75 195,80 C182,105 168,140 162,175 C155,210 135,235 100,225 Z" opacity="0.95"/>
+    <!-- Laurel Wreath Right -->
+    <path d="M300,225 C320,180 315,130 285,90 C290,105 288,125 275,138 C285,120 285,100 272,82 C268,98 260,112 248,120 C260,105 260,88 250,72 C242,88 232,98 220,102 C230,88 228,72 218,58 C215,68 212,75 205,80 C218,105 232,140 238,175 C245,210 265,235 300,225 Z" opacity="0.95"/>
+    <path d="M130,240 Q200,270 270,240 Q200,255 130,240 Z" fill="#ffffff"/>
+    <polygon points="200,242 205,250 200,258 195,250" fill="#ffffff"/>
+  </g>
+  <text x="200" y="325" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">ATHLETE</text>
+  <text x="200" y="360" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="8">CLUB</text>
+</svg>

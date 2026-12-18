@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <rect width="400" height="400" rx="40" fill="#d4a024"/>
+  <!-- Laurel Wreath -->
+  <g fill="#ffffff">
+    <!-- Center Circle with Cine Camera & Film Strip -->
+    <circle cx="200" cy="165" r="95" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <!-- Head silhouette -->
+    <path d="M155,120 C140,135 135,160 145,185 C150,195 160,205 175,208 C170,205 165,198 165,190 C165,180 172,175 180,175 C185,175 190,178 190,183 C190,189 185,195 180,198 C175,200 170,201 168,205 C165,210 172,215 180,214 C158,212 145,195 142,175 C140,158 145,142 155,130 Z" fill="#ffffff"/>
+    <!-- Camera on Tripod -->
+    <rect x="175" y="148" width="46" height="30" rx="5" fill="#ffffff"/>
+    <circle cx="186" cy="133" r="13" fill="#ffffff"/>
+    <circle cx="186" cy="133" r="5" fill="#d4a024"/>
+    <circle cx="210" cy="133" r="13" fill="#ffffff"/>
+    <circle cx="210" cy="133" r="5" fill="#d4a024"/>
+    <polygon points="221,154 245,140 245,186 221,172" fill="#ffffff"/>
+    <!-- Tripod -->
+    <polygon points="195,178 198,178 180,235 176,235" fill="#ffffff"/>
+    <polygon points="198,178 201,178 218,235 214,235" fill="#ffffff"/>
+    <polygon points="197,178 200,178 199,235 197,235" fill="#ffffff"/>
+    <!-- Film strips projector beam -->
+    <polygon points="245,152 290,125 285,118 245,146" fill="#ffffff"/>
+    <polygon points="245,174 290,202 285,209 245,180" fill="#ffffff"/>
+    <!-- Laurel Wreath Left -->
+    <path d="M100,225 C80,180 85,130 115,90 C110,105 112,125 125,138 C115,120 115,100 128,82 C132,98 140,112 152,120 C140,105 140,88 150,72 C158,88 168,98 180,102 C170,88 172,72 182,58 C185,68 188,75 195,80 C182,105 168,140 162,175 C155,210 135,235 100,225 Z" opacity="0.95"/>
+    <!-- Laurel Wreath Right -->
+    <path d="M300,225 C320,180 315,130 285,90 C290,105 288,125 275,138 C285,120 285,100 272,82 C268,98 260,112 248,120 C260,105 260,88 250,72 C242,88 232,98 220,102 C230,88 228,72 218,58 C215,68 212,75 205,80 C218,105 232,140 238,175 C245,210 265,235 300,225 Z" opacity="0.95"/>
+    <path d="M130,240 Q200,270 270,240 Q200,255 130,240 Z" fill="#ffffff"/>
+    <polygon points="200,248 204,258 214,258 206,264 209,274 200,268 191,274 194,264 186,258 196,258" fill="#ffffff"/>
+  </g>
+  <!-- Text -->
+  <text x="200" y="325" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="4">CINEMATIC</text>
+  <text x="200" y="360" font-family="'Montserrat', 'Arial Black', sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="8">CLUB</text>
+</svg>
