@@ -1,0 +1,1587 @@
+[
+  {
+    "id": "aryabhatta-club",
+    "file": "aryabhatta-club.blade.php",
+    "title": "Aryabhatta Club",
+    "subtitle": "WELCOME TO ARYABHATTA CLUB",
+    "category": "Technical & Research",
+    "icon": "📐",
+    "overview": "Aryabhatta Club activities aim to make mathematics engaging and real-world oriented through hands-on projects, puzzles, and creative modeling. Common activities include shape art, math scavenger hunts, 3D shape modeling, Rangometry, Vedic mathematics, and Math rap competitions, focusing on logical t...",
+    "fullOverview": "Aryabhatta Club activities aim to make mathematics engaging and real-world oriented through hands-on projects, puzzles, and creative modeling. Common activities include shape art, math scavenger hunts, 3D shape modeling, Rangometry, Vedic mathematics, and Math rap competitions, focusing on logical thinking, creativity, and mathematical application for school students.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Foundational Learning",
+        "bullets": [
+          "✓ Shape Art: Creating pictures, animals, or door hangings using geometric shapes.",
+          "✓ Math Puzzles: Engaging brain teasers and spatial pattern recognition.",
+          "✓ Identifying Shapes: Spotting and classifying geometric shapes in the surrounding environment."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Applied Mathematics",
+        "bullets": [
+          "✓ 3D Modeling: Making 3D models of prisms and pyramids.",
+          "✓ Pattern Jewellery: Designing jewellery using mathematical patterns, symmetry, and ratios.",
+          "✓ GST Calculation Charts: Practical financial literacy and tax calculation charts.",
+          "✓ Math Rap & Role-Play: Role-playing in \"Math Rap\" or mathematician scenarios."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Competitions & Games",
+        "bullets": [
+          "★ Rangometry: Using precision cut-outs to make creative Rangoli patterns.",
+          "★ Shapes Ladder: Arranging geometric shapes and figures by size.",
+          "★ Maths Cross Out: Strategic and fast-paced dice games.",
+          "★ Math Scavenger Hunts: Team-based clue-solving quests across mathematical checkpoints."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "athlete-club",
+    "file": "athlete-club.blade.php",
+    "title": "Athlete Club",
+    "subtitle": "WELCOME TO ATHLETE CLUB",
+    "category": "Sports & Wellness",
+    "icon": "🏃",
+    "overview": "Athlete Club activities focus on developing fundamental movements—running, jumping, and throwing—through structured training, games, and competitions for various ages. Key activities include sprinting, relay races, hurdles, long jump, high jump, and shot put.",
+    "fullOverview": "Athlete Club activities focus on developing fundamental movements—running, jumping, and throwing—through structured training, games, and competitions for various ages. Key activities include sprinting, relay races, hurdles, long jump, high jump, and shot put.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Running & Track",
+        "bullets": [
+          "✓ Sprints: 60m, 100m, 200m, and 400m dashes.",
+          "✓ Distance/Endurance: Middle-distance (800m–3000m) and long-distance training.",
+          "✓ Relays: Team-based relay races often involving batons.",
+          "✓ Hurdles: Sprinting while jumping over hurdles.",
+          "✓ Race Walking: Specialized techniques for competitive race walking."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Jumping & Elevation",
+        "bullets": [
+          "✓ Long Jump & Triple Jump: Developing technical run-up, takeoff, and jumping techniques.",
+          "✓ High Jump: Fosbury Flop mechanics and jumping over the bar.",
+          "✓ Pole Vault: Using poles to jump over high bars with safety coordination."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Throwing Disciplines",
+        "bullets": [
+          "✓ Shot Put: Pushing a heavy metal ball using power glide techniques.",
+          "✓ Javelin & Discus: Throwing specialized aerodynamic equipment with release accuracy.",
+          "✓ Hammer Throw: Specialized rotational momentum and throwing technique."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Specialized Training",
+        "bullets": [
+          "★ Skill Development Games: \"Boulder Ball\" (tracking/evading) and \"Power Ball\" (change of direction).",
+          "★ Circuit Training: Stations for sprints, moving target jumps, hurdle jumps, and scissor high jumps.",
+          "★ Alternative Competitions: Scavenger hunts, relay games, and obstacle courses.",
+          "★ Trail & Cross Country: Running over natural terrain and mountainous trails."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cinematic-club",
+    "file": "cinematic-club.blade.php",
+    "title": "Cinematic Club",
+    "subtitle": "WELCOME TO CINEMATIC CLUB",
+    "category": "Culture & Arts",
+    "icon": "🎬",
+    "overview": "Cinematic Club engages members through curated film screenings, in-depth discussions, and hands-on production workshops, bridging the gap between active film appreciation and real-world filmmaking. Key activities include watching classic, international, and indie films, hosting film-based quizzes, o...",
+    "fullOverview": "Cinematic Club engages members through curated film screenings, in-depth discussions, and hands-on production workshops, bridging the gap between active film appreciation and real-world filmmaking. Key activities include watching classic, international, and indie films, hosting film-based quizzes, organizing film festivals, conducting workshops on cinematography and digital editing, and arranging interactive sessions with industry professionals to explore the art, technology, and business of cinema.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Screenings & Discussions",
+        "bullets": [
+          "✓ Curated Screenings: Regular exhibitions of indie masterpieces, world cinema classics, and thematic retrospectives.",
+          "✓ Moderated Cine-Talks: In-depth post-screening discussions analyzing narrative tropes, character arcs, and subtext.",
+          "✓ Film Review Writing: Structured workshops and columns on published film journalism and critical essays."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Production & Filmmaking",
+        "bullets": [
+          "✓ Short Films & Documentaries: End-to-end production of original fiction and non-fiction student film projects.",
+          "✓ Screenplay Labs: Storyboarding, treatment drafting, three-act structure, and dialogue writing circles.",
+          "✓ Directorial Mentorship: Guiding aspiring filmmakers through blocking, actor direction, and visual composition."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Seminars",
+        "bullets": [
+          "✓ Digital Editing & Post: Hands-on training in nonlinear editing suites (Premiere Pro, DaVinci Resolve).",
+          "✓ Cinematography & Lighting: Camera movement, lens choices, color grading, and studio 3-point lighting setups.",
+          "✓ Sound Design & Film Theory: Foley art, sync audio, soundscapes, and seminars on classic auteur cinema theory."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Trivia & Entertainment",
+        "bullets": [
+          "★ Movie Trivia Quizzes: Fast-paced multi-round cine-quizzes spanning global cinema, music, and directors.",
+          "★ Character Role-Plays: Thematic dramatization, iconic dialogue delivery, and costume cosplay showcases.",
+          "★ Film Marathons: Extended screening marathons dedicated to milestone cinematic franchises and directors."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Industry Interaction",
+        "bullets": [
+          "✓ Director & Producer Talks: Interactive webinars and guest lectures with established industry filmmakers.",
+          "✓ Studio & Set Visits: Educational field trips to professional production houses, sound studios, and editing bays.",
+          "✓ Film Festival Submissions: Guidance and curation support for entering national and international student festivals."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Themed Nights & Critique",
+        "bullets": [
+          "★ Themed Experiences: Outdoor campus screenings, open-air cinema nights, and franchise festivals.",
+          "★ Cinematic Debates: Panel debates exploring topics such as \"OTT vs. Theatres\" and the future of AI in filmmaking.",
+          "★ Film Criticism Circles: Comparative auteur studies analyzing how societal changes reflect on the silver screen."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "corporate-club",
+    "file": "corporate-club.blade.php",
+    "title": "Corporate Club",
+    "subtitle": "WELCOME TO CORPORATE CLUB",
+    "category": "Leadership & Business",
+    "icon": "💼",
+    "overview": "Corporate Club activities range from hands-on entrepreneurial ventures like market days, pitch competitions, and 3D product prototyping to financial literacy workshops and simulated stock trading. These initiatives foster leadership, teamwork, marketing skills, and financial literacy through practic...",
+    "fullOverview": "Corporate Club activities range from hands-on entrepreneurial ventures like market days, pitch competitions, and 3D product prototyping to financial literacy workshops and simulated stock trading. These initiatives foster leadership, teamwork, marketing skills, and financial literacy through practical experiences—such as creating comprehensive business plans, producing innovative marketing campaigns, and running student-led, real-world businesses.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Entrepreneurship",
+        "bullets": [
+          "✓ Market Day / Trade Fairs: Creating, marketing, and selling products/services within campus to master supply, demand, and profit margins.",
+          "✓ Business Plan Competitions: Pitching investor-ready business plans to esteemed panels (Diamond Challenge format).",
+          "✓ 3D Product Prototyping: Designing and 3D printing physical prototypes for manufacturing feasibility.",
+          "✓ Small-Scale Ventures: Running student-led print-on-demand stores, handicrafts, and digital agencies."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Marketing & Strategy",
+        "bullets": [
+          "✓ Ad-Making Contests: Crafting print, video, and pop-up digital ad campaigns to understand customer acquisition and branding.",
+          "✓ Case Study Competitions: Dissecting complex Harvard/IIM business case studies and presenting turnaround strategies.",
+          "✓ Street Plays & CSR: Social awareness street plays on consumer rights, business ethics, and corporate sustainability."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Finance & Investment",
+        "bullets": [
+          "✓ Stock Market Simulation: Virtual trading leagues, portfolio management, and real-time equity market analysis.",
+          "✓ Financial Literacy Workshops: Practical seminars on personal finance, index investing, tax saving, and mutual funds.",
+          "✓ Banking & Cashflow Sims: Role-playing commercial banking operations, ledger balancing, and cashflow management."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Management & Growth",
+        "bullets": [
+          "★ Guest Speaker Sessions: Keynote fireside chats with CEOs, startup founders, and seasoned alumni leaders.",
+          "★ Simulated Internships: Immersive corporate role-play scenarios simulating executive decision-making.",
+          "★ Business Magazine / Digest: Monthly student-edited journal covering global trends, startup news, and club milestones."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "creativity-club",
+    "file": "creativity-club.blade.php",
+    "title": "Creativity Club",
+    "subtitle": "WELCOME TO CREATIVITY CLUB",
+    "category": "Technical & Research",
+    "icon": "🎨",
+    "overview": "Creativity Club activities foster innovation and self-expression through diverse, hands-on projects including visual arts, DIY crafts, performing arts, and hands-on STEM challenges. Focusing on engaging themes like nature exploration, storytelling, and architectural building, our club encourages \"ou...",
+    "fullOverview": "Creativity Club activities foster innovation and self-expression through diverse, hands-on projects including visual arts, DIY crafts, performing arts, and hands-on STEM challenges. Focusing on engaging themes like nature exploration, storytelling, and architectural building, our club encourages \"outside the box\" thinking, collaborative teamwork, creative problem-solving, and lifelong artistic confidence.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Arts & Visual Crafts",
+        "bullets": [
+          "✓ Painting & Drawing: Stone painting, candle painting, portrait sketches, and collaborative murals.",
+          "✓ Craft-Making: Paper beads, DIY jewelry design, recycled material art, and decorated glass jars.",
+          "✓ Sculpting: Terracotta clay modelling, playdough shaping, and paper maché structures.",
+          "✓ Collage & Journaling: Vision boards, magazine cutouts, and creative memory books."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "STEM & Innovation",
+        "bullets": [
+          "✓ Building Projects: LEGO engineering, bridge building challenges, and recycled structural design.",
+          "✓ Science Experiments: Polymer slime making, botanical seed bombs, and \"water watch\" stations.",
+          "✓ Technology & Coding: Basic game logic, scratch programming, and stop-motion animation video labs."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Drama & Literature",
+        "bullets": [
+          "✓ Theatre & Drama: Improvisation games, shadow puppetry, street skits, and character roleplay.",
+          "✓ Creative Writing: Storytelling circles, poetry slams, scriptwriting, and comic strip illustration.",
+          "✓ Music & Dance: Choreographed routines, crafting DIY instruments, and campus talent showcases."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Nature & Eco-Crafts",
+        "bullets": [
+          "★ Nature Art: Leaf stamping, botanical mandalas, sun prints, and nature bracelet crafts.",
+          "★ Green Gardening: Upcycled bird feeder creation, growing micro-sprouts, and herbal planters.",
+          "★ Recycled Paper Making: Crafting custom handmade paper sheets from scrap paper pulp."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cv-raman-club",
+    "file": "cv-raman-club.blade.php",
+    "title": "CV Raman Club",
+    "subtitle": "WELCOME TO CV RAMAN CLUB",
+    "category": "Technical & Research",
+    "icon": "🔭",
+    "overview": "CV Raman Club activities focus on promoting scientific temper, empirical investigation, and innovation among young researchers through hands-on activities, real-world experiments, and technical events. Named in reverence to Bharat Ratna Sir C.V. Raman (Nobel Laureate in Physics), the club inspires s...",
+    "fullOverview": "CV Raman Club activities focus on promoting scientific temper, empirical investigation, and innovation among young researchers through hands-on activities, real-world experiments, and technical events. Named in reverence to Bharat Ratna Sir C.V. Raman (Nobel Laureate in Physics), the club inspires students to explore the wonders of physics, applied chemistry, rocketry, and modern STEM innovation beyond classroom boundaries.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Scientific Demonstrations",
+        "bullets": [
+          "✓ Density Principles: Demonstrating buoyancy, fluid dynamics, and the floating lemon experiment.",
+          "✓ Electric Circuits: Hands-on wiring of series/parallel circuits, electromagnets, and Ohm's law setups.",
+          "✓ Magic-Themed Science: Engaging chemical reactions, color transitions, and optical illusions."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Rocketry",
+        "bullets": [
+          "✓ Water Bottle Rockets: Aerodynamics, pressurized propulsion modeling, and launch altitude challenges.",
+          "✓ Robotics & Automation: Sensor integration, microcontroller programming, and line-follower robots.",
+          "✓ Space Exploration: Seminars on satellite orbital mechanics, planetary science, and stargazing sessions."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "National Science Day",
+        "bullets": [
+          "★ Feb 28th Celebrations: Commemorating the discovery of the Raman Effect with keynotes and tributes.",
+          "★ Research Seminars: Paper presentations on emerging physics, biotechnology, and nano-materials.",
+          "★ Inter-College Quiz: Fast-paced multi-tier quiz tournaments on landmark scientific discoveries."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Exhibitions & Contests",
+        "bullets": [
+          "✓ Working Project Fairs: Showcasing functional working models of renewable energy and automation.",
+          "✓ Poster Presentations: Visual research infographics and innovative scientific hypotheses.",
+          "✓ Tech Olympiads: Problem-solving science hackathons and innovation hack-days."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Outreach & Eco-Care",
+        "bullets": [
+          "✓ Water & Sanitation Drives: Awareness campaigns promoting testing clean water and public hygiene.",
+          "✓ Organic Farming Initiatives: Student-led soil chemistry analysis, compost making, and organic patches.",
+          "✓ Rural Science Workshops: Demonstration camps introducing fundamental science to local schools."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Technical Excursions",
+        "bullets": [
+          "★ Science Centers & Planetariums: Experiential tours exploring astronomical telescopes and exhibits.",
+          "★ Industrial Site Visits: Touring manufacturing plants, power grids, and testing laboratories.",
+          "★ Research Lab Tours: Observing sophisticated analytical spectrometry and research equipment."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dance-club",
+    "file": "dance-club.blade.php",
+    "title": "Dance Club",
+    "subtitle": "WELCOME TO DANCE CLUB",
+    "category": "Culture & Arts",
+    "icon": "💃",
+    "overview": "Dance Club activities foster creativity, teamwork, and skill development through varied sessions, including dance battles, themed parties, and technique workshops in styles like hip hop or jazz. Activities include structured warm-ups, choreography creation, and fun, interactive games such as freeze ...",
+    "fullOverview": "Dance Club activities foster creativity, teamwork, and skill development through varied sessions, including dance battles, themed parties, and technique workshops in styles like hip hop or jazz. Activities include structured warm-ups, choreography creation, and fun, interactive games such as freeze dance and musical chairs to improve musicality and expression.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Fun & Interactive Games",
+        "bullets": [
+          "✓ Freeze Dance / Musical Statues: Dancing to music and stopping instantly when it pauses to practice control.",
+          "✓ Dance Battles / Showcase: Splitting into teams or pairs for friendly, energetic competitions.",
+          "✓ Pass the Move: A memory-building game where each person adds a new dance step to a sequence.",
+          "✓ Emoji Dance: Dancing while expressing specific emotions (e.g., happy, tired, confident).",
+          "✓ Limbo Dance-Off: Testing flexibility, rhythm, and body agility."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Skill Building & Education",
+        "bullets": [
+          "✓ Choreography Workshops: Learning or creating routines in various styles, including jazz, ballet, or hip-hop.",
+          "✓ Musicality Training: Exercises focusing on tempo changes, acting out lyrics, and dancing through different decades.",
+          "✓ Technique & Conditioning: Structured stretching and strengthening to improve form and flexibility.",
+          "✓ Improvisation Sessions: Developing confidence and personal style through expressive free dancing."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social & Specialized Events",
+        "bullets": [
+          "★ Glow Stick / Blacklight Party: A themed party wearing glow-in-the-dark paint or accessories.",
+          "★ Dance Scavenger Hunt: Searching for dance-themed items and performing moves at each location.",
+          "★ Team-Building Activities: Trust-building exercises for members to create a supportive, close-knit community.",
+          "★ DIY Instrument Workshop: Making DIY rhythm instruments to accompany dance moves and beats."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drama-club",
+    "file": "drama-club.blade.php",
+    "title": "Drama Club",
+    "subtitle": "WELCOME TO DRAMA CLUB",
+    "category": "Culture & Arts",
+    "icon": "🎭",
+    "overview": "College Drama Club activities include acting, directing, scriptwriting, stage management, and technical production like lighting and sound. Key activities include improvised scenes, mime performances, and producing full-length plays or street plays, often focusing on social issues. Workshops, warm-u...",
+    "fullOverview": "College Drama Club activities include acting, directing, scriptwriting, stage management, and technical production like lighting and sound. Key activities include improvised scenes, mime performances, and producing full-length plays or street plays, often focusing on social issues. Workshops, warm-up games, and theater workshops build confidence and acting skills.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Performances & Production",
+        "bullets": [
+          "✓ Mainstage Plays: Producing, directing, and acting in full-length theater productions.",
+          "✓ Street Plays (Nukkad Natak): Performing high-energy, social-issue-driven dramas in public spaces.",
+          "✓ Short Films & Skits: Scripting and filming short, creative projects.",
+          "✓ Mime Acts: Telling stories through movement and gesture, often focusing on themes like environmentalism, social issues, or emotions."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Skill Building",
+        "bullets": [
+          "✓ Improvisation Games: Spontaneous acting exercises such as Gibberish or Pass the Item to boost quick thinking and creativity.",
+          "✓ Voice & Diction Training: Exercises to improve vocal clarity, projection, and emotional range.",
+          "✓ Character Development Workshops: Exploring character backstory and motivation through roleplay."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Club & Team Activities",
+        "bullets": [
+          "★ Icebreaker Games: Activities designed to build trust and energy, such as Zip Zap Zop or Name Games.",
+          "★ Scriptwriting Sessions: Developing original scripts for competitions or showcases.",
+          "★ Technical Workshops: Learning skills in set design, makeup, costume design, lighting, and sound."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "entrepreneurs-club",
+    "file": "entrepreneurs-club.blade.php",
+    "title": "Entrepreneurs Club",
+    "subtitle": "WELCOME TO ENTREPRENEURS CLUB",
+    "category": "Leadership & Business",
+    "icon": "🚀",
+    "overview": "The Entrepreneurs Club (E-Cell) at SRGI serves as a high-octane launchpad for aspiring student founders and business innovators. It empowers students to transform disruptive ideas into viable, scalable, and market-ready startups through rigorous mentorship, incubation support, and investor connectiv...",
+    "fullOverview": "The Entrepreneurs Club (E-Cell) at SRGI serves as a high-octane launchpad for aspiring student founders and business innovators. It empowers students to transform disruptive ideas into viable, scalable, and market-ready startups through rigorous mentorship, incubation support, and investor connectivity.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Ideation & Prototyping",
+        "bullets": [
+          "✓ Design Thinking & Ideation Labs: Identifying market pain points, conducting user surveys, and rapid problem-solution fit mapping.",
+          "✓ Business Model Canvas (BMC): Formulating value propositions, revenue channels, cost structures, and key customer segments.",
+          "✓ MVP & Product Prototyping: Building minimum viable products, digital mockups, landing pages, and pilot test frameworks.",
+          "✓ IPR & Legal Clinics: Guidance on patents, trademark protection, company incorporation, and co-founder equity structuring."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Pitches, Grants & Funding",
+        "bullets": [
+          "✓ Campus Pitch Tank / Shark Tank: High-stakes pitching rounds in front of seasoned angel investors, venture capitalists, and CXOs.",
+          "✓ Seed Grants & Government Schemes: Mentorship for applying to Startup India, MSME incubation schemes, and student innovation funds.",
+          "✓ Elevator Pitch Sprints: 60-second lightning pitch exercises to master concise storytelling and investor persuasion.",
+          "✓ Valuation & Term Sheet Labs: Understanding startup equity dilution, cap tables, pre-seed/seed rounds, and due diligence."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Bootcamps & Live Markets",
+        "bullets": [
+          "★ Founder Talks & AMA Sessions: Interactive fireside chats and case studies with successful startup founders and alumni entrepreneurs.",
+          "★ Campus Market Days & Flea Stalls: Live pop-up trade fairs where student teams market and sell real products to test consumer demand.",
+          "★ 48-Hour Startup Hackathons: Weekend venture marathons taking an initial idea to a functional prototype and investor-ready deck.",
+          "★ E-Summit & Startup Expo: Annual flagship entrepreneurship summit featuring panel discussions, expo booths, and networking mixers."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "event-management-club",
+    "file": "event-management-club.blade.php",
+    "title": "Event Management Club",
+    "subtitle": "WELCOME TO EVENT MANAGEMENT CLUB",
+    "category": "Leadership & Business",
+    "icon": "🎪",
+    "overview": "The Event Management Club at SRGI is the powerhouse behind the institution's vibrant cultural, academic, and social fabric. It empowers students to master end-to-end event planning, stage production, budget allocation, vendor relations, and live crowd logistics while creating world-class memories fo...",
+    "fullOverview": "The Event Management Club at SRGI is the powerhouse behind the institution's vibrant cultural, academic, and social fabric. It empowers students to master end-to-end event planning, stage production, budget allocation, vendor relations, and live crowd logistics while creating world-class memories for the entire campus.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Professional & Educational",
+        "bullets": [
+          "✓ Workshops & Seminars: Practical masterclasses on event budgeting, vendor negotiation, crisis control, time management, and networking skills.",
+          "✓ Guest Speaker Series: Inviting industry leaders, celebrity event planners, alumni managers, and local heroes to share insights.",
+          "✓ Venue Site Visits: Guided behind-the-scenes tours of convention centers, 5-star hotels, stadiums, and concert halls to learn venue management.",
+          "✓ TEDx & Thought Summits: Organizing independently licensed TEDx conferences, panel discussions, and symposiums."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social & Entertainment",
+        "bullets": [
+          "✓ Themed Parties & Costume Balls: Cosplay galas, retro masquerades, Halloween fests, Bollywood nights, and annual formal balls.",
+          "✓ Cultural & Art Festivals: Multi-cultural fests, street food carnivals, open-air art exhibitions, musical jam sessions, and folk celebrations.",
+          "✓ Game Nights & Competitions: High-energy trivia nights, meme-making contests, talent shows, and campus-wide treasure hunts.",
+          "✓ Adventure & Sports Events: Outdoor camping expeditions, obstacle challenges, sports tournaments, and paintball face-offs."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Fundraising & Social Impact",
+        "bullets": [
+          "★ Charity Gala Events: Charity fashion shows, talent nights, cultural concerts, and campus pet shows to raise community funds.",
+          "★ Community Service Projects: Organizing campus blood donation drives, NGO collaboration drives, and cleanliness campaigns.",
+          "★ Charity Auctions & Flea Markets: Silent auctions, donated artwork sales, and second-hand book fairs for philanthropic causes.",
+          "★ Awareness Campaigns: Public health, mental wellness, and sustainability flash mobs and awareness stalls."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Skill-Building & Teamwork",
+        "bullets": [
+          "✓ Peer Skill Swaps: Interactive sessions where members cross-train each other in graphic design, stage lighting, sound mixing, or PR marketing hacks.",
+          "✓ Secret Buddy Network: Pairing junior and senior club members to encourage mentorship, team bonding, and professional networking.",
+          "✓ Team Challenges: High-stakes scavenger hunts, escape room simulations, and timed crisis-management drill games.",
+          "✓ Public Speaking & Emceeing: Stage presence training, anchoring clinics, voice modulation, and audience engagement workshops."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Virtual & Hybrid Formats",
+        "bullets": [
+          "✓ Virtual Talent Shows: Live-streamed music, dance, and stand-up comedy showcases connecting students across campuses and cities.",
+          "✓ Online Skill Masterclasses: Utilizing platforms like Zoom, Teams, and YouTube Live for expert webinars and digital production masterclasses.",
+          "✓ Virtual Networking Mixers: Using interactive breakout rooms, icebreaker games, and speed-networking rounds to foster connections.",
+          "✓ Hybrid Event Production: Synchronizing physical stage cameras, virtual audience chats, and live voting polls simultaneously."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Mega Festivals & Galas",
+        "bullets": [
+          "★ Annual Cultural Fest: Multi-day flagship extravaganza featuring celebrity singer nights, DJ wars, fashion runway shows, and rock battles.",
+          "★ Annual Excellence & Award Galas: High-profile felicitations, black-tie ceremonies, student leadership awards, and convocation protocol.",
+          "★ Sponsorship & Corporate Expo: Pitching to multinational corporate sponsors, organizing brand stalls, and managing brand activation zones.",
+          "★ Post-Event Audits & Analytics: Footfall analytics, budget reconciliations, stakeholder feedback surveys, and documentary report generation."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "food-and-nutrition-club",
+    "file": "food-and-nutrition-club.blade.php",
+    "title": "Food and Nutrition Club",
+    "subtitle": "WELCOME TO FOOD AND NUTRITION CLUB",
+    "category": "Technical & Research",
+    "icon": "🥗",
+    "overview": "Food and Nutrition Club activities focus on engaging, hands-on learning to promote healthy eating, culinary skills, and nutritional awareness among participants. Key activities include interactive games (nutrition relay, sorting food groups), cooking demonstrations, gardening, taste tests, and analy...",
+    "fullOverview": "Food and Nutrition Club activities focus on engaging, hands-on learning to promote healthy eating, culinary skills, and nutritional awareness among participants. Key activities include interactive games (nutrition relay, sorting food groups), cooking demonstrations, gardening, taste tests, and analyzing nutrition labels, often aimed at fostering lifelong healthy habits.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Interactive Nutrition Games",
+        "bullets": [
+          "✓ Nutrition Relay / Hopscotch: Classifying food items into groups (Grains, Fruits, Vegetables, Protein, Dairy) while engaging in physical activity.",
+          "✓ Food Detectives: Solving food \"mysteries\" and sorting \"healthy vs. unhealthy\" cards.",
+          "✓ Nutri-Bingo & Treasure Hunts: Finding specific nutrients in an educational school setting."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Culinary Skills & Food Exploration",
+        "bullets": [
+          "✓ Cooking Demos & Kids' Choice Kabobs: Preparing simple, healthy recipes to learn essential culinary skills.",
+          "✓ Taste Tests: Trying new fruits and vegetables to encourage exploring diverse healthy foods.",
+          "✓ Garden to Table: Growing fresh produce and understanding where our food comes from.",
+          "✓ Cooking Around the World: Exploring cultural food traditions and dietary heritage."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Educational & Practical Activities",
+        "bullets": [
+          "★ Reading Labels: Analyzing food packaging to understand nutrients, calories, and sugar content.",
+          "★ Creating a \"Healthy Plate\": Designing balanced meals using USDA and dietary guidelines.",
+          "★ Menu Planning: Learning to plan a wholesome, balanced menu for a full day."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Community Engagement",
+        "bullets": [
+          "✓ Cafeteria Takeover: Decorating the cafeteria with nutrition posters or creating a \"shared table\" for students to share food.",
+          "✓ Farmer Guest Speakers: Hosting local farmers to speak on sustainable farming and agricultural practices.",
+          "✓ Food Drives / Donations: Organizing community-driven nutrition events and donation drives."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Activity Ideas by Theme",
+        "bullets": [
+          "★ Budget-Friendly Eating: Cooking and meal planning on a budget.",
+          "★ Sustainability: Learning techniques and daily habits to reduce food waste.",
+          "★ Sports Nutrition: Understanding food as fuel to optimize energy, athletic stamina, and fitness."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "humour-club",
+    "file": "humour-club.blade.php",
+    "title": "Humour Club",
+    "subtitle": "WELCOME TO HUMOUR CLUB",
+    "category": "Culture & Arts",
+    "icon": "🎭",
+    "overview": "The Humour Club is dedicated to stand-up, improv, and satire to help students de-stress and express creativity. Common activities include hosting open mic nights, laughter workshops, sketch performances, and satirical news sessions. These clubs provide a supportive environment to develop wit, confid...",
+    "fullOverview": "The Humour Club is dedicated to stand-up, improv, and satire to help students de-stress and express creativity. Common activities include hosting open mic nights, laughter workshops, sketch performances, and satirical news sessions. These clubs provide a supportive environment to develop wit, confidence, and community.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Open Mics & Comedy Nights",
+        "bullets": [
+          "✓ Regular, low-pressure opportunities for students to perform stand-up routines."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Laughter Yoga Sessions",
+        "bullets": [
+          "✓ Organized sessions focusing on physical and mental well-being through intentional laughter and breathing."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Competitions",
+        "bullets": [
+          "★ Workshops on comedic timing and fun contests like \"Wrong Answers Only\" or laughter flash mobs."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social Media Content",
+        "bullets": [
+          "✓ Creating comedic content, such as meme-making or satirical videos."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innovation-club",
+    "file": "innovation-club.blade.php",
+    "title": "Innovation Club",
+    "subtitle": "WELCOME TO INNOVATION CLUB",
+    "category": "Technical & Research",
+    "icon": "💡",
+    "overview": "Innovation clubs shall foster creativity and entrepreneurship through hands-on activities, workshops, and mentorship. Key activities include organizing science fairs, ideation workshops, brainstorming sessions for product development, and networking with industry experts. The club aims to drive tech...",
+    "fullOverview": "Innovation clubs shall foster creativity and entrepreneurship through hands-on activities, workshops, and mentorship. Key activities include organizing science fairs, ideation workshops, brainstorming sessions for product development, and networking with industry experts. The club aims to drive technical innovation, develop creative thinkers, and support startups.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Ideation & Brainstorming",
+        "bullets": [
+          "✓ Hosting regular sessions to generate new concepts and solve challenges."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Seminars",
+        "bullets": [
+          "✓ Organizing training on emerging technologies, design thinking, and intellectual property rights."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Project Prototyping",
+        "bullets": [
+          "✓ Providing resources, tools, and labs for students to build prototypes from their ideas."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Competitions & Hackathons",
+        "bullets": [
+          "★ Conducting inter-college innovation fairs, coding contests, and science competitions to foster healthy competition."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Industry & Expert Interaction",
+        "bullets": [
+          "✓ Inviting professionals to mentor students and hosting guest lectures for career-focused problem-solving."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Field Trips",
+        "bullets": [
+          "★ Visiting industries, research institutions, and incubators."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social Impact Projects",
+        "bullets": [
+          "✓ Encouraging solutions to local community issues."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Startup Mentorship",
+        "bullets": [
+          "★ Providing support in business planning and market strategy for student entrepreneurs."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Science & Innovation Fairs",
+        "bullets": [
+          "✓ Showcasing student innovations and prototypes."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Idea Pitching Events",
+        "bullets": [
+          "✓ Students pitch their ideas to investors or faculty."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Technology Demonstrations",
+        "bullets": [
+          "★ Showcasing new tools like AI, Robotics, or 3D printing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "instrumental-club",
+    "file": "instrumental-club.blade.php",
+    "title": "Instrumental Club",
+    "subtitle": "WELCOME TO INSTRUMENTAL CLUB",
+    "category": "Culture & Arts",
+    "icon": "🎸",
+    "overview": "Instrumental club activities in institute shall foster musical skill, teamwork, and relaxation through regular practice sessions, workshops, and ensemble rehearsals (e.g., jazz, classical, or folk groups). Common activities include organizing live performances, talent shows, and inter-collegiate mus...",
+    "fullOverview": "Instrumental club activities in institute shall foster musical skill, teamwork, and relaxation through regular practice sessions, workshops, and ensemble rehearsals (e.g., jazz, classical, or folk groups). Common activities include organizing live performances, talent shows, and inter-collegiate music competitions. These clubs often focus on skill development, covering aspects like sight-reading, music theory, and instrument maintenance.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Performance Groups",
+        "bullets": [
+          "✓ Forming bands, orchestras, string ensembles, percussion groups, or jazz ensembles."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Training",
+        "bullets": [
+          "✓ Guitar basics, notation (tablature) reading, musical note recognition, and reading chord progressions."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Live Events",
+        "bullets": [
+          "✓ Organizing \"Battle of the Bands,\" open mic nights, and musical evenings."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Cultural & Folk Music",
+        "bullets": [
+          "★ Teaching traditional musical instruments and folk songs."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Collaborations",
+        "bullets": [
+          "✓ Performing in university cultural fests, theatre productions, or accompanying vocalists."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Recording & Technical Skills",
+        "bullets": [
+          "★ Learning to record, edit, and produce sound for media or live events."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it-club",
+    "file": "it-club.blade.php",
+    "title": "IT Club",
+    "subtitle": "WELCOME TO IT CLUB",
+    "category": "Technical & Research",
+    "icon": "💻",
+    "overview": "IT Club activities enhance technical skills, foster innovation, and provide robust industry exposure through hands-on workshops, coding competitions, hackathons, and seminars on cutting-edge technologies like AI and cybersecurity. The club bridges the academic-industry divide through industrial visi...",
+    "fullOverview": "IT Club activities enhance technical skills, foster innovation, and provide robust industry exposure through hands-on workshops, coding competitions, hackathons, and seminars on cutting-edge technologies like AI and cybersecurity. The club bridges the academic-industry divide through industrial visits, technical masterclasses, open-source development, and community digital literacy drives.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Coding & Competitions",
+        "bullets": [
+          "✓ Hackathons (24-48h Challenges): Rapid sprint hackathons building functional software MVPs for real-world problem statements.",
+          "✓ Blind Coding & Debugging Contests: Writing code with monitors off and timed bug-hunting challenges in C++, Java, and Python.",
+          "✓ Competitive Programming (DSA): Algorithm problem solving on LeetCode and Codeforces covering dynamic programming and graphs.",
+          "✓ IT Treasure Hunts & Tech Quizzes: Cryptographic clues, terminal scavenger hunts, and fast-paced tech trivia showdowns."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Skill Building",
+        "bullets": [
+          "✓ Web & App Development: Hands-on training in React, Next.js, Node.js, Flutter, TailwindCSS, and REST APIs.",
+          "✓ Cybersecurity & Ethical Hacking: Penetration testing, Capture The Flag (CTF) arenas, OWASP Top 10, and network security.",
+          "✓ AI, Machine Learning & Robotics: Neural networks, OpenCV computer vision, NLP chatbots, and embedded robotics projects.",
+          "✓ Cloud & DevOps Tools: Mastering Linux command line, Git/GitHub, Docker containers, CI/CD, and AWS Cloud services."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Industry & Career Exposure",
+        "bullets": [
+          "✓ Tech Talks & Architect Seminars: Fireside masterclasses led by principal software engineers and CTOs.",
+          "✓ Industrial Visits to IT Parks: Educational field trips to leading MNC tech campuses and software development hubs.",
+          "✓ Mock Technical Interviews: System design simulations, FAANG-style whiteboarding, and algorithmic coding practice.",
+          "✓ Resume & Portfolio Clinics: Optimizing GitHub profiles, building live portfolio sites, and LinkedIn branding."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Tech Fests & Open Source",
+        "bullets": [
+          "★ Annual Tech Fest & Project Expo: Flagship festival featuring software expos, robot races, and tech displays.",
+          "★ Open-Source Contribution Drives: Mentoring students through Git pull requests, repositories, and Hacktoberfest.",
+          "★ Research Paper Presentations: Presenting papers on quantum computing, blockchain, and edge intelligence.",
+          "★ Tech Meme & UI/UX Contests: Creative contests celebrating programmer memes, tech design, and UI challenges."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social & Community Outreach",
+        "bullets": [
+          "✓ School Digital Literacy Drives: Conducting computing, internet navigation, and introductory coding at local schools.",
+          "✓ Cyber Safety Campaigns: Educating students and citizens about phishing, password hygiene, and 2FA protection.",
+          "✓ E-Waste Collection & Recycling: Campus drives to responsibly collect obsolete hardware and electronics for recycling.",
+          "✓ NGO Tech Support: Building free websites, donation portals, and databases for local non-profit organizations."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Real-World Project Labs",
+        "bullets": [
+          "★ Campus Utility Development: Building campus navigation apps, event registration systems, and digital portals.",
+          "★ Agile Sprints & Scrum Teams: Working in structured teams with sprint planning, stand-ups, and code reviews.",
+          "★ Full-Lifecycle Cloud Deployment: Deploying web and mobile apps to live cloud infrastructure with CI/CD and SSL.",
+          "★ Peer Code Review Circles: Refining code readability, automated testing, modular architecture, and documentation."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leadership-club",
+    "file": "leadership-club.blade.php",
+    "title": "Leadership Club",
+    "subtitle": "WELCOME TO LEADERSHIP CLUB",
+    "category": "Leadership & Business",
+    "icon": "👑",
+    "overview": "Leadership club activities in college are designed to foster essential skills like communication, team management, problem-solving, and confidence through practical, hands-on experiences. Common activities include organizing campus events, conducting leadership workshops, participating in community ...",
+    "fullOverview": "Leadership club activities in college are designed to foster essential skills like communication, team management, problem-solving, and confidence through practical, hands-on experiences. Common activities include organizing campus events, conducting leadership workshops, participating in community service projects, and engaging in peer mentoring, all of which prepare students for future leadership roles.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Organizing Events & Competitions",
+        "bullets": [
+          "✓ Students gain experience in project management, budgeting, and marketing by hosting cultural festivals, business competitions, or conferences."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Seminars",
+        "bullets": [
+          "✓ Organizing or attending sessions on topics such as public speaking, negotiation, or strategic thinking, including specialized workshops on leadership styles."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Community Service & Volunteering",
+        "bullets": [
+          "✓ Leading social initiatives like food drives, environmental cleanups, or charity events develops community-focused leadership."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Peer Mentoring & Tutoring",
+        "bullets": [
+          "★ Experienced students guide younger peers, improving their coaching, empathy, and conflict-resolution skills."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Group Simulations & Games",
+        "bullets": [
+          "✓ Interactive activities like the \"Marshmallow Challenge\" (building structures), \"Minefield\" (guiding blindfolded partners), or \"Escape Rooms\" improve team collaboration and decision-making under pressure."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Student Government & Committees",
+        "bullets": [
+          "★ Taking on roles within student councils, acting as resident advisors (RAs), or leading extracurricular clubs provides direct management experience."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "literature-club",
+    "file": "literature-club.blade.php",
+    "title": "Literature Club",
+    "subtitle": "WELCOME TO LITERATURE CLUB",
+    "category": "Technical & Research",
+    "icon": "📖",
+    "overview": "College Literature Clubs aims to foster love for reading and writing through engaging activities like book discussions, poetry slams, creative writing workshops, and debates. These clubs, often aimed at improving communication skills and critical thinking, organize events such as guest author sessio...",
+    "fullOverview": "College Literature Clubs aims to foster love for reading and writing through engaging activities like book discussions, poetry slams, creative writing workshops, and debates. These clubs, often aimed at improving communication skills and critical thinking, organize events such as guest author sessions, film screenings of adapted literature, literary quizzes, and publishing student work.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Reading and Discussion",
+        "bullets": [
+          "✓ Book clubs, literature circles, reading aloud sessions, and author studies."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Creative Writing",
+        "bullets": [
+          "✓ Creative writing workshops, \"write-a-thons,\" poetry writing, storytelling sessions, and fan fiction contests."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Performance & Communication",
+        "bullets": [
+          "✓ Poetry readings, public speaking, debating clubs, and drama/skit performances."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Interactive Events",
+        "bullets": [
+          "★ Literary quizzes, spelling bees, film adaptations screenings, and guest lectures from authors."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Creative Expression",
+        "bullets": [
+          "✓ Slogan writing, poster designing, and producing campus magazines or journals."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Literary Outreach",
+        "bullets": [
+          "★ Organizing literary festivals, community reading programs, and observing world literature days."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marketing-club",
+    "file": "marketing-club.blade.php",
+    "title": "Marketing Club",
+    "subtitle": "WELCOME TO MARKETING CLUB",
+    "category": "Leadership & Business",
+    "icon": "🎯",
+    "overview": "Marketing club of the institute aims to organize practical, hands-on activities that bridge the gap between theoretical marketing concepts and real-world application. Key activities include marketing simulations, brand/logo quiz competitions, Ad-Mad shows, case study challenges, and guest lectures f...",
+    "fullOverview": "Marketing club of the institute aims to organize practical, hands-on activities that bridge the gap between theoretical marketing concepts and real-world application. Key activities include marketing simulations, brand/logo quiz competitions, Ad-Mad shows, case study challenges, and guest lectures from industry professionals, aimed at developing skills in strategy, creativity, and consumer research.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Creative and Advertising Activities",
+        "bullets": [
+          "✓ Ad-Mad Shows: Teams create and perform humorous or innovative advertisements for given products.",
+          "✓ Poster/Brand Design: Competitions to create new logos, packaging, or marketing materials.",
+          "✓ \"Product Twist\": A creative activity where participants combine two unlikely products and develop a marketing strategy for the new, absurd item."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Strategy and Simulation Games",
+        "bullets": [
+          "✓ Marketing Simulations: Digital or table-top games that simulate market dynamics, price changes, and competition.",
+          "✓ Business Plan Contests: Developing comprehensive marketing plans and strategies for new or failing brands.",
+          "✓ Case Challenges: Analyzing real-world company marketing cases to provide solutions.",
+          "✓ Brand & Logo Quizzes: Testing knowledge of marketing trends, advertisements, and brand history."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Real-World Marketing Exposure",
+        "bullets": [
+          "★ Campus Bazaar/Live Sales: Students set up, market, and manage their own small stalls, gaining hands-on experience in selling.",
+          "★ Consumer Research Studies: Designing and running surveys to understand consumer behavior and preferences.",
+          "★ Guest Lectures and Webinars: Hosting marketing professionals, CMOS, and industry experts for talks.",
+          "★ Marketing Journals/Newsletters: Creating, editing, and publishing marketing insights and articles, such as a \"Monthly Marketing Newsletter\"."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Networking and Professional Growth",
+        "bullets": [
+          "✓ Workshops & Seminars: Sessions on modern marketing topics like digital marketing, social media marketing, and data analytics.",
+          "✓ Industry Visits: Touring marketing agencies or brand offices.",
+          "✓ Role-Playing Activities: Role-playing scenarios, such as product launches or press conferences, to build communication skills."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "media-club",
+    "file": "media-club.blade.php",
+    "title": "Media Club",
+    "subtitle": "WELCOME TO MEDIA CLUB",
+    "category": "Social & Media",
+    "icon": "🎥",
+    "overview": "The Institutional Media Club aims to foster creative and technical skills through hands-on activities like photography workshops, short film production, journalism, podcasting, and social media management. They promote campus culture by organizing film screenings, media fests, and managing digital c...",
+    "fullOverview": "The Institutional Media Club aims to foster creative and technical skills through hands-on activities like photography workshops, short film production, journalism, podcasting, and social media management. They promote campus culture by organizing film screenings, media fests, and managing digital content. Members gain practical experience in editing, reporting, and advertising.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Content Creation & Production",
+        "bullets": [
+          "✓ Short Film Making: Producing original short films and documentaries.",
+          "✓ Photography & Videography: Organizing workshops, photo walks, exhibitions, and covering campus events.",
+          "✓ Podcasting & Radio: Creating audio content, radio jingles, and managing web radio.",
+          "✓ Journalism & Editorial: Publishing campus newsletters, magazines, and running digital news portals.",
+          "✓ Digital Marketing/Content Creation: Creating content for college social media pages."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Skill Development",
+        "bullets": [
+          "✓ Technical Training: Workshops on video editing, graphic design, and audio mixing.",
+          "✓ Media Literacy: Conducting sessions on fact-checking, spotting fake news, and film appreciation.",
+          "✓ Anchoring & Journalism: Training in news reporting, scripting, and RJing."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Events & Competitions",
+        "bullets": [
+          "★ Media Fests: Organizing annual inter-collegiate media festivals featuring competitions in advertising, reporting, and photography.",
+          "★ Film Screenings: Hosting screenings of notable films and documentaries followed by discussions.",
+          "★ Field Trips: Organizing industry visits to media houses, studios, and production sets."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Publicity & Coverage",
+        "bullets": [
+          "✓ Event Promotion: Designing posters, brochures, and promotional videos for college events.",
+          "✓ Social Media Campaigns: Managing campaigns to highlight student achievements."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meditation-club",
+    "file": "meditation-club.blade.php",
+    "title": "Meditation Club",
+    "subtitle": "WELCOME TO MEDITATION CLUB",
+    "category": "Technical & Research",
+    "icon": "🧘",
+    "overview": "The Meditation club aims to enhance student well-being through activities like guided body scans, mindful walking, guided visualizations, and breath work to reduce stress and improve focus. Popular sessions include, this sensory exercise 5-4-3-2-1 groundings, mindful eating, gratitude journaling, an...",
+    "fullOverview": "The Meditation club aims to enhance student well-being through activities like guided body scans, mindful walking, guided visualizations, and breath work to reduce stress and improve focus. Popular sessions include, this sensory exercise 5-4-3-2-1 groundings, mindful eating, gratitude journaling, and this guided group meditation group meditations. These sessions, along with yoga and creative arts, provide a supportive space for mental relaxation and resilience.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Core Meditation Practices",
+        "bullets": [
+          "✓ Body Scan Meditation: Participants lie down and systematically bring awareness to different body parts to release tension, often guided by a facilitator.",
+          "✓ Guided Visualization/Imagery: Using the imagination to create a relaxing, safe \"mental location\" (e.g., a beach) to clear mental clutter, as described in this Calm blog post and this Positive Psychology article.",
+          "✓ Loving-Kindness Meditation: Focused on fostering positive emotions and self-compassion, according to this Calm blog post.",
+          "✓ Focused Breathing: A foundational practice involving quiet, deep, and slow breathing, focusing on the sensation of air entering and leaving the body."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Mindful & Sensory Activities",
+        "bullets": [
+          "✓ 5-4-3-2-1 Grounding Technique: A sensory activity identifying 5 things you see, 4 you can touch, 3 you hear, 2 you smell, and 1 you taste to stay present.",
+          "✓ Mindful Eating (Raisin Exercise): Slowing down the experience of eating a small item (like a raisin) to fully experience its texture, smell, and taste.",
+          "✓ Mindful Nature Walks: Walking slowly and focusing on the environment to connect with the present moment."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Creative and Social Activities",
+        "bullets": [
+          "✓ Mindfulness Journaling: Reflecting on gratitude or emotional states through writing.",
+          "✓ Mindfulness Coloring: Utilizing coloring books to practice focus and creativity.",
+          "✓ \"Thought Bath Mat\" Game: A fun activity using a rug to visualize stepping out of negative thoughts, as described in this Breathworks article.",
+          "✓ Object Storytelling: Exploring a natural object (like a leaf or stone) with all senses and sharing its significance."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Outcomes of Club Participation",
+        "bullets": [
+          "★ Reduced Stress/Anxiety: Helps manage the pressures of academic life."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "research-and-analytics-club",
+    "file": "research-and-analytics-club.blade.php",
+    "title": "Research & Analytics Club",
+    "subtitle": "WELCOME TO RESEARCH AND ANALYTICS CLUB",
+    "category": "Technical & Research",
+    "icon": "📈",
+    "overview": "Python, R, SQL, Tableau & Power BI",
+    "fullOverview": "Python, R, SQL, Tableau & Power BI",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Workshops & Training",
+        "bullets": [
+          "✓ Conducting hands-on workshops on tools like Python, R, SQL, Tableau, Power BI, and Excel."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Case Study Competitions",
+        "bullets": [
+          "✓ Hosting competitions to solve business problems using analytical techniques, such as Fidlatica and Avenir."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Live Projects & Internships",
+        "bullets": [
+          "★ Securing opportunities for students to work on real-time data projects with corporations."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Guest Lectures & Panel Discussions",
+        "bullets": [
+          "✓ Organizing sessions with industry experts, such as Colloquium or Ask Me Anything (AMA) sessions."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Knowledge Series & Research",
+        "bullets": [
+          "✓ Publishing newsletters, research blogs (e.g., Analytics Lens), and organizing journal clubs."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Annual Symposiums & Expos",
+        "bullets": [
+          "★ Conducting events like annual research summits or analytics fests to showcase student talent."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "saksharta-club",
+    "file": "saksharta-club.blade.php",
+    "title": "Saksharta Club",
+    "subtitle": "WELCOME TO SAKSHARTA CLUB",
+    "category": "Social & Media",
+    "icon": "🗳️",
+    "overview": "Form 6 Help Desks & Drives",
+    "fullOverview": "Form 6 Help Desks & Drives",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Voter Registration Drives",
+        "bullets": [
+          "✓ Organising help desks and awareness campaigns to assist eligible students in registering as voters.",
+          "✓ Assisting first-time voters in understanding and filling out Form 6.",
+          "✓ Encouraging eligible young citizens to participate in the electoral process."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Voter Awareness Campaigns (SVEEP)",
+        "bullets": [
+          "✓ Conducting workshops to create awareness about voter rights and responsibilities.",
+          "✓ Organising awareness rallies including Prabhat Pheri and human chains.",
+          "✓ Promoting informed, ethical and confident voting among students and young citizens."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "EVM & VVPAT Demonstrations",
+        "bullets": [
+          "✓ Organizing hands-on demonstrations to introduce students to Electronic Voting Machines.",
+          "✓ Explaining the role and working of VVPAT in the voting process.",
+          "✓ Helping students understand how voters can verify their vote through the voting system."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Competitions & Workshops",
+        "bullets": [
+          "★ Hosting poster making competitions focused on democracy and voting awareness.",
+          "★ Organising slogan writing and painting competitions to promote democratic values.",
+          "★ Conducting essay writing, speech and debate competitions on democracy and citizenship."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Specialized Days",
+        "bullets": [
+          "✓ Celebrating National Voters' Day – January 25 with awareness activities.",
+          "✓ Observing Constitution Day – November 26 through special programmes and awareness events.",
+          "✓ Organising pledges, quizzes and educational activities related to democracy and the Constitution."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Literacy Outreach",
+        "bullets": [
+          "★ Extending electoral literacy programmes beyond the campus to nearby communities.",
+          "★ Conducting Chunav Pathshala activities to increase electoral literacy in rural areas.",
+          "★ Helping communities understand voting rights, democratic participation and responsible citizenship."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sampurna-club",
+    "file": "sampurna-club.blade.php",
+    "title": "Sampurna Club (Personality Development)",
+    "subtitle": "WELCOME TO SAMPURNA CLUB",
+    "category": "Social & Media",
+    "icon": "🌟",
+    "overview": "Spoken English, Storytelling & Debate",
+    "fullOverview": "Spoken English, Storytelling & Debate",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Communication & Public Speaking",
+        "bullets": [
+          "✓ Training in spoken English, storytelling, debate, and seminars on professional etiquette."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Confidence & Soft Skills",
+        "bullets": [
+          "✓ Self-assessment quizzes, role-playing exercises, and workshops to eliminate stage fright."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Career Guidance & Leadership",
+        "bullets": [
+          "✓ Sessions on career acceleration, leadership grooming, teamwork exercises, and CV writing."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Technical & Modern Skills",
+        "bullets": [
+          "★ Coding sessions, AI for beginners, and hackathons under initiatives like Project Sampoorna."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social & Emotional Wellness",
+        "bullets": [
+          "✓ Meditation sessions (such as Sudarshan Kriya), yoga, self-defence workshops, and emotional intelligence webinars."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Cultural & Creative Activities",
+        "bullets": [
+          "★ Music, singing, drama, and art workshops designed to reduce stress and enhance creativity."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "singing-club",
+    "file": "singing-club.blade.php",
+    "title": "Singing Club",
+    "subtitle": "WELCOME TO SINGING CLUB",
+    "category": "Culture & Arts",
+    "icon": "🎤",
+    "overview": "Vocal Mastery & Riyaz Sessions",
+    "fullOverview": "Vocal Mastery & Riyaz Sessions",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Vocal Training & Riyaz",
+        "bullets": [
+          "✓ Daily riyaz routines, pitch correction, breath control, and vocal range expansion exercises."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Solo & Duet Competitions",
+        "bullets": [
+          "✓ Hosting intra-college and inter-collegiate singing contests across classical, Bollywood, and Western genres."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Choir & Band Ensembles",
+        "bullets": [
+          "★ Organizing collegiate choir performances, acapella groups, and collaborative fusion bands."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Masterclasses",
+        "bullets": [
+          "✓ Interactive masterclasses with professional singers, playback artists, and vocal coaches on mic techniques."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Stage & Live Concerts",
+        "bullets": [
+          "✓ Showcasing musical talent in annual fests, cultural nights, national celebrations, and musical showcases."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Studio Recording & Jamming",
+        "bullets": [
+          "★ Hands-on studio vocal recording, audio mixing basics, acoustic jamming circles, and karaoke leagues."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "social-media-club",
+    "file": "social-media-club.blade.php",
+    "title": "Social Media Club",
+    "subtitle": "WELCOME TO SOCIAL MEDIA CLUB",
+    "category": "Social & Media",
+    "icon": "📱",
+    "overview": "The Social Media Club at SRGI is designed to nurture digital communication, creative content generation, brand building, and social media analytics. Students gain practical experience in digital content creation, social campaign management, viral marketing strategies, video editing, and digital stor...",
+    "fullOverview": "The Social Media Club at SRGI is designed to nurture digital communication, creative content generation, brand building, and social media analytics. Students gain practical experience in digital content creation, social campaign management, viral marketing strategies, video editing, and digital storytelling to build high-impact online presences.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Content Creation & Design",
+        "bullets": [
+          "✓ Graphic designing, reel creation, viral short-form video production, and storytelling across Instagram, YouTube, and LinkedIn."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social Marketing & Growth",
+        "bullets": [
+          "✓ Campaign ideation, algorithm optimization, organic growth techniques, and digital brand promotion strategies."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Photography & Videography",
+        "bullets": [
+          "★ Event coverage, campus photoshoot sessions, cinematic video shooting, and post-production video editing."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Analytics & Insights",
+        "bullets": [
+          "✓ Tracking performance metrics, reach, engagement rates, hashtag research, and audience behavioral insights."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Workshops & Masterclasses",
+        "bullets": [
+          "✓ Interactive sessions with digital influencers, content creators, and social media strategists."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Live Streaming & Coverage",
+        "bullets": [
+          "★ Live streaming campus events, managing official college social handles, and driving student engagement."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "social-welfare-club",
+    "file": "social-welfare-club.blade.php",
+    "title": "Social Welfare Club",
+    "subtitle": "WELCOME TO SOCIAL WELFARE CLUB",
+    "category": "Social & Media",
+    "icon": "🤝",
+    "overview": "The Social Welfare Club aims to foster community engagement and personal growth through initiatives like blood donation camps, tree plantations, charity drives (food/clothes), and awareness campaigns on health and social issues. These clubs empower students, promote environmental sustainability, and...",
+    "fullOverview": "The Social Welfare Club aims to foster community engagement and personal growth through initiatives like blood donation camps, tree plantations, charity drives (food/clothes), and awareness campaigns on health and social issues. These clubs empower students, promote environmental sustainability, and support underserved communities through volunteering, orphanage visits, and rural education programs.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Community Health and Service",
+        "bullets": [
+          "✓ Organizing free medical checkups, blood donation camps, and supporting local orphanages or shelters."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Environmental Sustainability",
+        "bullets": [
+          "✓ Conducting tree plantation drives, plastic-free campus campaigns, and promoting eco-friendly practices."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Donation and Support Drives",
+        "bullets": [
+          "★ Collecting and distributing clothes, stationery, and food to under-privileged communities."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Education and Empowerment",
+        "bullets": [
+          "✓ Organizing workshops for women empowerment, menstrual hygiene awareness, and educational sessions for children in underserved areas."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Social Awareness Campaigns",
+        "bullets": [
+          "✓ Running campaigns on social issues such as road safety, digital literacy, and health awareness, sometimes leveraging social media."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Rural Development",
+        "bullets": [
+          "★ Adopting villages to conduct weekly awareness, hygiene, and health treatment services."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sports-club",
+    "file": "sports-club.blade.php",
+    "title": "Sports Club",
+    "subtitle": "WELCOME TO SPORTS CLUB",
+    "category": "Sports & Wellness",
+    "icon": "🏆",
+    "overview": "The Sports Club shall promote physical fitness, teamwork, and leadership through diverse activities, including inter-college tournaments, annual sports fests, and intramural competitions. Popular sports include cricket, football, basketball, volleyball, badminton, and table tennis, alongside indoor ...",
+    "fullOverview": "The Sports Club shall promote physical fitness, teamwork, and leadership through diverse activities, including inter-college tournaments, annual sports fests, and intramural competitions. Popular sports include cricket, football, basketball, volleyball, badminton, and table tennis, alongside indoor games like chess and carrom.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Intramural & Inter-College Tournaments",
+        "bullets": [
+          "✓ Hosting competitions for cricket, football, basketball, and volleyball, as well as sports meets (e.g., Dr. Abdul Kalam Sports Fests)."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Skill Development & Fitness",
+        "bullets": [
+          "✓ Specialized training sessions, workshops, and yoga classes to improve physical health and skills."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Individual Sports & Athletics",
+        "bullets": [
+          "★ Events like athletics (100m, 200m), long jump, high jump, Taekwondo, karate, and powerlifting."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Indoor & Recreational Games",
+        "bullets": [
+          "✓ Organizing regular tournaments for chess, carrom, and table tennis etc."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Fitness Challenges",
+        "bullets": [
+          "✓ Coordinating wellness programs and fitness challenges to promote healthy living."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Sports Promotions",
+        "bullets": [
+          "★ Organizing sports trivia, screenings of major sporting events, and athlete networking."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sustainable-agriculture-club",
+    "file": "sustainable-agriculture-club.blade.php",
+    "title": "Sustainable Agriculture Club",
+    "subtitle": "WELCOME TO SUSTAINABLE AGRICULTURE CLUB",
+    "category": "Social & Media",
+    "icon": "🌱",
+    "overview": "The Sustainable Agriculture Club at SRGI is dedicated to promoting eco-friendly farming methods, precision agriculture, organic crop cultivation, and sustainable natural resource management. The club empowers students with hands-on field experience, agro-technology exposure, soil health conservation...",
+    "fullOverview": "The Sustainable Agriculture Club at SRGI is dedicated to promoting eco-friendly farming methods, precision agriculture, organic crop cultivation, and sustainable natural resource management. The club empowers students with hands-on field experience, agro-technology exposure, soil health conservation, and community farming initiatives to advance climate-resilient agriculture.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "Organic Farming & Composting",
+        "bullets": [
+          "✓ Training in organic farming methods, vermicomposting, bio-fertilizers, and zero-budget natural farming practices."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Hydroponics & Precision Agritech",
+        "bullets": [
+          "✓ Hands-on workshops on soilless hydroponics, drip irrigation systems, IoT sensors, and smart greenhouse management."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Soil Health & Water Conservation",
+        "bullets": [
+          "★ Soil testing camps, watershed management, rainwater harvesting techniques, and crop rotation strategies."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Botanical Garden & Nursery",
+        "bullets": [
+          "✓ Maintaining campus botanical gardens, medicinal plant nurseries, seed banks, and urban terrace farming models."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Farmers Outreach & Workshops",
+        "bullets": [
+          "✓ Organizing awareness workshops for local farmers on sustainable crop yields, biological pest control, and agro-forestry."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Agri-Innovation & Research",
+        "bullets": [
+          "★ Student-led research in climate-resilient crop varieties, post-harvest processing, and sustainable supply chain models."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tech-gamers-club",
+    "file": "tech-gamers-club.blade.php",
+    "title": "Tech Gamers Club",
+    "subtitle": "WELCOME TO TECH GAMERS CLUB",
+    "category": "Technical & Research",
+    "icon": "🎮",
+    "overview": "The Tech Gamers Club in college aims to blend competitive e-sports, recreational gaming, and technical skill development. Common activities include hosting tournaments (Valorant, BGMI, FIFA), organizing game development workshops (Python/Pygame), game design sessions, VR/AR workshops, and hosting th...",
+    "fullOverview": "The Tech Gamers Club in college aims to blend competitive e-sports, recreational gaming, and technical skill development. Common activities include hosting tournaments (Valorant, BGMI, FIFA), organizing game development workshops (Python/Pygame), game design sessions, VR/AR workshops, and hosting themed gaming nights. These clubs foster community through collaboration, strategy, and industry-sponsored competitions.",
+    "pillars": [
+      {
+        "badge": "",
+        "title": "E-sports and Tournaments",
+        "bullets": [
+          "✓ Organizing inter-hostel or inter-college tournaments for popular titles like Valorant, BGMI, League of Legends, and Tekken."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Game Development and Design",
+        "bullets": [
+          "✓ Workshops focused on game development technologies, such as Python + Pygame, or using engines like Unreal Engine and Unity."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Technical Workshops & TechFests",
+        "bullets": [
+          "★ Conducting hands-on workshops on AR/VR technologies, AI in gaming, and hardware assembly races."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Casual Gaming Nights",
+        "bullets": [
+          "✓ Regular, relaxed meetups for social gaming, including tabletop RPGs, board games, and console gaming sessions."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Creative Competitions",
+        "bullets": [
+          "✓ Hosting events such as 3D designing challenges, code races, and app idea pitching competitions."
+        ]
+      },
+      {
+        "badge": "",
+        "title": "Gaming Career Exploration",
+        "bullets": [
+          "★ Hosting guest speakers from the gaming industry to discuss game design, esports management, and career paths."
+        ]
+      }
+    ]
+  }
+]
