@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Act T Connect</title>
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== BODY COLOR ===== */
+body{
+    background:#f4f6fb;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:240px;
+    height:100vh;
+    background:#ffffff;
+    border-right:1px solid #e9edf3;
+    transition:0.3s ease;
+    padding:10px 10px;
+}
+
+.sidebar.closed{
+    width:80px;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:700;
+ 
+    padding-left:10px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin-bottom: 8px;
+}
+
+.menu li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;   /* 🔥 underline remove */
+    color: #4a5568;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.menu li a i {
+    font-size: 20px;
+}
+
+/* Hover Effect */
+.menu li a:hover {
+    background: #f1f5ff;
+    color: #4f46e5;
+}
+
+/* Active Menu */
+.menu li.active a {
+    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    color: #fff;
+}
+
+
+.sidebar.closed .menu span{
+    display:none;
+}
+
+.sidebar.closed .logo{
+    display:none;
+}
+
+/* ===== MAIN ===== */
+.main{
+    margin-left:240px;
+    transition:0.3s ease;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar.closed + .main{
+    margin-left:80px;
+}
+
+/* ===== HEADER ===== */
+.header{
+    background:#ffffff;
+    padding:18px 30px;
+    border-bottom:1px solid #e9edf3;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.left-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.toggle-btn{
+    font-size:22px;
+    cursor:pointer;
+    color:#6b7280;
+}
+
+.welcome h2{
+    font-size:18px;
+    font-weight:600;
+}
+
+.welcome p{
+    font-size:13px;
+    color:#9ca3af;
+}
+
+/* ===== HEADER RIGHT ===== */
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.btn{
+    padding:7px 14px;
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile img{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+}
+
+/* side bar end  */
+
+/* ===== CONTENT AREA ===== */
+/* ===== CONTENT AREA ===== */
+.content{
+    padding:15px 15px;
+    padding-bottom:50px;
+    flex:1;
+}
+
+/* ===== CARDS GRID ===== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+/* ===== CARD DESIGN ===== */
+.card{
+    background:#ffffff;
+    padding:24px;
+    border-radius:18px;
+    border:1px solid #eef1f6;
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.07);
+}
+
+/* ===== TOP SECTION ===== */
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+/* ===== ICON BOX ===== */
+.icon-box{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    color:#fff;
+}
+
+/* Individual Icon Colors */
+.staff-card .icon-box{
+    background:linear-gradient(135deg,#4f46e5,#6366f1);
+}
+
+.application-card .icon-box{
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+.project-card .icon-box{
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+}
+
+.department-card .icon-box{
+    background:linear-gradient(135deg,#ec4899,#f472b6);
+}
+
+/* ===== BADGE ===== */
+.badge{
+    font-size:11px;
+    padding:5px 10px;
+    border-radius:20px;
+    font-weight:500;
+}
+
+.badge.positive{
+    background:#ecfdf5;
+    color:#16a34a;
+}
+
+.badge.neutral{
+    background:#f3f4f6;
+    color:#6b7280;
+}
+
+/* ===== TEXT STYLING ===== */
+.card h3{
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.card p{
+    font-size:13px;
+    color:#6b7280;
+}
+
+.card small{
+    display:block;
+    margin-top:10px;
+    font-size:12px;
+    color:#16a34a;
+}
+/* ===== FIXED FOOTER ===== */
+.footer{
+    position:fixed;
+    bottom:0;
+    left:240px;
+    width:calc(100% - 240px);
+    background:#ffffff;
+    border-top:1px solid #e9edf3;
+    padding:14px 30px;
+    font-size:13px;
+    color:#6b7280;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s ease;
+}
+
+.sidebar.closed + .main .footer{
+    left:80px;
+    width:calc(100% - 80px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* 
+*/
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+   
+    width:100%;
+}
+
+/* ================= TOP SECTION (TICKET + STATS) ================= */
+
+.ticket-wrapper{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap:25px;
+    width:100%;
+    align-items:stretch; /* IMPORTANT FOR SAME HEIGHT */
+}
+
+/* ================= CARD BASE ================= */
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    border:1px solid #eef1f6;
+    width:100%;
+    height:100%; /* IMPORTANT */
+    display:flex;
+    flex-direction:column;
+}
+
+/* ================= LEFT CHART CARD ================= */
+
+.chart-card h3{
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.chart-flex{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+/* ================= LEGEND ================= */
+
+.legend{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 30px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    font-size:13px;
+    color:#6b7280;
+}
+
+.legend-color{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    margin-right:8px;
+}
+
+/* ================= STAT CARD ================= */
+
+.stat-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.stat-number{
+    font-size:28px;
+    font-weight:600;
+}
+
+.stat-growth{
+    font-size:13px;
+    color:#16a34a;
+    margin-left:8px;
+}
+
+.stat-title{
+    font-size:14px;
+    color:#6b7280;
+}
+
+.stat-sub{
+    font-size:12px;
+    color:#9ca3af;
+    margin-top:4px;
+}
+
+.status-dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#22c55e;
+}
+
+/* ================= SECOND SECTION ================= */
+
+.wrapper{
+    padding:15px 0px;
+    width:100%;
+}
+
+/* LEFT FLEXIBLE | RIGHT RESPONSIVE */
+
+.grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:24px;
+    width:100%;
+    align-items:stretch; /* SAME HEIGHT */
+}
+
+/* ================= SMALL CARD ================= */
+
+.small-card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:20px;
+    border:1px solid #eef2f7;
+    box-shadow:0 4px 12px rgba(0,0,0,0.04);
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+.small-card h4{
+    margin-bottom:18px;
+    font-size:14px;
+    font-weight:600;
+    color:#111827;
+}
+
+.flex{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+/* ================= CHART WRAPPER ================= */
+
+.chart-wrapper{
+    position:relative;
+    width:100%;
+    max-width:400px;
+    height:300px;
+}
+
+.chart-wrapper canvas{
+    width:100% !important;
+    height:100% !important;
+}
+
+/* Center Text */
+
+.center-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+.center-text h2{
+    margin:0;
+    font-size:18px;
+    font-weight:600;
+    color:#111827;
+}
+
+.center-text span{
+    font-size:10px;
+    color:#9ca3af;
+}
+
+/* ================= CALENDAR CARD ================= */
+
+.calendar-card{
+    background:#ffffff;
+    border-radius:20px;
+    padding:25px;
+    border:1px solid #eef2f7;
+    box-shadow:0 6px 20px rgba(0,0,0,0.04);
+    width:100%;
+    height:100%; /* IMPORTANT FOR SAME HEIGHT */
+    display:flex;
+    flex-direction:column;
+}
+
+/* ================= CALENDAR HEADER ================= */
+
+.calendar-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.calendar-header h4{
+    font-size:16px;
+    font-weight:600;
+    color:#111827;
+}
+
+.calendar-header button{
+    border:none;
+    background:#f3f4f6;
+    padding:6px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.calendar-header button:hover{
+    background:#22c55e;
+    color:#fff;
+}
+
+/* ================= WEEKDAYS ================= */
+
+.calendar-weekdays{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    font-size:13px;
+    font-weight:500;
+    color:#9ca3af;
+    margin-bottom:12px;
+    text-align:center;
+}
+
+/* ================= DAYS GRID ================= */
+
+.calendar-days{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+}
+
+.calendar-days div{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:48px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.calendar-days div:hover{
+    background:#f3f4f6;
+}
+
+.today{
+    background:#22c55e;
+    color:#fff;
+    font-weight:600;
+    box-shadow:0 4px 12px rgba(34,197,94,0.3);
+}
+
+.other-month{
+    color:#d1d5db;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .ticket-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .chart-wrapper{
+        height:250px;
+    }
+}
+
+
+.dashboard{
+    max-width:1400px;
+    margin:auto;
+}
+
+.grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-bottom:25px;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.04);
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.card-header h4{
+    font-size:15px;
+    font-weight:600;
+}
+
+.menu{
+    cursor:pointer;
+    color:#9ca3af;
+}
+
+.center{
+    position:relative;
+    width:220px;
+    margin:auto;
+}
+
+.center-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+.stats-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    font-size:13px;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    display:inline-block;
+    margin-right:5px;
+}
+
+.purple{background:#7c3aed;}
+.orange{background:#f97316;}
+.yellow{background:#facc15;}
+
+.income{
+    font-size:22px;
+    margin-bottom:5px;
+}
+
+.growth{
+    font-size:13px;
+    color:#22c55e;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+th{
+    text-align:left;
+    color:#9ca3af;
+    padding-bottom:10px;
+}
+
+td{
+    padding:8px 0;
+}
+
+.pending{color:#f59e0b;font-weight:500;}
+.approved{color:#22c55e;font-weight:500;}
+
+/* 
+ */
+ .logo {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 220px;   /* size control */
+    height: auto;
+    object-fit: contain;
+}
+
+/* dropdown submenu */
+.submenu{
+    display:none;
+    padding-left:25px;
+}
+
+.submenu li{
+    margin:6px 0;
+}
+
+.submenu a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color:#555;
+}
+
+/* arrow icon */
+.arrow{
+    margin-left:auto;
+    transition:0.3s;
+}
+
+/* open dropdown */
+.dropdown.active .submenu{
+    display:block;
+}
+
+.dropdown.active .arrow{
+    transform:rotate(180deg);
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="logo">
+    <img src="https://project-management.actthost.com/build/images/logo-text.png" alt="Orlando Logo">
+</div>
+   <ul class="menu">
+    
+    <li class="active">
+        <a href="index.html">
+            <i class="ri-dashboard-3-line"></i>
+            <span>Dashboard</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="project.html">
+            <i class="ri-folder-2-line"></i>
+            <span>Project</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="task.html">
+            <i class="ri-task-line"></i>
+            <span>Task</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="timesheet.html">
+            <i class="ri-time-line"></i>
+            <span>Timesheet</span>
+        </a>
+    </li>
+
+<li class="dropdown">
+    <a href="javascript:void(0)" class="dropdown-toggle">
+        <i class="ri-coupon-3-line"></i>
+        <span>Ticket</span>
+        <i class="ri-arrow-down-s-line arrow"></i>
+    </a>
+
+    <ul class="submenu">
+
+            <li>
+            <a href="all-tickets.html">
+                <i class="ri-ticket-2-line"></i>
+                <span>All Tickets</span>
+            </a>
+        </li>
+            <li>
+            <a href="/ticket.html">
+                <i class="ri-ticket-2-line"></i>
+                <span>Over Tickets</span>
+            </a>
+        </li>
+    
+
+      
+
+   
+    </ul>
+</li>
+
+    <li>
+        <a href="event.html">
+            <i class="ri-calendar-event-line"></i>
+            <span>Event & Meetings</span>
+        </a>
+    </li>
+
+</ul>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div class="left-section">
+            <div class="toggle-btn" onclick="toggleSidebar()">
+                <i class="ri-menu-line"></i>
+            </div>
+            <div class="welcome">
+                <h2>Welcome Meaghan Lownest!</h2>
+                <p>Today is Saturday, 11th November 2025</p>
+            </div>
+        </div>
+
+        <div class="top-right">
+            <button class="btn">Sep 11 – Oct 10</button>
+            <button class="btn">Monthly</button>
+            <button class="btn">Filter</button>
+            <button class="btn">Export</button>
+
+            <div class="profile">
+                <img src="https://i.pravatar.cc/100" alt="">
+                <div>
+                    <div style="font-size:13px;font-weight:600;">Meaghan Lownest</div>
+                    <div style="font-size:12px;color:#9ca3af;">Sales manager</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+
+<div class="content">
+    <div class="cards">
+
+        <div class="card staff-card">
+            <div class="card-top">
+                <div class="icon-box">
+                    <i class="ri-team-line"></i>
+                </div>
+                <span class="badge positive">+12</span>
+            </div>
+            <h3>250</h3>
+            <p>Total number of staff</p>
+            <small>↑ 12 more than last quarter</small>
+        </div>
+
+        <div class="card application-card">
+            <div class="card-top">
+                <div class="icon-box">
+                    <i class="ri-file-list-3-line"></i>
+                </div>
+                <span class="badge positive">+0.2%</span>
+            </div>
+            <h3>200</h3>
+            <p>Total application</p>
+            <small>↑ 0.2% more than last quarter</small>
+        </div>
+
+        <div class="card project-card">
+            <div class="card-top">
+                <div class="icon-box">
+                    <i class="ri-briefcase-4-line"></i>
+                </div>
+                <span class="badge positive">+4%</span>
+            </div>
+            <h3>38</h3>
+            <p>Total projects</p>
+            <small>↑ 4% more than last quarter</small>
+        </div>
+
+        <div class="card department-card">
+            <div class="card-top">
+                <div class="icon-box">
+                    <i class="ri-building-4-line"></i>
+                </div>
+                <span class="badge neutral">No Change</span>
+            </div>
+            <h3>8</h3>
+            <p>Total departments</p>
+            <small style="color:#6b7280;">Without changes</small>
+        </div>
+
+    </div>
+
+    <div class="wrapper">
+    <div class="grid">
+
+        <!-- LEFT -->
+       <div class="card small-card">
+    <h4>Tickets By User</h4>
+
+    <div class="flex">
+        <div class="chart-wrapper">
+            <canvas id="chart"></canvas>
+            <div class="center-text">
+                <h2>265</h2>
+                <span>Total Tickets</span>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div><span class="dot" style="background:#4ade80"></span>Scarlett Evans</div>
+            <div><span class="dot" style="background:#f59e0b"></span>Avery Nelson</div>
+            <div><span class="dot" style="background:#60a5fa"></span>Daniel Baker</div>
+            <div><span class="dot" style="background:#22d3ee"></span>Oliver Roberts</div>
+            <div><span class="dot" style="background:#e879f9"></span>Chloe Foster</div>
+            <div><span class="dot" style="background:#fde047"></span>Christian Brooks</div>
+        </div>
+    </div>
+</div>
+
+        <!-- RIGHT -->
+<div class="card calendar-card">
+    <div class="calendar-header">
+        <h4 id="monthYear"></h4>
+        <div class="nav">
+            <button id="prevMonth">&#10094;</button>
+            <button id="nextMonth">&#10095;</button>
+        </div>
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <div class="calendar-days" id="calendarDays"></div>
+</div>
+
+    </div>
+     </div>
+
+
+
+
+<div class="dashboard">
+
+    <!-- Top Row -->
+    <div class="grid-3">
+
+        <!-- Staff Application Card -->
+        <div class="card">
+            <div class="card-header">
+                <h4>Staff applications card</h4>
+                <span class="menu">⋮</span>
+            </div>
+
+            <div class="center">
+                <canvas id="donutChart"></canvas>
+                <div class="center-text">
+                    <h2>200</h2>
+                    <span>Total application</span>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div><span class="dot purple"></span>100 Pending</div>
+                <div><span class="dot orange"></span>60 Approved</div>
+                <div><span class="dot yellow"></span>40 Rejected</div>
+            </div>
+        </div>
+
+        <!-- Annual Payroll -->
+        <div class="card">
+            <div class="card-header">
+                <h4>Annual payroll summary</h4>
+                <span class="menu">⋮</span>
+            </div>
+            <canvas id="barChart" height="220"></canvas>
+        </div>
+
+        <!-- Total Income -->
+        <div class="card">
+            <div class="card-header">
+                <h4>Total income</h4>
+                <span class="menu">⋮</span>
+            </div>
+
+            <h2 class="income">$11,800,000.00</h2>
+            <p class="growth">↑ 21% vs last month</p>
+
+            <canvas id="areaChart" height="200"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="grid-2">
+
+        <!-- Payment Vouchers -->
+        <div class="card">
+            <div class="card-header">
+                <h4>Payment vouchers</h4>
+                <span class="menu">⋮</span>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01</td>
+                        <td>Request for FARS for October 2022</td>
+                        <td>25/10/2025</td>
+                        <td class="pending">Pending</td>
+                    </tr>
+                    <tr>
+                        <td>02</td>
+                        <td>Request for project proposal fee</td>
+                        <td>19/10/2025</td>
+                        <td class="approved">Approved</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Budget History -->
+        <div class="card">
+            <div class="card-header">
+                <h4>Budget history</h4>
+                <span class="menu">⋮</span>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Budget No.</th>
+                        <th>Budgeted Amount</th>
+                        <th>Actual Amount</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01</td>
+                        <td>00211235</td>
+                        <td>$1,400,000.00</td>
+                        <td>$1,380,000.00</td>
+                        <td>25/10/2025</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div>© 2026 Act T Connect</div>
+        <div> | All Rights Reserved</div>
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("closed");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    new Chart(document.getElementById('chart'), {
+    type: 'doughnut',
+    data: {
+        datasets: [{
+            data: [45, 35, 50, 30, 55, 50],
+            backgroundColor: [
+                '#4ade80',
+                '#f59e0b',
+                '#60a5fa',
+                '#22d3ee',
+                '#e879f9',
+                '#fde047'
+            ],
+            borderWidth: 5,
+            borderRadius: 6,
+            borderColor: '#ffffff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+<script>
+    const monthYear = document.getElementById("monthYear");
+const calendarDays = document.getElementById("calendarDays");
+const prevMonth = document.getElementById("prevMonth");
+const nextMonth = document.getElementById("nextMonth");
+
+let currentDate = new Date();
+
+function renderCalendar(date) {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const lastDate = new Date(year, month + 1, 0).getDate();
+
+    monthYear.textContent = date.toLocaleString("default", {
+        month: "long",
+        year: "numeric"
+    });
+
+    calendarDays.innerHTML = "";
+
+    // Empty cells before first day
+    for (let i = 0; i < firstDay; i++) {
+        const emptyDiv = document.createElement("div");
+        emptyDiv.classList.add("other-month");
+        calendarDays.appendChild(emptyDiv);
+    }
+
+    // Actual days
+    for (let day = 1; day <= lastDate; day++) {
+        const dayDiv = document.createElement("div");
+        dayDiv.textContent = day;
+
+        const today = new Date();
+        if (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+            dayDiv.classList.add("today");
+        }
+
+        calendarDays.appendChild(dayDiv);
+    }
+}
+
+prevMonth.addEventListener("click", () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar(currentDate);
+});
+
+nextMonth.addEventListener("click", () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar(currentDate);
+});
+
+renderCalendar(currentDate);
+</script>
+
+<script>
+// DONUT
+new Chart(document.getElementById("donutChart"), {
+    type: 'doughnut',
+    data: {
+        datasets: [{
+            data: [100, 60, 40],
+            backgroundColor: ['#7c3aed','#f97316','#facc15'],
+            borderWidth:5,
+            borderColor:'#fff'
+        }]
+    },
+    options:{cutout:'70%',plugins:{legend:{display:false}}}
+});
+
+// BAR
+new Chart(document.getElementById("barChart"), {
+    type:'bar',
+    data:{
+        labels:['Sep','Oct','Nov','Dec','Jan'],
+        datasets:[
+            {label:'Net salary',data:[400,450,420,480,460],backgroundColor:'#7c3aed'},
+            {label:'Tax',data:[100,120,90,130,110],backgroundColor:'#f97316'},
+            {label:'Loan',data:[80,70,60,90,85],backgroundColor:'#facc15'}
+        ]
+    },
+    options:{responsive:true,plugins:{legend:{position:'bottom'}}}
+});
+
+// AREA
+new Chart(document.getElementById("areaChart"), {
+    type:'line',
+    data:{
+        labels:['Sep','Oct','Nov','Dec','Jan'],
+        datasets:[{
+            data:[2000000,3000000,4500000,7000000,11800000],
+            fill:true,
+            backgroundColor:'rgba(124,58,237,0.2)',
+            borderColor:'#7c3aed',
+            tension:0.4
+        }]
+    },
+    options:{plugins:{legend:{display:false}}}
+});
+</script>
+
+<script>
+
+document.querySelectorAll(".dropdown-toggle").forEach(function(menu){
+    
+    menu.addEventListener("click", function(){
+        
+        this.parentElement.classList.toggle("active");
+
+    });
+
+});
+
+</script>
+</body>
+</html>

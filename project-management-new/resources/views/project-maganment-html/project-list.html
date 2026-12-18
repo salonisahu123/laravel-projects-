@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Act T Connect</title>
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== BODY COLOR ===== */
+body{
+    background:#f4f6fb;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:240px;
+    height:100vh;
+    background:#ffffff;
+    border-right:1px solid #e9edf3;
+    transition:0.3s ease;
+    padding:10px 10px;
+}
+
+.sidebar.closed{
+    width:80px;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:700;
+ 
+    padding-left:10px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin-bottom: 8px;
+}
+
+.menu li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;   /* 🔥 underline remove */
+    color: #4a5568;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.menu li a i {
+    font-size: 20px;
+}
+
+/* Hover Effect */
+.menu li a:hover {
+    background: #f1f5ff;
+    color: #4f46e5;
+}
+
+/* Active Menu */
+.menu li.active a {
+    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    color: #fff;
+}
+
+
+.sidebar.closed .menu span{
+    display:none;
+}
+
+.sidebar.closed .logo{
+    display:none;
+}
+
+/* ===== MAIN ===== */
+.main{
+    margin-left:240px;
+    transition:0.3s ease;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar.closed + .main{
+    margin-left:80px;
+}
+
+/* ===== HEADER ===== */
+.header{
+    background:#ffffff;
+    padding:18px 30px;
+    border-bottom:1px solid #e9edf3;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.left-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.toggle-btn{
+    font-size:22px;
+    cursor:pointer;
+    color:#6b7280;
+}
+
+.welcome h2{
+    font-size:18px;
+    font-weight:600;
+}
+
+.welcome p{
+    font-size:13px;
+    color:#9ca3af;
+}
+
+/* ===== HEADER RIGHT ===== */
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.btn{
+    padding:7px 14px;
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile img{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+}
+
+/* ===== CONTENT AREA ===== */
+/* ===== CONTENT AREA ===== */
+.content{
+    padding:15px 15px;
+    padding-bottom:50px;
+    flex:1;
+}
+
+/* ===== CARDS GRID ===== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+/* ===== CARD DESIGN ===== */
+.card{
+    background:#ffffff;
+    padding:24px;
+    border-radius:18px;
+    border:1px solid #eef1f6;
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.07);
+}
+
+/* ===== TOP SECTION ===== */
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+/* ===== ICON BOX ===== */
+.icon-box{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    color:#fff;
+}
+
+/* Individual Icon Colors */
+.staff-card .icon-box{
+    background:linear-gradient(135deg,#4f46e5,#6366f1);
+}
+
+.application-card .icon-box{
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+.project-card .icon-box{
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+}
+
+.department-card .icon-box{
+    background:linear-gradient(135deg,#ec4899,#f472b6);
+}
+
+/* ===== BADGE ===== */
+.badge{
+    font-size:11px;
+    padding:5px 10px;
+    border-radius:20px;
+    font-weight:500;
+}
+
+.badge.positive{
+    background:#ecfdf5;
+    color:#16a34a;
+}
+
+.badge.neutral{
+    background:#f3f4f6;
+    color:#6b7280;
+}
+
+/* ===== TEXT STYLING ===== */
+.card h3{
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.card p{
+    font-size:13px;
+    color:#6b7280;
+}
+
+.card small{
+    display:block;
+    margin-top:10px;
+    font-size:12px;
+    color:#16a34a;
+}
+/* ===== FIXED FOOTER ===== */
+.footer{
+    position:fixed;
+    bottom:0;
+    left:240px;
+    width:calc(100% - 240px);
+    background:#ffffff;
+    border-top:1px solid #e9edf3;
+    padding:14px 30px;
+    font-size:13px;
+    color:#6b7280;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s ease;
+}
+
+.sidebar.closed + .main .footer{
+    left:80px;
+    width:calc(100% - 80px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* 
+*/
+/* ================= DASHBOARD ================= */
+
+/* 
+ */
+ .logo {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 220px;   /* size control */
+    height: auto;
+    object-fit: contain;
+}
+
+/* dropdown submenu */
+.submenu{
+    display:none;
+    padding-left:25px;
+}
+
+.submenu li{
+    margin:6px 0;
+}
+
+.submenu a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color:#555;
+}
+
+/* arrow icon */
+.arrow{
+    margin-left:auto;
+    transition:0.3s;
+}
+
+/* open dropdown */
+.dropdown.active .submenu{
+    display:block;
+}
+
+.dropdown.active .arrow{
+    transform:rotate(180deg);
+}
+
+
+
+/*  */
+
+
+.dashboard-wrapper {
+  width: 100%;
+}
+
+.top-breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.icon-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.icon-link {
+    width: 40px;
+    min-height: 42px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #374151;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.icon-link i {
+    font-size: 22px;
+    color: #1179B6;
+    transition: 0.3s ease;
+}
+
+.icon-link:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-color: #93c5fd;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.18);
+}
+
+.icon-link:hover i {
+    color: #1d4ed8;
+}
+
+.icon-link span {
+    text-align: center;
+    line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+    .top-breadcrumb {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .icon-actions {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .icon-link {
+        width: 84px;
+        min-height: 78px;
+        font-size: 12px;
+    }
+
+    .icon-link i {
+        font-size: 20px;
+    }
+}
+.breadcrumb-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn {
+  border: none;
+  background: #10c2e7;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.expand-icon {
+  color: #91a0b0;
+  font-size: 14px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 500;
+
+  color: #1d2a39;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.small-card {
+  background: #fff;
+  border-radius: 4px;
+  padding: 14px 12px 10px;
+  min-height: 95px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.small-card.dark {
+  background: linear-gradient(135deg, #080812 0%, #1d1738 60%, #11111c 100%);
+  color: #fff;
+}
+
+.small-card h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.small-card .value {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.small-card .week {
+  font-size: 12px;
+  color: #95a3b3;
+}
+
+.small-card.dark .week {
+  color: #e8ebf2;
+}
+
+.up {
+  color: #00b66d;
+  font-weight: 600;
+}
+
+.down {
+  color: #ff5b5b;
+  font-weight: 600;
+}
+
+.sparkline-bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 44px;
+  margin-top: 6px;
+}
+
+.sparkline-bars span {
+  width: 6px;
+  background: #9eb1b9;
+  border-radius: 2px 2px 0 0;
+}
+
+.performance-mini {
+  height: 44px;
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  margin-top: 10px;
+}
+
+.performance-mini span {
+  width: 5px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 2px 2px 0 0;
+}
+
+.content-row {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 10px;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 4px;
+  padding: 14px 12px;
+  position: relative;
+}
+
+.panel-header {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  color: #202c3c;
+}
+
+.stats-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #edf1f5;
+  padding-bottom: 10px;
+}
+
+.stat-box {
+  text-align: center;
+  position: relative;
+}
+
+.stat-box:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 0;
+  width: 1px;
+  height: 66px;
+  background: #e8edf3;
+}
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #455567;
+}
+
+.green {
+  color: #18b26b;
+}
+
+.orange {
+  color: #ffb000;
+}
+
+.red {
+  color: #ff4d4f;
+}
+
+.team-list {
+  padding-top: 10px;
+}
+
+.team-item {
+  margin-bottom: 16px;
+}
+
+.team-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.team-head .left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  color: #111;
+  font-size: 14px;
+}
+
+.progress-line {
+  width: 100%;
+  height: 2px;
+  background: #e9eef5;
+  overflow: hidden;
+}
+
+.progress-line span {
+  display: block;
+  height: 100%;
+  background: #2563ff;
+}
+
+.chart-panel {
+  min-height: 380px;
+}
+
+.chart-top-icons {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  display: flex;
+  gap: 10px;
+  color: #c4ccd6;
+  font-size: 14px;
+}
+
+.chart-area-wrap {
+  margin-top: 30px;
+}
+
+.custom-chart-box {
+  width: 100%;
+  height: 250px;
+  position: relative;
+}
+
+.custom-chart-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #7c8a9a;
+}
+
+.legend-line {
+  width: 14px;
+  height: 3px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #8f9aaa;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .cards-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-top {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-box:not(:last-child)::after {
+    display: none;
+  }
+}
+
+/*  */
+    .table-wrapper {
+      width: 100%;
+      padding: 15px;
+      margin: auto;
+      background: #fff;
+      border: 1px solid #dfe6ec;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .table-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: #dfe3e7;
+      font-size: 12px;
+      color: #4f5c66;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .table-topbar select,
+    .table-topbar input {
+      height: 24px;
+      border: 1px solid #cdd6dd;
+      background: #fff;
+      padding: 2px 6px;
+      font-size: 12px;
+      outline: none;
+      color: #55636d;
+    }
+
+    .table-topbar select {
+      width: 48px;
+      cursor: pointer;
+    }
+
+    .table-topbar input {
+      width: 120px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f7f9fb;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 14px 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #8c98a4;
+      text-transform: uppercase;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    thead th .sort {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      color: #c0c8cf;
+    }
+
+    tbody td {
+      padding: 14px 10px;
+      font-size: 12px;
+      color: #7a8792;
+      vertical-align: middle;
+      border-bottom: 1px dashed #d9e0e6;
+    }
+
+    tbody tr:hover {
+      background: #f1f5f8;
+      transition: 0.25s ease;
+    }
+
+    tbody tr.highlighted {
+      background: #ececec;
+    }
+
+    .project-name {
+      color: #5fa8ac;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .assign-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .assign-group img {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      border: 2px solid #f7f9fb;
+      object-fit: cover;
+      margin-left: -7px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.03);
+    }
+
+    .assign-group img:first-child {
+      margin-left: 0;
+    }
+
+    .task-count {
+      color: #66727c;
+      font-weight: 500;
+    }
+
+    .progress-wrap {
+      min-width: 90px;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: #9aa6af;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .progress-line {
+      width: 75px;
+      height: 2px;
+      background: #dfe6dc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-line span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: #8bc34a;
+    }
+
+    .status {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cancelled { color: #69727a; }
+    .inactive { color: #f0b52c; }
+    .ongoing { color: #2eb8f3; }
+    .critical { color: #ff6f7d; }
+    .completed { color: #6fc2a6; }
+
+    .action-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: #55b3b6;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0 0;
+      font-size: 12px;
+      color: #5f6b74;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .pagination a,
+    .pagination span {
+      font-size: 12px;
+      text-decoration: none;
+      color: #94aa57;
+      padding: 4px 10px;
+      border: 1px solid #d7e6b3;
+      background: #f8fff0;
+    }
+
+    .pagination .active {
+      background: #79be43;
+      color: #fff;
+      border-color: #79be43;
+      font-weight: 600;
+    }
+
+    @media (max-width: 991px) {
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 900px;
+      }
+    }
+
+    /*  */
+    .action-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  color: #666;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #f3f4f6;
+}
+
+td {
+  position: relative;
+}
+
+.custom-dropdown {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 140px;
+  background: #f3f3f3;
+  border: 1px solid #d9d9d9;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  padding: 8px 0;
+  display: none;
+  z-index: 999;
+}
+
+.custom-dropdown.show {
+  display: block;
+}
+
+.dropdown-item {
+  padding: 9px 16px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-family: Arial, sans-serif;
+}
+
+.dropdown-item:hover {
+  background: #e9e9e9;
+}
+
+.dropdown-item.delete {
+  color: #555;
+}
+/*  */
+</style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="logo">
+    <img src="https://project-management.actthost.com/build/images/logo-text.png" alt="Orlando Logo">
+</div>
+   <ul class="menu">
+    
+    <li class="active">
+        <a href="index.html">
+            <i class="ri-dashboard-3-line"></i>
+            <span>Dashboard</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="project.html">
+            <i class="ri-folder-2-line"></i>
+            <span>Project</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="task.html">
+            <i class="ri-task-line"></i>
+            <span>Task</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="timesheet.html">
+            <i class="ri-time-line"></i>
+            <span>Timesheet</span>
+        </a>
+    </li>
+
+<li class="dropdown">
+    <a href="javascript:void(0)" class="dropdown-toggle">
+        <i class="ri-coupon-3-line"></i>
+        <span>Ticket</span>
+        <i class="ri-arrow-down-s-line arrow"></i>
+    </a>
+
+    <ul class="submenu">
+
+            <li>
+            <a href="all-tickets.html">
+                <i class="ri-ticket-2-line"></i>
+                <span>All Tickets</span>
+            </a>
+        </li>
+            <li>
+            <a href="/ticket.html">
+                <i class="ri-ticket-2-line"></i>
+                <span>Over Tickets</span>
+            </a>
+        </li>
+    
+
+      
+
+   
+    </ul>
+</li>
+
+    <li>
+        <a href="event.html">
+            <i class="ri-calendar-event-line"></i>
+            <span>Event & Meetings</span>
+        </a>
+    </li>
+
+</ul>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div class="left-section">
+            <div class="toggle-btn" onclick="toggleSidebar()">
+                <i class="ri-menu-line"></i>
+            </div>
+            <div class="welcome">
+                <h2>Welcome Meaghan Lownest!</h2>
+                <p>Today is Saturday, 11th November 2025</p>
+            </div>
+        </div>
+
+        <div class="top-right">
+            <button class="btn">Sep 11 – Oct 10</button>
+            <button class="btn">Monthly</button>
+            <button class="btn">Filter</button>
+            <button class="btn">Export</button>
+
+            <div class="profile">
+                <img src="https://i.pravatar.cc/100" alt="">
+                <div>
+                    <div style="font-size:13px;font-weight:600;">Meaghan Lownest</div>
+                    <div style="font-size:12px;color:#9ca3af;">Sales manager</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+
+<div class="content">
+
+  <div class="table-wrapper">
+    <div class="table-topbar">
+      <div class="topbar-left">
+        <span>Show</span>
+        <select>
+          <option>10</option>
+          <option>25</option>
+          <option>50</option>
+        </select>
+        <span>entries</span>
+      </div>
+
+      <div class="topbar-right">
+        <label for="search">Search:</label>
+        <input type="text" id="search">
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Project Name <span class="sort">↕</span></th>
+          <th>Assign <span class="sort">↕</span></th>
+          <th>Start Date <span class="sort">↕</span></th>
+          <th>Deadline <span class="sort">↕</span></th>
+          <th>Task <span class="sort">↕</span></th>
+          <th>Progress <span class="sort">↕</span></th>
+          <th>Status <span class="sort">↕</span></th>
+          <th>Action <span class="sort">↕</span></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="project-name">Aliquam amet ullamcorper mus tincidunt</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=12" alt="">
+              <img src="https://i.pravatar.cc/40?img=22" alt="">
+              <img src="https://i.pravatar.cc/40?img=32" alt="">
+              <img src="https://i.pravatar.cc/40?img=42" alt="">
+            </div>
+          </td>
+          <td>20 Jan 2023</td>
+          <td>05 Feb 2023</td>
+          <td class="task-count">55</td>
+          <td class="progress-wrap">
+            <div class="progress-text">60 / 88</div>
+            <div class="progress-line"><span style="width:68%"></span></div>
+          </td>
+          <td><span class="status cancelled">Cancelled</span></td>
+             <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Consequat vehicula ante ultricies purus</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=13" alt="">
+              <img src="https://i.pravatar.cc/40?img=23" alt="">
+              <img src="https://i.pravatar.cc/40?img=33" alt="">
+              <img src="https://i.pravatar.cc/40?img=43" alt="">
+              <img src="https://i.pravatar.cc/40?img=53" alt="">
+            </div>
+          </td>
+          <td>21 Jan 2023</td>
+          <td>11 Feb 2023</td>
+          <td class="task-count">85</td>
+          <td class="progress-wrap">
+            <div class="progress-text">32 / 50</div>
+            <div class="progress-line"><span style="width:64%"></span></div>
+          </td>
+          <td><span class="status inactive">Inactive</span></td>
+                <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Eleifend sodales donec congue fringilla</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=14" alt="">
+              <img src="https://i.pravatar.cc/40?img=24" alt="">
+            </div>
+          </td>
+          <td>15 Jan 2023</td>
+          <td>10 Feb 2023</td>
+          <td class="task-count">45</td>
+          <td class="progress-wrap">
+            <div class="progress-text">50 / 50</div>
+            <div class="progress-line"><span style="width:100%"></span></div>
+          </td>
+          <td><span class="status inactive">Inactive</span></td>
+                 <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Lorem ipsum dolor sit amet</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=15" alt="">
+              <img src="https://i.pravatar.cc/40?img=25" alt="">
+              <img src="https://i.pravatar.cc/40?img=35" alt="">
+              <img src="https://i.pravatar.cc/40?img=45" alt="">
+            </div>
+          </td>
+          <td>25 Jan 2023</td>
+          <td>05 Feb 2023</td>
+          <td class="task-count">45</td>
+          <td class="progress-wrap">
+            <div class="progress-text">50 / 75</div>
+            <div class="progress-line"><span style="width:66%"></span></div>
+          </td>
+          <td><span class="status ongoing">Ongoing</span></td>
+                <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Lorem ipsum dolor sit amet dis sapien</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=16" alt="">
+              <img src="https://i.pravatar.cc/40?img=26" alt="">
+              <img src="https://i.pravatar.cc/40?img=36" alt="">
+            </div>
+          </td>
+          <td>26 Jan 2023</td>
+          <td>23 Feb 2023</td>
+          <td class="task-count">78</td>
+          <td class="progress-wrap">
+            <div class="progress-text">25 / 100</div>
+            <div class="progress-line"><span style="width:25%"></span></div>
+          </td>
+          <td><span class="status critical">Critical</span></td>
+       <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr class="highlighted">
+          <td class="project-name" style="color:#243848;">Nullam primis nec etiam erat</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=17" alt="">
+              <img src="https://i.pravatar.cc/40?img=27" alt="">
+              <img src="https://i.pravatar.cc/40?img=37" alt="">
+            </div>
+          </td>
+          <td style="color:#243848;">23 Jan 2023</td>
+          <td style="color:#243848;">13 Feb 2023</td>
+          <td class="task-count" style="color:#243848;">44</td>
+          <td class="progress-wrap">
+            <div class="progress-text">80 / 100</div>
+            <div class="progress-line"><span style="width:80%"></span></div>
+          </td>
+          <td><span class="status ongoing">Ongoing</span></td>
+                <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Odio magnis libero vehicula id duis eros</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=18" alt="">
+              <img src="https://i.pravatar.cc/40?img=28" alt="">
+              <img src="https://i.pravatar.cc/40?img=38" alt="">
+              <img src="https://i.pravatar.cc/40?img=48" alt="">
+            </div>
+          </td>
+          <td>25 Jan 2023</td>
+          <td>10 Feb 2023</td>
+          <td class="task-count">30</td>
+          <td class="progress-wrap">
+            <div class="progress-text">5 / 10</div>
+            <div class="progress-line"><span style="width:50%"></span></div>
+          </td>
+          <td><span class="status ongoing">Ongoing</span></td>
+                 <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Placerat inceptos gravida convallis luctus</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=19" alt="">
+              <img src="https://i.pravatar.cc/40?img=29" alt="">
+              <img src="https://i.pravatar.cc/40?img=39" alt="">
+              <img src="https://i.pravatar.cc/40?img=49" alt="">
+              <img src="https://i.pravatar.cc/40?img=59" alt="">
+            </div>
+          </td>
+          <td>25 Jan 2023</td>
+          <td>15 Feb 2023</td>
+          <td class="task-count">50</td>
+          <td class="progress-wrap">
+            <div class="progress-text">25 / 125</div>
+            <div class="progress-line"><span style="width:20%"></span></div>
+          </td>
+          <td><span class="status completed">Completed</span></td>
+                 <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Project Doughnut Dungeon</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=20" alt="">
+              <img src="https://i.pravatar.cc/40?img=30" alt="">
+              <img src="https://i.pravatar.cc/40?img=40" alt="">
+              <img src="https://i.pravatar.cc/40?img=50" alt="">
+            </div>
+          </td>
+          <td>11 Jan 2023</td>
+          <td>10 Feb 2023</td>
+          <td class="task-count">12</td>
+          <td class="progress-wrap">
+            <div class="progress-text">50 / 50</div>
+            <div class="progress-line"><span style="width:100%"></span></div>
+          </td>
+          <td><span class="status completed">Completed</span></td>
+               <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+
+        <tr>
+          <td class="project-name">Venenatis litora letius nam nibh</td>
+          <td>
+            <div class="assign-group">
+              <img src="https://i.pravatar.cc/40?img=21" alt="">
+              <img src="https://i.pravatar.cc/40?img=31" alt="">
+              <img src="https://i.pravatar.cc/40?img=41" alt="">
+            </div>
+          </td>
+          <td>22 Jan 2023</td>
+          <td>12 Feb 2023</td>
+          <td class="task-count">74</td>
+          <td class="progress-wrap">
+            <div class="progress-text">40 / 50</div>
+            <div class="progress-line"><span style="width:80%"></span></div>
+          </td>
+          <td><span class="status ongoing">Ongoing</span></td>
+                 <td style="position: relative;">
+  <button class="action-btn" onclick="toggleDropdown(this,event)">⋯</button>
+
+  <div class="custom-dropdown">
+    <div class="dropdown-item">File Info</div>
+    <div class="dropdown-item">Copy to</div>
+    <div class="dropdown-item">Move to</div>
+    <div class="dropdown-item">Rename</div>
+    <div class="dropdown-item">Block</div>
+    <div class="dropdown-item delete">Delete</div>
+  </div>
+</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="table-footer">
+      <div>Showing 1 to 10 of 10 entries</div>
+      <div class="pagination">
+        <a href="#">Previous</a>
+        <span class="active">1</span>
+        <a href="#">Next</a>
+      </div>
+    </div>
+  </div>
+
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div>© 2026 Act T Connect</div>
+        <div> | All Rights Reserved</div>
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("closed");
+}
+</script>
+
+<!-- 
+ -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const dashboardData = {
+    summaryCards: [
+      {
+        title: "Tasks In Progress",
+        value: "14",
+        periodLabel: "Current Week",
+        change: 2.0,
+        trend: "up",
+        type: "bars",
+        bars: [18, 34, 22, 45, 26, 12]
+      },
+      {
+        title: "Task Completed",
+        value: "108",
+        periodLabel: "Current Week",
+        change: 2.0,
+        trend: "up",
+        type: "bars",
+        bars: [12, 28, 20, 42, 33, 15]
+      },
+      {
+        title: "Team Performance",
+        value: "",
+        subValue: "Current Month",
+        change: 7.5,
+        trend: "up",
+        dark: true,
+        type: "miniBars",
+        bars: [8, 12, 18, 10, 22, 15, 9, 11, 20, 14, 17, 7, 10, 19, 12, 9, 16, 14, 21, 13, 11, 18]
+      },
+      {
+        title: "Tasks Summary",
+        value: "1.25%",
+        periodLabel: "Current Week",
+        change: 2.0,
+        trend: "down",
+        type: "bars",
+        bars: [10, 20, 17, 34, 28, 13]
+      }
+    ],
+
+    projectStats: [
+      { label: "Total Project", value: 42, colorClass: "green" },
+      { label: "On Going", value: 23, colorClass: "orange" },
+      { label: "Pending", value: 8, colorClass: "red" }
+    ],
+
+    teams: [
+      { name: "Design Team", percent: 35 },
+      { name: "Developer Team", percent: 25 },
+      { name: "Management", percent: 20 },
+      { name: "Marketing", percent: 15 },
+      { name: "Other", percent: 11 }
+    ],
+
+    earningPerformance: {
+      labels: ["Jan", "Feb", "March", "April", "May", "Jun", "July", "Aug", "Sept", "Oct", "Nov", "Dec"],
+      datasets: [
+        {
+          label: "Hire models",
+          data: [32, 42, 29, 52, 45, 110, 102, 41, 31, 52, 43, 24],
+          borderColor: "#19c2df",
+          backgroundColor: "rgba(25, 194, 223, 0.70)",
+          fill: true,
+          tension: 0.42
+        },
+        {
+          label: "Fixed rate",
+          data: [10, 34, 45, 110, 99, 43, 30, 46, 33, 36, 52, 42],
+          borderColor: "#8e67c7",
+          backgroundColor: "rgba(142, 103, 199, 0.55)",
+          fill: true,
+          tension: 0.42
+        }
+      ]
+    }
+  };
+
+  function renderSummaryCards(cards) {
+    const container = document.getElementById("summaryCards");
+    container.innerHTML = "";
+
+    cards.forEach((card) => {
+      const cardEl = document.createElement("div");
+      cardEl.className = `small-card ${card.dark ? "dark" : ""}`;
+
+      if (card.type === "miniBars") {
+        cardEl.innerHTML = `
+          <div style="width:100%;">
+            <h4>${card.title}</h4>
+            <div style="font-size:12px;font-weight:600;">
+              ${card.subValue}
+              <span style="color:#fff;">↗ ${card.change}%</span>
+            </div>
+            <div class="performance-mini">
+              ${card.bars.map(v => `<span style="height:${v * 2}px;"></span>`).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        const trendClass = card.trend === "up" ? "up" : "down";
+        const trendIcon = card.trend === "up" ? "↗" : "↘";
+
+        cardEl.innerHTML = `
+          <div>
+            <h4>${card.title}</h4>
+            <div class="value">${card.value}</div>
+            <div class="week">
+              ${card.periodLabel}
+              <span class="${trendClass}">${trendIcon} ${card.change}%</span>
+            </div>
+          </div>
+          <div class="sparkline-bars">
+            ${card.bars.map(v => `<span style="height:${v}px;"></span>`).join("")}
+          </div>
+        `;
+      }
+
+      container.appendChild(cardEl);
+    });
+  }
+
+  function renderProjectStats(stats) {
+    const container = document.getElementById("projectStatsTop");
+    container.innerHTML = stats.map(stat => `
+      <div class="stat-box">
+        <div class="stat-number ${stat.colorClass}">${stat.value}</div>
+        <div class="stat-label">${stat.label}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderTeams(teams) {
+    const container = document.getElementById("teamList");
+    container.innerHTML = teams.map(team => `
+      <div class="team-item">
+        <div class="team-head">
+          <div class="left"><span class="dot">○</span><span>${team.name}</span></div>
+          <strong>${team.percent}%</strong>
+        </div>
+        <div class="progress-line">
+          <span style="width:${team.percent}%;"></span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderChartLegend(datasets) {
+    const legend = document.getElementById("chartLegend");
+    legend.innerHTML = datasets.map(item => `
+      <div class="legend-item">
+        <span class="legend-line" style="background:${item.borderColor}"></span>
+        ${item.label}
+      </div>
+    `).join("");
+  }
+
+  let earningChartInstance = null;
+
+  function renderEarningChart(chartData) {
+    const canvas = document.getElementById("earningChart");
+    const ctx = canvas.getContext("2d");
+
+    if (earningChartInstance) {
+      earningChartInstance.destroy();
+    }
+
+    earningChartInstance = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: chartData.labels,
+        datasets: chartData.datasets.map(ds => ({
+          label: ds.label,
+          data: ds.data,
+          borderColor: ds.borderColor,
+          backgroundColor: ds.backgroundColor,
+          fill: true,
+          tension: ds.tension,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          pointBorderWidth: 0,
+          borderWidth: 1.5
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: "index",
+          intersect: false
+        },
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            backgroundColor: "#223042",
+            titleColor: "#fff",
+            bodyColor: "#fff",
+            padding: 10,
+            cornerRadius: 6
+          }
+        },
+        scales: {
+          x: {
+            grid: {
+              display: false,
+              drawBorder: false
+            },
+            border: {
+              display: false
+            },
+            ticks: {
+              color: "#a4b0bf",
+              font: {
+                size: 10
+              }
+            }
+          },
+          y: {
+            min: 10,
+            max: 110,
+            ticks: {
+              stepSize: 10,
+              color: "#a4b0bf",
+              font: {
+                size: 10
+              }
+            },
+            grid: {
+              color: "#edf1f5",
+              drawBorder: false
+            },
+            border: {
+              display: false
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderDashboard(data) {
+    renderSummaryCards(data.summaryCards);
+    renderProjectStats(data.projectStats);
+    renderTeams(data.teams);
+    renderChartLegend(data.earningPerformance.datasets);
+    renderEarningChart(data.earningPerformance);
+  }
+
+  renderDashboard(dashboardData);
+
+  /*
+    BACKEND/API INTEGRATION EXAMPLE
+
+    fetch('/api/dashboard-analytics')
+      .then(response => response.json())
+      .then(apiData => {
+        renderDashboard(apiData);
+      })
+      .catch(error => {
+        console.error('Dashboard data fetch error:', error);
+      });
+  */
+</script>
+
+<script>
+
+document.querySelectorAll(".dropdown-toggle").forEach(function(menu){
+    
+    menu.addEventListener("click", function(){
+        
+        this.parentElement.classList.toggle("active");
+
+    });
+
+});
+
+
+
+//////////////////////////
+function toggleDropdown(button, event) {
+  event.stopPropagation();
+
+  document.querySelectorAll('.custom-dropdown').forEach(drop => {
+    if (drop !== button.nextElementSibling) {
+      drop.classList.remove('show');
+    }
+  });
+
+  button.nextElementSibling.classList.toggle('show');
+}
+
+document.addEventListener('click', function () {
+  document.querySelectorAll('.custom-dropdown').forEach(drop => {
+    drop.classList.remove('show');
+  });
+});
+
+document.querySelectorAll('.custom-dropdown').forEach(drop => {
+  drop.addEventListener('click', function (event) {
+    event.stopPropagation();
+  });
+});
+
+document.querySelectorAll('.dropdown-item').forEach(item => {
+  item.addEventListener('click', function () {
+    alert(this.innerText + ' clicked');
+  });
+});
+</script>
+</body>
+</html>

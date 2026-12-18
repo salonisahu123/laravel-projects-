@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket System User Guide — ACT T CONNECT</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 12mm 14mm 12mm;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+            background: #ffffff;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            line-height: 1.55;
+            font-size: 13px;
+        }
+        .doc-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e40af 65%, #2563eb 100%);
+            color: #ffffff;
+            padding: 26px 30px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .hero h1 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .hero p {
+            margin: 0;
+            color: #dbeafe;
+            font-size: 13px;
+        }
+        .flow-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            break-inside: avoid;
+        }
+        .flow-box-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #0f172a;
+            margin: 0 0 10px;
+        }
+        .flow-strip {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 6px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .flow-node {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 6px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+        .flow-node .fn-title {
+            font-size: 11px;
+            font-weight: 800;
+            display: block;
+            white-space: nowrap;
+        }
+        .flow-node .fn-sub {
+            font-size: 9.5px;
+            display: block;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+        .fp-pending { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+        .fp-assigned { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+        .fp-progress { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+        .fp-resolved { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+        .fp-closed { background: #e2e8f0; color: #1e293b; border-color: #cbd5e1; }
+        .arrow {
+            color: #475569;
+            font-weight: 800;
+            font-size: 14px;
+        }
+        .flow-branch {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            color: #475569;
+        }
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 22px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e2e8f0;
+            break-after: avoid;
+        }
+        .section-heading h2 {
+            margin: 0;
+            font-size: 16.5px;
+            color: #0f172a;
+        }
+        .tag-client {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+        .tag-admin {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+        .step-card {
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            background: #ffffff;
+            break-inside: avoid;
+        }
+        .step-card.admin-card {
+            border-left-color: #059669;
+        }
+        .step-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 6px;
+        }
+        ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        li {
+            margin-bottom: 4px;
+            font-size: 12.5px;
+            color: #334155;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            color: #1e40af;
+            font-family: Consolas, monospace;
+        }
+        .note-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #78350f;
+            margin: 12px 0;
+            break-inside: avoid;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 12px;
+            break-inside: avoid;
+        }
+        th {
+            background: #0f172a;
+            color: #ffffff;
+            text-align: left;
+            padding: 8px 10px;
+            font-weight: 700;
+        }
+        td {
+            padding: 8px 10px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+            padding-top: 14px;
+            margin-top: 18px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+<div class="doc-container">
+    <div class="hero">
+        <div class="hero-badge">ACT T CONNECT &bull; Support Operations Manual</div>
+        <h1>Ticket System Workflow Guide (Client &amp; Admin Side)</h1>
+        <p>End-to-End Documentation: Client ticket raise &amp; tracking se lekar Admin assignment, troubleshooting, resolution aur final closure tak ka poora flow.</p>
+    </div>
+
+    <div class="flow-box">
+        <div class="flow-box-title">End-to-End Ticket Lifecycle Flow</div>
+        <div class="flow-strip">
+            <div class="flow-node fp-pending">
+                <span class="fn-title">1. Pending</span>
+                <span class="fn-sub">Client Raises Ticket</span>
+            </div>
+            <span class="arrow">&rarr;</span>
+            <div class="flow-node fp-assigned">
+                <span class="fn-title">2. Assigned</span>
+                <span class="fn-sub">Admin Assigns Staff</span>
+            </div>
+            <span class="arrow">&rarr;</span>
+            <div class="flow-node fp-progress">
+                <span class="fn-title">3. In Progress</span>
+                <span class="fn-sub">Engineer Starts Work</span>
+            </div>
+            <span class="arrow">&rarr;</span>
+            <div class="flow-node fp-resolved">
+                <span class="fn-title">4. Resolved</span>
+                <span class="fn-sub">Fix Done &amp; Marked</span>
+            </div>
+            <span class="arrow">&rarr;</span>
+            <div class="flow-node fp-closed">
+                <span class="fn-title">5. Closed / Reopen</span>
+                <span class="fn-sub">Admin Final Check</span>
+            </div>
+        </div>
+        <div class="flow-branch">
+            <span><strong>Auto Emails:</strong> Ticket Raised (Token Link) &bull; Staff Assigned &bull; Status Updated &bull; Official Staff Reply</span>
+            <span><strong>Reopen Loop:</strong> Issue baaki hone par Resolved &rarr; Reopen &rarr; Pending (Reassign)</span>
+        </div>
+    </div>
+
+    <!-- CLIENT SIDE -->
+    <div class="section-heading">
+        <span class="tag-client">CLIENT SIDE</span>
+        <h2>1. Client Ticket System Kaise Use Karega?</h2>
+    </div>
+
+    <div class="step-card">
+        <div class="step-title">Method A: Public Support Portal (Bina Login Ke Ticket Raise &amp; Track)</div>
+        <ul>
+            <li><strong>Step 1 — Raise Ticket Form Open Karein:</strong> Portal ki Home / Landing Page (<code>/</code>) par jakar <strong>Support Desk</strong> (<code>#raise-ticket</code>) par click karein.</li>
+            <li><strong>Step 2 — Ticket Details Bharein:</strong> <em>Client Name, Email, Mobile No, Project Name, Priority</em> (<code>Low</code>, <code>Average</code>, <code>High</code>), <em>Subject, Description</em> aur optional <em>Attachment</em> (<code>jpg, png, pdf, doc, docx, zip</code> &mdash; max 10MB) upload karke <strong>Submit Ticket</strong> click karein.</li>
+            <li><strong>Step 3 — Auto Ticket ID &amp; Email Confirmation:</strong> System ek unique Ticket ID (e.g. <code>TKT-20261205-XXXXX</code>) aur secure tracking token generate karta hai, status <code>Pending</code> set karta hai, aur client ko <strong>Auto-Acknowledgement Email</strong> bhejta hai.</li>
+            <li><strong>Step 4 — Live Tracking &amp; Reply:</strong> Client email ke direct link se ya Landing Page ke <strong>Track Existing Ticket</strong> box me <code>Ticket ID + Registered Email</code> daalkar <strong>Check Status</strong> par click kare. Tracking page (<code>/support/ticket/{ticket_id}</code>) par 5-step live progress timeline, assigned engineer naam, official email conversation aur <strong>Revert / Reply</strong> form (file attachment ke sath) milta hai.</li>
+        </ul>
+    </div>
+
+    <div class="step-card">
+        <div class="step-title">Method B: Logged-In Client Portal (<code>/ticket</code>)</div>
+        <ul>
+            <li>Client apni credentials se login (<code>/login</code>) karke sidebar me <strong>Ticket</strong> open karta hai aur <strong>Add Ticket</strong> (<code>/ticket/create</code>) par click karta hai.</li>
+            <li><em>Title, Department, Project, Priority, Email, Mobile, Subject, Attachment</em> aur <em>Description</em> fill karke <strong>Create Ticket</strong> submit karein.</li>
+            <li>Client apni list me status badge aur detail page (<code>/ticket/{id}</code>) par <strong>Overview</strong>, <strong>Client Correspondence</strong> aur <strong>Activity Audit Trail</strong> dekh sakta hai.</li>
+            <li>Support team ke <strong>Resolve</strong> karne ke baad ticket creator (owner) ticket ko verify karke <strong>Close</strong> ya <strong>Reopen</strong> kar sakta hai.</li>
+        </ul>
+    </div>
+
+    <!-- ADMIN SIDE -->
+    <div class="section-heading">
+        <span class="tag-admin">ADMIN &amp; STAFF SIDE</span>
+        <h2>2. Admin Side Se Ticket Assign, Work Aur Resolve Kaise Hogi?</h2>
+    </div>
+
+    <div class="step-card admin-card">
+        <div class="step-title">Step 1: Incoming Tickets Queue Dekhna (<code>/ticket</code>)</div>
+        <ul>
+            <li>Admin (<code>ADM</code>) / Company (<code>COM</code>) / All-Ticket Permission staff ko sidebar me <strong>Ticket</strong> section ke andar public portal aur internal portal dono ke sabhi incoming tickets dikhte hain.</li>
+            <li>Regular Employees ko sirf unke create kiye ya unhe (single / group me) assign kiye gaye tickets hi dikhte hain.</li>
+            <li>Header me <strong>Employee Filter</strong> dropdown se staff-wise tickets filter kiye ja sakte hain aur row me Priority, Status badge, File preview aur Description popup milta hai.</li>
+        </ul>
+    </div>
+
+    <div class="step-card admin-card">
+        <div class="step-title">Step 2: Admin Ticket Assign Karega (<code>Pending</code> &rarr; <code>Assigned</code>)</div>
+        <ul>
+            <li><code>Pending</code> ticket ke <strong>Change Status</strong> column me <strong>Assign</strong> button (ya detail page <code>/ticket/{id}</code> par <strong>Assign / Reassign</strong>) click karein.</li>
+            <li><strong>Assign / Reassign Modal</strong> me pehle <strong>Department</strong> select karein (matching department ke staff upar dikhte hain aur har staff ke aage active ticket load count show hota hai).</li>
+            <li><strong>Assign To Staff / Group</strong> se ek ya <strong>multiple engineers (Team/Group)</strong> select karke <strong>Submit</strong> click karein.</li>
+            <li>Ticket status <code>Assigned</code> ho jata hai aur har assigned engineer ko automatic <strong>Ticket Assignment Email</strong> (<code>[New Ticket Assigned] #TKT-...</code>) bheja jata hai. Zaroorat padne par Admin baad me <strong>Reassign</strong> bhi kar sakta hai.</li>
+        </ul>
+    </div>
+
+    <div class="step-card admin-card">
+        <div class="step-title">Step 3: Assigned Engineer Kaam Start Karega (<code>Assigned</code> &rarr; <code>In Progress</code>)</div>
+        <ul>
+            <li>Assigned engineer apne panel me <strong>Start</strong> button (ya detail page par <strong>In Progress</strong>) click karta hai.</li>
+            <li>Confirmation popup me <strong>Send Status Update Email to Client?</strong> switch aur optional <strong>Client Update Note / Remark</strong> bhar kar confirm karein.</li>
+            <li>System status <code>In Progress</code> karta hai, <code>started_at</code> &amp; <strong>Response Time</strong> calculate karta hai, live working timer start karta hai, aur toggle ON hone par client ko email update bhejta hai.</li>
+        </ul>
+    </div>
+
+    <div class="step-card admin-card">
+        <div class="step-title">Step 4: Troubleshooting &amp; Dual-Channel Communication (<code>/ticket/{id}</code>)</div>
+        <ul>
+            <li><strong>Client Correspondence Tab (Official Email):</strong> Sirf Admin aur Assigned Engineers yahan se client ko official email reply (with subject &amp; attachment) bhej sakte hain, jo client ke inbox aur tracking page dono par sync hota hai.</li>
+            <li><strong>Internal Team Collaboration Tab (Private Chat):</strong> WhatsApp-style private chat jo <strong>sirf Admin &amp; Employees</strong> ko dikhti hai. Team <code>@All Team</code> ya specific colleague ko mention karke internal notes aur files share kar sakti hai.</li>
+            <li><strong>Activity Audit Trail Tab:</strong> Ticket creation, assignment, status changes, emails aur internal notes ka complete audit log.</li>
+        </ul>
+    </div>
+
+    <div class="step-card admin-card">
+        <div class="step-title">Step 5: Issue Fix Karne Par Ticket Resolve Karein (<code>In Progress</code> &rarr; <code>Resolved</code>)</div>
+        <ul>
+            <li>Issue fix hone par assigned engineer (ya Admin) <strong>Resolve</strong> button click karta hai aur popup me resolution note + client email notification confirm karta hai.</li>
+            <li>Status <code>Resolved</code> ho jata hai, <code>resolved_at</code> save hota hai, aur total resolution duration (<code>started_at</code> se <code>resolved_at</code>) calculate ho jati hai.</li>
+            <li>Employee view me status ke saamne <strong>"Waiting for Admin"</strong> badge show hota hai.</li>
+        </ul>
+    </div>
+
+    <div class="step-card admin-card">
+        <div class="step-title">Step 6: Admin Final Verification &mdash; Close ya Reopen (<code>Resolved</code> &rarr; <code>Closed</code> / <code>Pending</code>)</div>
+        <ul>
+            <li><strong>Close Ticket:</strong> Resolution verify karne ke baad Admin (ya ticket creator) <strong>Close</strong> par click karta hai, closure reason/remarks likhta hai, aur client email toggle ke sath submit karta hai. Status <code>Closed</code> set hota hai.</li>
+            <li><strong>Reopen Ticket:</strong> Agar issue abhi bhi persist karta ho, to Admin <strong>Reopen</strong> par click karke reopen reason submit karta hai. Ticket wapas <code>Pending</code> queue me chala jata hai jahan <strong>Reassign</strong> button dikhta hai.</li>
+        </ul>
+    </div>
+
+    <div class="note-box">
+        <strong>Strict Client Privacy Guard:</strong> Client ke public tracking link ya logged-in client account par <em>Internal Team Collaboration</em> tab aur internal staff messages kabhi show nahi hote &mdash; client ko sirf official <em>Client Correspondence</em> (Email channel) hi dikhta hai.
+    </div>
+
+    <h3 style="margin: 16px 0 6px; font-size: 14.5px; color: #0f172a;">Quick Status, Responsibility &amp; Action Matrix</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 15%;">Status</th>
+                <th style="width: 35%;">Stage Description</th>
+                <th style="width: 24%;">Action Lene Wala</th>
+                <th style="width: 26%;">Available Action / Button</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Pending</strong></td>
+                <td>Client ne naya ticket raise kiya hai (ya reopen hua hai)</td>
+                <td>Admin / Company</td>
+                <td>Assign / Reassign</td>
+            </tr>
+            <tr>
+                <td><strong>Assigned</strong></td>
+                <td>Department aur Engineer(s) group assign ho chuka hai</td>
+                <td>Assigned Engineer / Admin</td>
+                <td>Start / In Progress (ya Reassign)</td>
+            </tr>
+            <tr>
+                <td><strong>In Progress</strong></td>
+                <td>Engineer issue troubleshoot aur resolve kar raha hai</td>
+                <td>Assigned Engineer / Admin</td>
+                <td>Resolve + Resolution Note</td>
+            </tr>
+            <tr>
+                <td><strong>Resolved</strong></td>
+                <td>Fix complete, final verification pending</td>
+                <td>Admin / Ticket Creator</td>
+                <td>Close ya Reopen</td>
+            </tr>
+            <tr>
+                <td><strong>Closed</strong></td>
+                <td>Verified aur closed (with closure remarks)</td>
+                <td>Admin</td>
+                <td>Reopen (agar zaroorat ho)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        &copy; 2026 ACT T CONNECT &bull; Ticket Management System Documentation
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Act T Connect</title>
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== BODY COLOR ===== */
+body{
+    background:#f4f6fb;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:240px;
+    height:100vh;
+    background:#ffffff;
+    border-right:1px solid #e9edf3;
+    transition:0.3s ease;
+    padding:10px 10px;
+}
+
+.sidebar.closed{
+    width:80px;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:700;
+ 
+    padding-left:10px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin-bottom: 8px;
+}
+
+.menu li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;   /* 🔥 underline remove */
+    color: #4a5568;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.menu li a i {
+    font-size: 20px;
+}
+
+/* Hover Effect */
+.menu li a:hover {
+    background: #f1f5ff;
+    color: #4f46e5;
+}
+
+/* Active Menu */
+.menu li.active a {
+    background: linear-gradient(90deg, #4f46e5, #6366f1);
+    color: #fff;
+}
+
+
+.sidebar.closed .menu span{
+    display:none;
+}
+
+.sidebar.closed .logo{
+    display:none;
+}
+
+/* ===== MAIN ===== */
+.main{
+    margin-left:240px;
+    transition:0.3s ease;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar.closed + .main{
+    margin-left:80px;
+}
+
+/* ===== HEADER ===== */
+.header{
+    background:#ffffff;
+    padding:18px 30px;
+    border-bottom:1px solid #e9edf3;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.left-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.toggle-btn{
+    font-size:22px;
+    cursor:pointer;
+    color:#6b7280;
+}
+
+.welcome h2{
+    font-size:18px;
+    font-weight:600;
+}
+
+.welcome p{
+    font-size:13px;
+    color:#9ca3af;
+}
+
+/* ===== HEADER RIGHT ===== */
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.btn{
+    padding:7px 14px;
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile img{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+}
+
+/* ===== CONTENT AREA ===== */
+/* ===== CONTENT AREA ===== */
+.content{
+    padding:15px 15px;
+    padding-bottom:50px;
+    flex:1;
+}
+
+/* ===== CARDS GRID ===== */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+/* ===== CARD DESIGN ===== */
+.card{
+    background:#ffffff;
+    padding:24px;
+    border-radius:18px;
+    border:1px solid #eef1f6;
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.07);
+}
+
+/* ===== TOP SECTION ===== */
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+/* ===== ICON BOX ===== */
+.icon-box{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    color:#fff;
+}
+
+/* Individual Icon Colors */
+.staff-card .icon-box{
+    background:linear-gradient(135deg,#4f46e5,#6366f1);
+}
+
+.application-card .icon-box{
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+.project-card .icon-box{
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+}
+
+.department-card .icon-box{
+    background:linear-gradient(135deg,#ec4899,#f472b6);
+}
+
+/* ===== BADGE ===== */
+.badge{
+    font-size:11px;
+    padding:5px 10px;
+    border-radius:20px;
+    font-weight:500;
+}
+
+.badge.positive{
+    background:#ecfdf5;
+    color:#16a34a;
+}
+
+.badge.neutral{
+    background:#f3f4f6;
+    color:#6b7280;
+}
+
+/* ===== TEXT STYLING ===== */
+.card h3{
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.card p{
+    font-size:13px;
+    color:#6b7280;
+}
+
+.card small{
+    display:block;
+    margin-top:10px;
+    font-size:12px;
+    color:#16a34a;
+}
+/* ===== FIXED FOOTER ===== */
+.footer{
+    position:fixed;
+    bottom:0;
+    left:240px;
+    width:calc(100% - 240px);
+    background:#ffffff;
+    border-top:1px solid #e9edf3;
+    padding:14px 30px;
+    font-size:13px;
+    color:#6b7280;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s ease;
+}
+
+.sidebar.closed + .main .footer{
+    left:80px;
+    width:calc(100% - 80px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* 
+*/
+/* ================= DASHBOARD ================= */
+
+
+
+/* 
+ */
+ .logo {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 220px;   /* size control */
+    height: auto;
+    object-fit: contain;
+}
+
+/* dropdown submenu */
+.submenu{
+    display:none;
+    padding-left:25px;
+}
+
+.submenu li{
+    margin:6px 0;
+}
+
+.submenu a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color:#555;
+}
+
+/* arrow icon */
+.arrow{
+    margin-left:auto;
+    transition:0.3s;
+}
+
+/* open dropdown */
+.dropdown.active .submenu{
+    display:block;
+}
+
+.dropdown.active .arrow{
+    transform:rotate(180deg);
+}
+
+
+/*  */
+/* Page Title */
+.page-header{
+background:#ffffff;
+padding:20px 25px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.06);
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.header-left{
+display:flex;
+flex-direction:column;
+}
+
+.page-title{
+font-size:20px;
+font-weight:600;
+margin:0;
+display:flex;
+align-items:center;
+gap:8px;
+color:#3f4b79;
+}
+
+.page-subtitle{
+font-size:13px;
+color:#777;
+margin-top:3px;
+}
+
+.back-btn{
+background:#eef1f7;
+padding:8px 14px;
+border-radius:6px;
+text-decoration:none;
+font-size:13px;
+color:#3f4b79;
+display:flex;
+align-items:center;
+gap:6px;
+transition:0.3s;
+}
+
+.back-btn:hover{
+background:#dfe5f2;
+}
+
+/* Card */
+
+.ticket-card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 8px 30px rgba(0,0,0,0.06);
+
+margin:auto;
+}
+
+/* Form Grid */
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+/* Form Group */
+
+.form-group{
+display:flex;
+flex-direction:column;
+}
+
+.form-group label{
+font-size:14px;
+margin-bottom:6px;
+font-weight:500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+padding:10px 12px;
+border:1px solid #ddd;
+border-radius:6px;
+font-family:'Poppins';
+font-size:14px;
+outline:none;
+transition:0.2s;
+}
+
+.form-group textarea{
+resize:none;
+height:100px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+border-color:#3f4b79;
+box-shadow:0 0 0 2px rgba(63,75,121,0.1);
+}
+
+/* Full width */
+
+.full-width{
+grid-column:span 2;
+}
+
+/* File Upload */
+
+.file-upload{
+padding:10px;
+border:1px dashed #ccc;
+border-radius:6px;
+background:#fafafa;
+}
+
+/* Buttons */
+
+.form-actions{
+margin-top:25px;
+display:flex;
+gap:10px;
+}
+
+.btn-submit{
+background:#3f4b79;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.btn-submit:hover{
+background:#2d3760;
+}
+
+.btn-cancel{
+background:#eef1f7;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.full-width{
+grid-column:span 1;
+}
+
+}
+
+/*  */
+</style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="logo">
+    <img src="https://project-management.actthost.com/build/images/logo-text.png" alt="Orlando Logo">
+</div>
+   <ul class="menu">
+    
+    <li class="active">
+        <a href="index.html">
+            <i class="ri-dashboard-3-line"></i>
+            <span>Dashboard</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="project.html">
+            <i class="ri-folder-2-line"></i>
+            <span>Project</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="task.html">
+            <i class="ri-task-line"></i>
+            <span>Task</span>
+        </a>
+    </li>
+
+    <li>
+        <a href="timesheet.html">
+            <i class="ri-time-line"></i>
+            <span>Timesheet</span>
+        </a>
+    </li>
+
+<li class="dropdown">
+    <a href="javascript:void(0)" class="dropdown-toggle">
+        <i class="ri-coupon-3-line"></i>
+        <span>Ticket</span>
+        <i class="ri-arrow-down-s-line arrow"></i>
+    </a>
+
+    <ul class="submenu">
+
+            <li>
+            <a href="all-tickets.html">
+                <i class="ri-ticket-2-line"></i>
+                <span>All Tickets</span>
+            </a>
+        </li>
+            <li>
+            <a href="/ticket.html">
+                <i class="ri-ticket-2-line"></i>
+                <span>Over Tickets</span>
+            </a>
+        </li>
+    
+
+      
+
+   
+    </ul>
+</li>
+
+    <li>
+        <a href="event.html">
+            <i class="ri-calendar-event-line"></i>
+            <span>Event & Meetings</span>
+        </a>
+    </li>
+
+</ul>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div class="left-section">
+            <div class="toggle-btn" onclick="toggleSidebar()">
+                <i class="ri-menu-line"></i>
+            </div>
+            <div class="welcome">
+                <h2>Welcome Meaghan Lownest!</h2>
+                <p>Today is Saturday, 11th November 2025</p>
+            </div>
+        </div>
+
+        <div class="top-right">
+            <button class="btn">Sep 11 – Oct 10</button>
+            <button class="btn">Monthly</button>
+            <button class="btn">Filter</button>
+            <button class="btn">Export</button>
+
+            <div class="profile">
+                <img src="https://i.pravatar.cc/100" alt="">
+                <div>
+                    <div style="font-size:13px;font-weight:600;">Meaghan Lownest</div>
+                    <div style="font-size:12px;color:#9ca3af;">Sales manager</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+
+<div class="content">
+   
+
+<div class="page-header">
+
+<div class="header-left">
+<h2 class="page-title">
+<i class="fa fa-ticket"></i> Edit Ticket
+</h2>
+
+</div>
+
+<a href="/ticket.html" class="back-btn">
+<i class="fa fa-arrow-left"></i> Back
+</a>
+
+</div>
+
+<div class="ticket-card">
+
+<form>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Title *</label>
+<input type="text" placeholder="Enter issue title">
+</div>
+
+<div class="form-group">
+<label>Category / Department *</label>
+<select>
+<option>Select Department</option>
+<option>IT</option>
+<option>Support</option>
+<option>Sales</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Priority *</label>
+<select>
+<option>Select Priority</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Critical</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Assign To</label>
+<select>
+<option>Select Employee</option>
+<option>Aditya</option>
+<option>Rahul</option>
+<option>Amit</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Ticket Type *</label>
+<select>
+<option>Select Ticket Type</option>
+<option>Client → Employee</option>
+<option>Employee → Employee</option>
+<option>Employee → Admin</option>
+<option>Admin → Employee</option>
+<option>Admin → Client</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Attachment</label>
+<input type="file" class="file-upload">
+</div>
+
+<div class="form-group full-width">
+<label>Description *</label>
+<textarea placeholder="Explain the issue in detail"></textarea>
+</div>
+
+</div>
+
+<div class="form-actions">
+
+<button type="submit" class="btn-submit">
+<i class="fa fa-paper-plane"></i> Edit Ticket
+</button>
+
+<button type="reset" class="btn-cancel">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div>© 2026 Act T Connect</div>
+        <div> | All Rights Reserved</div>
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("closed");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    new Chart(document.getElementById('chart'), {
+    type: 'doughnut',
+    data: {
+        datasets: [{
+            data: [45, 35, 50, 30, 55, 50],
+            backgroundColor: [
+                '#4ade80',
+                '#f59e0b',
+                '#60a5fa',
+                '#22d3ee',
+                '#e879f9',
+                '#fde047'
+            ],
+            borderWidth: 5,
+            borderRadius: 6,
+            borderColor: '#ffffff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+<script>
+    const monthYear = document.getElementById("monthYear");
+const calendarDays = document.getElementById("calendarDays");
+const prevMonth = document.getElementById("prevMonth");
+const nextMonth = document.getElementById("nextMonth");
+
+let currentDate = new Date();
+
+function renderCalendar(date) {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const lastDate = new Date(year, month + 1, 0).getDate();
+
+    monthYear.textContent = date.toLocaleString("default", {
+        month: "long",
+        year: "numeric"
+    });
+
+    calendarDays.innerHTML = "";
+
+    // Empty cells before first day
+    for (let i = 0; i < firstDay; i++) {
+        const emptyDiv = document.createElement("div");
+        emptyDiv.classList.add("other-month");
+        calendarDays.appendChild(emptyDiv);
+    }
+
+    // Actual days
+    for (let day = 1; day <= lastDate; day++) {
+        const dayDiv = document.createElement("div");
+        dayDiv.textContent = day;
+
+        const today = new Date();
+        if (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+            dayDiv.classList.add("today");
+        }
+
+        calendarDays.appendChild(dayDiv);
+    }
+}
+
+prevMonth.addEventListener("click", () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar(currentDate);
+});
+
+nextMonth.addEventListener("click", () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar(currentDate);
+});
+
+renderCalendar(currentDate);
+</script>
+
+<script>
+// DONUT
+new Chart(document.getElementById("donutChart"), {
+    type: 'doughnut',
+    data: {
+        datasets: [{
+            data: [100, 60, 40],
+            backgroundColor: ['#7c3aed','#f97316','#facc15'],
+            borderWidth:5,
+            borderColor:'#fff'
+        }]
+    },
+    options:{cutout:'70%',plugins:{legend:{display:false}}}
+});
+
+// BAR
+new Chart(document.getElementById("barChart"), {
+    type:'bar',
+    data:{
+        labels:['Sep','Oct','Nov','Dec','Jan'],
+        datasets:[
+            {label:'Net salary',data:[400,450,420,480,460],backgroundColor:'#7c3aed'},
+            {label:'Tax',data:[100,120,90,130,110],backgroundColor:'#f97316'},
+            {label:'Loan',data:[80,70,60,90,85],backgroundColor:'#facc15'}
+        ]
+    },
+    options:{responsive:true,plugins:{legend:{position:'bottom'}}}
+});
+
+// AREA
+new Chart(document.getElementById("areaChart"), {
+    type:'line',
+    data:{
+        labels:['Sep','Oct','Nov','Dec','Jan'],
+        datasets:[{
+            data:[2000000,3000000,4500000,7000000,11800000],
+            fill:true,
+            backgroundColor:'rgba(124,58,237,0.2)',
+            borderColor:'#7c3aed',
+            tension:0.4
+        }]
+    },
+    options:{plugins:{legend:{display:false}}}
+});
+</script>
+
+<script>
+
+document.querySelectorAll(".dropdown-toggle").forEach(function(menu){
+    
+    menu.addEventListener("click", function(){
+        
+        this.parentElement.classList.toggle("active");
+
+    });
+
+});
+
+</script>
+</body>
+</html>
