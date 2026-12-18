@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Reset Link</title>
+</head>
+<body>
+    <!-- resources/views/emails/reset-password-link.blade.php -->
+
+<p>Hello,</p>
+<p>Click the following link to reset your password:</p>
+<a href="{{ $resetLink }}">{{ $resetLink }}</a>
+<p>If you did not request a password reset, please ignore this email.</p>
+
+</body>
+</html>

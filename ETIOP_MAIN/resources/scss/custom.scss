@@ -1,0 +1,213 @@
+/*
+Template Name: Velzon - Admin & Dashboard Template
+ETIOP MEAN - Global Typography & Scaling Stylesheet
+*/
+
+/* ============================================================== */
+/* 1. ROOT & BODY BASE SCALE                                      */
+/* ============================================================== */
+:root, [data-bs-theme=light], [data-bs-theme=dark] {
+    --vz-body-font-size: 0.9375rem !important; /* 15px */
+}
+
+html {
+    font-size: 16px !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: #212529 !important;
+}
+
+/* ============================================================== */
+/* 2. HEADINGS & TITLES SCALE                                     */
+/* ============================================================== */
+h1, .h1 {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+h2, .h2 {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+}
+h3, .h3 {
+    font-size: 21px !important;
+    font-weight: 600 !important;
+}
+h4, .h4 {
+    font-size: 18.5px !important;
+    font-weight: 600 !important;
+}
+h5, .h5, .card-title {
+    font-size: 16.5px !important;
+    font-weight: 600 !important;
+}
+h6, .h6 {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+/* Page title & breadcrumbs */
+.page-title-box h4 {
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+}
+.breadcrumb-item, .breadcrumb-item a {
+    font-size: 13.5px !important;
+}
+
+/* ============================================================== */
+/* 3. VELZON FONT-SIZE UTILITY CLASSES (.fs-10 to .fs-24)         */
+/* ============================================================== */
+.fs-10 { font-size: 12px !important; }
+.fs-11 { font-size: 12.5px !important; }
+.fs-12 { font-size: 13.5px !important; }
+.fs-13 { font-size: 14.5px !important; }
+.fs-14 { font-size: 15.5px !important; }
+.fs-15 { font-size: 16.5px !important; }
+.fs-16 { font-size: 17.5px !important; }
+.fs-17 { font-size: 18.5px !important; }
+.fs-18 { font-size: 20px !important; }
+.fs-20 { font-size: 22px !important; }
+.fs-22 { font-size: 24.5px !important; }
+.fs-24 { font-size: 27px !important; }
+
+/* ============================================================== */
+/* 4. TABLES & DATATABLES                                         */
+/* ============================================================== */
+.table th, .table thead th {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+}
+.table td, .table tbody td, .table tbody th {
+    font-size: 14.5px !important;
+}
+.dataTables_wrapper .dataTables_info {
+    font-size: 13.5px !important;
+}
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_length select {
+    font-size: 13.5px !important;
+}
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_filter label,
+.dataTables_wrapper .dataTables_filter input {
+    font-size: 14px !important;
+}
+.dataTables_wrapper .pagination,
+.dataTables_wrapper .page-item .page-link {
+    font-size: 13.5px !important;
+}
+
+/* ============================================================== */
+/* 5. FORMS, INPUTS & CONTROLS                                    */
+/* ============================================================== */
+.form-label, label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+.form-control, .form-select {
+    font-size: 14.5px !important;
+}
+.form-control::placeholder {
+    font-size: 14px !important;
+}
+.input-group-text {
+    font-size: 14.5px !important;
+}
+.form-check-label {
+    font-size: 14px !important;
+}
+.form-text, .invalid-feedback, .valid-feedback {
+    font-size: 12.5px !important;
+}
+
+/* ============================================================== */
+/* 6. BUTTONS & BADGES                                            */
+/* ============================================================== */
+.btn {
+    font-size: 14px !important;
+}
+.btn-sm {
+    font-size: 13px !important;
+}
+.btn-lg {
+    font-size: 16px !important;
+}
+.badge {
+    font-size: 12px !important;
+}
+.etiop-role-badge {
+    font-size: 13px !important;
+}
+
+/* ============================================================== */
+/* 7. SIDEBAR MENU                                                */
+/* ============================================================== */
+.app-menu.navbar-menu .navbar-nav .menu-title {
+    font-size: 12.5px !important;
+    letter-spacing: 0.08em !important;
+    font-weight: 700 !important;
+}
+.app-menu.navbar-menu .navbar-nav .nav-link {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+.app-menu.navbar-menu .navbar-nav .nav-link i.etiop-icon,
+.app-menu.navbar-menu .navbar-nav .nav-link i {
+    font-size: 1.25rem !important;
+}
+.app-menu.navbar-menu .navbar-nav .menu-dropdown .nav-link {
+    font-size: 14px !important;
+}
+
+/* ============================================================== */
+/* 8. TOPBAR & USER MENU                                          */
+/* ============================================================== */
+.user-name-text {
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+}
+.user-name-sub-text {
+    font-size: 12.5px !important;
+}
+.dropdown-menu .dropdown-item {
+    font-size: 14px !important;
+}
+.notification-item h6 {
+    font-size: 14px !important;
+}
+
+/* ============================================================== */
+/* 9. DASHBOARD STATS & METRIC CARDS                              */
+/* ============================================================== */
+.stat-title {
+    font-size: 12.5px !important;
+    letter-spacing: 0.05em !important;
+    font-weight: 700 !important;
+}
+.stat-value {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+.stat-badge {
+    font-size: 12px !important;
+}
+
+/* ============================================================== */
+/* 10. FOOTER & MODALS                                            */
+/* ============================================================== */
+footer.footer, .footer {
+    font-size: 13.5px !important;
+}
+.swal2-title {
+    font-size: 20px !important;
+}
+.swal2-html-container {
+    font-size: 14.5px !important;
+}
