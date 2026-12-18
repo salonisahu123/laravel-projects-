@@ -1,0 +1,371 @@
+/* =========================================
+   SHARED PROPERTY LISTING STEPS
+========================================= */
+
+.backend-property-form-wrapper {
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    color: #062f2a;
+}
+
+.backend-property-form-wrapper #list-opportunity {
+    display: block;
+    padding: 0;
+}
+
+.backend-property-form-wrapper .listing-wrapper,
+.backend-property-form-wrapper .role-wrapper,
+.backend-property-form-wrapper .core-wrapper,
+.backend-property-form-wrapper .contact-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e4d8c5;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+/* =========================================
+   COMMON HEADINGS
+========================================= */
+
+.backend-property-form-wrapper .listing-header,
+.backend-property-form-wrapper .role-header,
+.backend-property-form-wrapper .core-header,
+.backend-property-form-wrapper .contact-header {
+    margin-bottom: 24px;
+}
+
+.backend-property-form-wrapper .listing-header h2,
+.backend-property-form-wrapper .role-header h2,
+.backend-property-form-wrapper .core-header h2,
+.backend-property-form-wrapper .contact-header h2 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #063b33;
+}
+
+.backend-property-form-wrapper .listing-header p,
+.backend-property-form-wrapper .role-header p,
+.backend-property-form-wrapper .core-header p,
+.backend-property-form-wrapper .contact-header p {
+    margin: 7px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #776b5c;
+}
+
+/* =========================================
+   STEP 1 AND STEP 2 CARDS
+========================================= */
+
+.backend-property-form-wrapper .listing-grid,
+.backend-property-form-wrapper .role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.backend-property-form-wrapper .listing-card,
+.backend-property-form-wrapper .role-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 78px;
+    padding: 16px 18px;
+    background: #fdfbf7;
+    border: 1px solid #dfd1bd;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.backend-property-form-wrapper .listing-card:hover,
+.backend-property-form-wrapper .role-card:hover {
+    border-color: #0f604d;
+    background: #f5faf7;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(6, 59, 51, 0.08);
+}
+
+.backend-property-form-wrapper .listing-card.active,
+.backend-property-form-wrapper .role-card.active {
+    border: 2px solid #0d6b53;
+    background: #edf8f3;
+    box-shadow: 0 8px 22px rgba(13, 107, 83, 0.12);
+}
+
+.backend-property-form-wrapper .listing-card.active::before,
+.backend-property-form-wrapper .role-card.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: #0d6b53;
+}
+
+.backend-property-form-wrapper .listing-icon,
+.backend-property-form-wrapper .role-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4ede1;
+    border-radius: 11px;
+    transition: 0.25s ease;
+}
+
+.backend-property-form-wrapper .listing-icon i,
+.backend-property-form-wrapper .role-icon i {
+    font-size: 18px;
+    color: #063b33;
+}
+
+.backend-property-form-wrapper .listing-card.active .listing-icon,
+.backend-property-form-wrapper .role-card.active .role-icon {
+    background: #dcefe7;
+}
+
+.backend-property-form-wrapper .listing-content h4,
+.backend-property-form-wrapper .role-text h4 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #062f2a;
+}
+
+.backend-property-form-wrapper .listing-content span {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    color: #817464;
+}
+
+/* =========================================
+   STEP 3 AND STEP 4 FIELDS
+========================================= */
+
+.backend-property-form-wrapper .core-grid,
+.backend-property-form-wrapper .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+.backend-property-form-wrapper .core-field,
+.backend-property-form-wrapper .contact-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.backend-property-form-wrapper .full-width {
+    grid-column: 1 / -1;
+}
+
+.backend-property-form-wrapper label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #062f2a;
+}
+
+.backend-property-form-wrapper input,
+.backend-property-form-wrapper select,
+.backend-property-form-wrapper textarea {
+    width: 100%;
+    border: 1px solid #dfd1bd;
+    border-radius: 11px;
+    background: #fdfbf7;
+    color: #162e29;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.backend-property-form-wrapper input,
+.backend-property-form-wrapper select {
+    height: 48px;
+    padding: 0 15px;
+}
+
+.backend-property-form-wrapper textarea {
+    min-height: 105px;
+    padding: 13px 15px;
+    resize: vertical;
+}
+
+.backend-property-form-wrapper input:focus,
+.backend-property-form-wrapper select:focus,
+.backend-property-form-wrapper textarea:focus {
+    border-color: #0d6b53;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(13, 107, 83, 0.1);
+}
+
+.backend-property-form-wrapper input::placeholder,
+.backend-property-form-wrapper textarea::placeholder {
+    color: #a79c8f;
+}
+
+.backend-property-form-wrapper .text-danger,
+.backend-property-form-wrapper .step-validation-error,
+.backend-property-form-wrapper .step-four-validation-error {
+    display: block;
+    margin-top: 5px;
+    color: #dc3545 !important;
+    font-size: 12px;
+}
+
+/* =========================================
+   FOOTERS AND BUTTONS
+========================================= */
+
+.backend-property-form-wrapper .listing-footer,
+.backend-property-form-wrapper .role-footer,
+.backend-property-form-wrapper .core-footer,
+.backend-property-form-wrapper .contact-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.backend-property-form-wrapper .listing-step {
+    font-size: 13px;
+    color: #766b5d;
+}
+
+.backend-property-form-wrapper .listing-step strong {
+    color: #063b33;
+}
+
+.backend-property-form-wrapper .listing-next-btn,
+.backend-property-form-wrapper .role-next-btn,
+.backend-property-form-wrapper .core-next,
+.backend-property-form-wrapper .submit-listing-btn {
+    min-width: 160px;
+    height: 48px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 8px;
+    background: #0b604c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: 0.25s ease;
+}
+
+.backend-property-form-wrapper .listing-next-btn:hover,
+.backend-property-form-wrapper .role-next-btn:hover,
+.backend-property-form-wrapper .core-next:hover,
+.backend-property-form-wrapper .submit-listing-btn:hover {
+    background: #064637;
+    transform: translateY(-1px);
+}
+
+.backend-property-form-wrapper button:disabled,
+.backend-property-form-wrapper .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.backend-property-form-wrapper .role-back-btn,
+.backend-property-form-wrapper .core-back,
+.backend-property-form-wrapper .contact-back {
+    border: none;
+    background: transparent;
+    color: #173c34;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+    .backend-property-form-wrapper .listing-grid,
+    .backend-property-form-wrapper .role-grid,
+    .backend-property-form-wrapper .core-grid,
+    .backend-property-form-wrapper .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .backend-property-form-wrapper .full-width {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .backend-property-form-wrapper .listing-wrapper,
+    .backend-property-form-wrapper .role-wrapper,
+    .backend-property-form-wrapper .core-wrapper,
+    .backend-property-form-wrapper .contact-wrapper {
+        padding: 18px;
+    }
+
+    .backend-property-form-wrapper .listing-header h2,
+    .backend-property-form-wrapper .role-header h2,
+    .backend-property-form-wrapper .core-header h2,
+    .backend-property-form-wrapper .contact-header h2 {
+        font-size: 28px;
+    }
+
+    .backend-property-form-wrapper .listing-footer,
+    .backend-property-form-wrapper .role-footer,
+    .backend-property-form-wrapper .core-footer,
+    .backend-property-form-wrapper .contact-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .backend-property-form-wrapper .listing-next-btn,
+    .backend-property-form-wrapper .role-next-btn,
+    .backend-property-form-wrapper .core-next,
+    .backend-property-form-wrapper .submit-listing-btn {
+        width: 100%;
+    }
+}
+
+.backend-property-form-wrapper .selected-role-badge {
+    margin-left: auto;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #0d6b53;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.backend-property-form-wrapper .role-card:not(.active) {
+    opacity: 0.65;
+}
+
+.backend-property-form-wrapper .role-card.active {
+    opacity: 1;
+}

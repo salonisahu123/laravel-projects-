@@ -1,0 +1,479 @@
+/* ===============================
+   Vendor List Page
+================================ */
+.vendor-index-page {
+    width: 100%;
+}
+
+.ib-list-card .card-body {
+    padding: 26px;
+}
+
+.ib-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.ib-card-kicker {
+    display: block;
+    color: var(--ib-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.ib-total-pill {
+    background: #fffaf0;
+    border: 1px solid var(--ib-border);
+    border-radius: 999px;
+    padding: 10px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ib-text);
+    box-shadow: 0 8px 18px rgba(15, 61, 46, 0.04);
+    white-space: nowrap;
+}
+
+.ib-total-pill i {
+    color: var(--ib-green);
+}
+
+.ib-total-pill span {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ib-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.ib-total-pill strong {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--ib-green);
+}
+
+.ib-table-wrap {
+    border-radius: 16px;
+}
+
+.ib-data-table {
+    margin-bottom: 0 !important;
+}
+
+.ib-table-index {
+    width: 30px;
+    height: 30px;
+    background: #edf4ef;
+    color: var(--ib-green);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.ib-vendor-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ib-vendor-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: var(--ib-green);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.ib-vendor-name {
+    font-weight: 900;
+    color: var(--ib-text);
+    margin-bottom: 3px;
+}
+
+.ib-vendor-sub {
+    font-size: 12px;
+    color: var(--ib-muted);
+    font-weight: 600;
+}
+
+.ib-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px !important;
+}
+
+@media (max-width: 767px) {
+    .ib-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ib-total-pill {
+        width: 100%;
+        justify-content: space-between;
+        border-radius: 14px;
+    }
+
+    .ib-list-card .card-body {
+        padding: 18px;
+    }
+}
+
+/* //////// SHOW PAGE START /////// */
+/* ===============================
+   Vendor Show Page
+================================ */
+.vendor-show-page {
+    width: 100%;
+}
+
+.ib-detail-card .card-body {
+    padding: 28px;
+}
+
+.ib-detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.ib-detail-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ib-vendor-detail-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    background: var(--ib-green);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 900;
+    flex-shrink: 0;
+    box-shadow: 0 12px 28px rgba(15, 61, 46, 0.16);
+}
+
+.ib-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.ib-summary-box {
+    height: 100%;
+    background: #fffaf0;
+    border: 1px solid var(--ib-border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 8px 18px rgba(15, 61, 46, 0.04);
+}
+
+.ib-summary-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #edf4ef;
+    color: var(--ib-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ib-summary-box span {
+    display: block;
+    color: var(--ib-muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 3px;
+}
+
+.ib-summary-box strong {
+    display: block;
+    color: var(--ib-text);
+    font-weight: 900;
+    font-size: 15px;
+}
+
+.ib-vendor-tabs {
+    margin-top: 8px;
+}
+
+.ib-vendor-tabs .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ib-tab-content {
+    padding-top: 24px;
+}
+
+@media (max-width: 767px) {
+    .ib-detail-card .card-body {
+        padding: 18px;
+    }
+
+    .ib-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ib-detail-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .ib-detail-title-wrap {
+        align-items: flex-start;
+    }
+
+    .ib-vendor-detail-avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        font-size: 22px;
+    }
+}
+/* //////// SHOW PAGE END /////// */
+
+/* //////// PROFILE PAGE START /////// */
+/* ===============================
+   Vendor Tabs Common Design
+================================ */
+.ib-tab-section {
+    background: #fffdf8;
+    border: 1px solid var(--ib-border);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.ib-tab-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--ib-border);
+}
+
+.ib-tab-section-header h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ib-text);
+    margin: 0;
+}
+
+.ib-readonly-field label {
+    display: block;
+    color: var(--ib-muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 8px;
+}
+
+.ib-readonly-field .form-control {
+    background: #ffffff !important;
+    border: 1px solid var(--ib-border) !important;
+    border-radius: 14px !important;
+    min-height: 48px;
+    color: var(--ib-text) !important;
+    font-weight: 700;
+}
+
+.ib-status-box {
+    background: #ffffff;
+    border: 1px solid var(--ib-border);
+    border-radius: 16px;
+    padding: 15px 16px;
+    min-height: 76px;
+}
+
+.ib-status-box span {
+    display: block;
+    color: var(--ib-muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 8px;
+}
+
+.ib-status-box strong {
+    font-size: 15px;
+    font-weight: 900;
+}
+
+@media (max-width: 767px) {
+    .ib-tab-section {
+        padding: 18px;
+    }
+
+    .ib-tab-section-header {
+        flex-direction: column;
+    }
+}
+/* //////// PROFILE PAGE END /////// */
+
+/* /////////////////// DOCUMENT START ////////////////////// */
+/* ===============================
+   Vendor Documents Tab
+================================ */
+.ib-document-box {
+    background: #ffffff;
+    border: 1px solid var(--ib-border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 100%;
+}
+
+.ib-document-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+}
+
+.ib-document-icon.excel {
+    background: #edf4ef;
+    color: var(--ib-green);
+}
+
+.ib-document-icon.pdf {
+    background: #f7dedc;
+    color: #b94242;
+}
+
+.ib-document-content label {
+    display: block;
+    color: var(--ib-muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 10px;
+}
+
+.ib-link-field {
+    display: block;
+    background: #ffffff;
+    border: 1px solid var(--ib-border);
+    border-radius: 14px;
+    min-height: 48px;
+    padding: 13px 15px;
+    color: var(--ib-green);
+    font-weight: 800;
+    word-break: break-all;
+}
+
+.ib-link-field:hover {
+    background: #fffaf0;
+    color: var(--ib-gold);
+}
+/* /////////////////// DOCUMENT END ////////////////////// */
+
+
+/* //////// REVIEW PAGE START /////// */
+/* ===============================
+   Vendor Review Tab
+================================ */
+.ib-check-box {
+    background: #ffffff;
+    border: 1px solid var(--ib-border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.ib-check-box span:not(.badge) {
+    display: block;
+    color: var(--ib-muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 5px;
+}
+
+.ib-check-box strong {
+    display: block;
+    color: var(--ib-text);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.ib-review-form-box {
+    margin-top: 10px;
+    background: #ffffff;
+    border: 1px solid var(--ib-border);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.ib-review-form-header {
+    border-bottom: 1px solid var(--ib-border);
+    padding-bottom: 18px;
+}
+
+.ib-review-form-header h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ib-text);
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .ib-check-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ib-review-form-box {
+        padding: 18px;
+    }
+}
+/* //////// REVIEW PAGE END /////// */

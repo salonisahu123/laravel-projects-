@@ -1,0 +1,392 @@
+/* =========================================================
+   PREVIEW PAGE STYLING - EXACT MATCH WITH SPECIFICATION
+========================================================= */
+
+.visibility-preview-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0 40px;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1a201c;
+}
+
+.visibility-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* =========================================================
+   PILL TABS AT TOP
+========================================================= */
+.visibility-tab-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eae5dc;
+    padding: 5px;
+    border-radius: 9999px;
+    margin: 0 auto 24px auto;
+    gap: 4px;
+}
+
+.visibility-tab-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.visibility-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: #555047;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.visibility-tab i {
+    font-size: 14px;
+    color: inherit;
+}
+
+.visibility-tab:hover {
+    color: #123d30;
+}
+
+.visibility-tab.active {
+    background: #ffffff;
+    color: #123d30;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   TAB CONTENT
+========================================================= */
+.visibility-tab-content {
+    display: none;
+    width: 100%;
+}
+
+.visibility-tab-content.active {
+    display: block;
+}
+
+/* =========================================================
+   PREVIEW CARD (FULL PROFILE & ANONYMOUS)
+========================================================= */
+.preview-card,
+.anonymous-preview-card {
+    width: 100%;
+    max-width: 100%;
+    background: #faf8f5;
+    border: 1px solid #e7e2d9;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* =========================================================
+   CARD HEADERS
+========================================================= */
+.preview-card-header,
+.anonymous-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ebe6dd;
+    gap: 16px;
+}
+
+.profile-info h2,
+.candidate-info h2 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #123d30;
+    margin: 0 0 4px 0;
+    line-height: 1.25;
+}
+
+.profile-info p,
+.candidate-info p {
+    font-size: 14px;
+    color: #5c6a64;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e2ede8;
+    color: #1e4d3e;
+    font-family: monospace, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.anonymous-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ece7de;
+    color: #4a5550;
+    font-family: monospace, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   ANONYMOUS TOP ALERT
+========================================================= */
+.anonymous-alert {
+    background: #eaf3f0;
+    border: 1px solid #d0e4dc;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.alert-shield-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 8px;
+    background: #d8ebe2;
+    color: #1e4d3e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.alert-text {
+    font-size: 13px;
+    color: #1e4d3e;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.alert-text strong {
+    font-weight: 600;
+}
+
+/* =========================================================
+   QUOTE SUMMARY BOX
+========================================================= */
+.summary-quote-box {
+    background: #f2ede4;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin: 16px 0 20px;
+    color: #123d30;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   TABLE ROWS
+========================================================= */
+.preview-table,
+.anonymous-table {
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-item,
+.anonymous-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #ebe6dd;
+    gap: 20px;
+    transform: none !important;
+    transition: none !important;
+}
+
+.preview-item:hover,
+.anonymous-row:hover {
+    transform: none !important;
+}
+
+.preview-item:last-child,
+.anonymous-row:last-child {
+    border-bottom: none;
+}
+
+.item-left,
+.anonymous-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-left label,
+.anonymous-row label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #123d30;
+    margin-bottom: 3px;
+}
+
+.item-left p,
+.anonymous-row p {
+    font-size: 14px;
+    color: #5c6a64;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.item-left p i,
+.anonymous-row p i {
+    font-size: 12px;
+    color: #8c857e;
+}
+
+/* =========================================================
+   BADGES (SHARED & PRIVATE)
+========================================================= */
+.shared-badge,
+.shared-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #d8e5df;
+    color: #1e4d3e;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.private-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ece7de;
+    color: #4a5550;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   SECTION DIVIDER
+========================================================= */
+.section-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 22px 0 10px;
+    position: relative;
+}
+
+.section-divider::before,
+.section-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ebe6dd;
+}
+
+.section-divider span {
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5c6a64;
+}
+
+/* =========================================================
+   BOTTOM CENTERED ACTION BUTTON
+========================================================= */
+.anonymous-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 22px;
+    margin-top: 8px;
+    border-top: 1px solid #ebe6dd;
+}
+
+.adjust-share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #faf8f5;
+    border: 1px solid #8c8275;
+    color: #123d30;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.adjust-share-btn:hover {
+    background: #123d30;
+    border-color: #123d30;
+    color: #ffffff;
+}
+
+.adjust-share-btn i {
+    font-size: 13px;
+    color: inherit;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 768px) {
+    .preview-card,
+    .anonymous-preview-card {
+        padding: 20px 18px;
+    }
+
+    .preview-card-header,
+    .anonymous-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .preview-item,
+    .anonymous-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

@@ -1,0 +1,231 @@
+/* /////////////////// DASHBOARD START ////////////////////// */
+/* ===============================
+   Insight Dashboard
+================================ */
+.dashboard-page {
+    width: 100%;
+}
+
+.ib-welcome-card {
+    background: linear-gradient(135deg, var(--ib-green), var(--ib-green-soft));
+    border-radius: 22px;
+    padding: 28px 32px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 18px 40px rgba(15, 61, 46, 0.16);
+    position: relative;
+    overflow: hidden;
+}
+
+.ib-welcome-card::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    bottom: -100px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.ib-welcome-kicker {
+    display: block;
+    color: var(--ib-gold-soft);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.ib-welcome-card h3 {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 6px;
+}
+
+.ib-welcome-card p {
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 0;
+    max-width: 620px;
+}
+
+.ib-welcome-card .btn-danger {
+    background: #fffaf0 !important;
+    border-color: #fffaf0 !important;
+    color: var(--ib-green) !important;
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+}
+
+.ib-welcome-card .btn-danger:hover {
+    background: var(--ib-gold-soft) !important;
+    border-color: var(--ib-gold-soft) !important;
+    color: var(--ib-text) !important;
+}
+
+.ib-stat-card {
+    height: 100%;
+}
+
+.ib-stat-card .card-body {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 118px;
+}
+
+.ib-stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #edf4ef;
+    color: var(--ib-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.ib-stat-card span {
+    color: var(--ib-muted);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.ib-stat-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 4px 0 0;
+    color: var(--ib-text);
+}
+
+.ib-dashboard-card .card-title {
+    font-size: 26px;
+}
+
+.ib-quick-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fffaf0;
+    border: 1px solid var(--ib-border);
+    border-radius: 18px;
+    padding: 16px;
+    color: var(--ib-text);
+    transition: all 0.22s ease;
+    height: 100%;
+}
+
+.ib-quick-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(15, 61, 46, 0.08);
+    border-color: rgba(15, 61, 46, 0.25);
+    color: var(--ib-text);
+}
+
+.ib-quick-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: var(--ib-green);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ib-quick-link strong {
+    display: block;
+    font-weight: 800;
+    color: var(--ib-text);
+    margin-bottom: 2px;
+}
+
+.ib-quick-link span {
+    display: block;
+    color: var(--ib-muted);
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+.ib-role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ib-role-item {
+    background: #fffaf0;
+    border: 1px solid var(--ib-border);
+    border-radius: 16px;
+    padding: 14px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ib-role-item strong {
+    display: block;
+    color: var(--ib-text);
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.ib-role-item span:not(.badge) {
+    display: block;
+    color: var(--ib-muted);
+    font-size: 12px;
+}
+
+.ib-empty-state {
+    min-height: 180px;
+    background: #fffaf0;
+    border: 1px dashed var(--ib-border);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: var(--ib-muted);
+}
+
+.ib-empty-state i {
+    font-size: 30px;
+    color: var(--ib-gold);
+    margin-bottom: 10px;
+}
+
+.ib-empty-state p {
+    margin: 0;
+    font-weight: 700;
+}
+
+@media (max-width: 767px) {
+    .ib-welcome-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .ib-welcome-card h3 {
+        font-size: 30px;
+    }
+
+    .ib-stat-card .card-body {
+        min-height: 104px;
+    }
+}
+/* /////////////////// DASHBOARD END ////////////////////// */
+

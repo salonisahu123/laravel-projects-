@@ -1,0 +1,410 @@
+/* =========================================================
+   Admin Vendor Create/Edit Form
+   ========================================================= */
+
+.vendor-admin-page {
+    width: 100%;
+}
+
+.vendor-admin-page .submit-profile-section {
+    padding: 0;
+    background: transparent;
+}
+
+.vendor-admin-page .submit-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.vendor-admin-page .submit-wrap > h2,
+.vendor-admin-page .submit-desc {
+    display: none;
+}
+
+/* Main form card */
+.vendor-admin-page .profile-form-box {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #e7dfcf;
+    border-radius: 10px;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* Card heading */
+.vendor-admin-page .profile-form-box::before {
+    content: "Vendor Details";
+    display: block;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e7dfcf;
+    color: #064c3f;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Step tabs */
+.vendor-admin-page .step-lines {
+    display: flex;
+    gap: 10px;
+    padding: 18px 22px 10px;
+}
+
+.vendor-admin-page .step-line {
+    position: relative;
+    flex: 1;
+    padding: 14px 12px;
+    border: 1px solid #e4dccb;
+    border-radius: 6px;
+    background: #faf8f3;
+    color: #6f6a61;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.vendor-admin-page .step-line::before {
+    display: none;
+}
+
+.vendor-admin-page .step-line.active {
+    border-color: #0c513f;
+    background: #0c513f;
+    color: #ffffff;
+}
+
+/* Form steps */
+.vendor-admin-page .form-step {
+    display: none;
+    padding: 20px 22px 5px;
+}
+
+.vendor-admin-page .form-step.active {
+    display: block;
+}
+
+/* Grid */
+.vendor-admin-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+.vendor-admin-page .form-group {
+    margin: 0;
+}
+
+.vendor-admin-page .form-group.full-field {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+.vendor-admin-page .form-group > label,
+.vendor-admin-page .form-group > .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #164f43;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Inputs */
+.vendor-admin-page input[type="text"],
+.vendor-admin-page input[type="email"],
+.vendor-admin-page input[type="password"],
+.vendor-admin-page input[type="url"],
+.vendor-admin-page input[type="number"],
+.vendor-admin-page input[type="tel"],
+.vendor-admin-page select,
+.vendor-admin-page textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #ded6c7;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1d1d1d;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vendor-admin-page textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.vendor-admin-page input:focus,
+.vendor-admin-page select:focus,
+.vendor-admin-page textarea:focus {
+    border-color: #0c513f;
+    box-shadow: 0 0 0 3px rgba(12, 81, 63, 0.08);
+}
+
+/* Invalid fields */
+.vendor-admin-page .is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.vendor-admin-page .text-danger {
+    display: block;
+    margin-top: 5px;
+    color: #dc3545;
+    font-size: 12px;
+}
+
+/* Password wrapper */
+.vendor-admin-page .vendor-password-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.vendor-admin-page .vendor-password-input {
+    padding-right: 45px !important;
+}
+
+.vendor-admin-page .vendor-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #7b8898;
+    cursor: pointer;
+}
+
+/* File upload */
+.vendor-admin-page .upload-box {
+    display: flex;
+    align-items: center;
+    min-height: 45px;
+    padding: 8px 12px;
+    border: 1px dashed #cdbf9e;
+    border-radius: 6px;
+    background: #faf9f5;
+    cursor: pointer;
+}
+
+.vendor-admin-page .upload-box input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+}
+
+.vendor-admin-page .upload-box span {
+    display: none;
+}
+
+/* References spacing */
+.vendor-admin-page .full-field input {
+    margin-bottom: 10px;
+}
+
+/* Review */
+.vendor-admin-page .review-step {
+    padding-bottom: 15px;
+}
+
+.vendor-admin-page .review-step h4 {
+    margin-bottom: 15px;
+    color: #064c3f;
+    font-size: 17px;
+}
+
+.vendor-admin-page .checklist-box {
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid #e5ddce;
+    border-radius: 7px;
+}
+
+.vendor-admin-page .check-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 15px;
+    border-bottom: 1px solid #e5ddce;
+    background: #ffffff;
+    font-size: 13px;
+}
+
+.vendor-admin-page .check-row:last-child {
+    border-bottom: 0;
+}
+
+.vendor-admin-page .check-row b {
+    color: #b57900;
+    font-weight: 600;
+}
+
+.vendor-admin-page .check-row b.completed,
+.vendor-admin-page .check-row b.check-complete {
+    color: #198754;
+}
+
+.vendor-admin-page .confirm-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #e5ddce;
+    border-radius: 7px;
+    background: #faf9f5;
+    cursor: pointer;
+}
+
+.vendor-admin-page .confirm-box input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+}
+
+.vendor-admin-page .confirm-box span {
+    color: #444;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Messages */
+.vendor-admin-page .form-success-msg,
+.vendor-admin-page .form-error-msg {
+    margin: 15px 22px 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.vendor-admin-page .form-success-msg {
+    border: 1px solid #badbcc;
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.vendor-admin-page .form-error-msg {
+    border: 1px solid #f5c2c7;
+    background: #f8d7da;
+    color: #842029;
+}
+
+/* Buttons */
+.vendor-admin-page .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 22px 22px;
+    border-top: 1px solid #eee6d8;
+}
+
+.vendor-admin-page .prev-btn,
+.vendor-admin-page .next-btn,
+.vendor-admin-page .submit-btn {
+    min-width: 120px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vendor-admin-page .prev-btn {
+    border: 1px solid #d9d0bf;
+    background: #ffffff;
+    color: #444;
+}
+
+.vendor-admin-page .next-btn,
+.vendor-admin-page .submit-btn {
+    background: #0c513f;
+    color: #ffffff;
+}
+
+.vendor-admin-page .next-btn:hover,
+.vendor-admin-page .submit-btn:hover {
+    background: #083e31;
+}
+
+.vendor-admin-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* Hide frontend-only note */
+.vendor-admin-page .email-note {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .vendor-admin-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vendor-admin-page .form-group.full-field {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .vendor-admin-page .step-lines {
+        flex-direction: column;
+    }
+
+    .vendor-admin-page .form-step,
+    .vendor-admin-page .step-lines,
+    .vendor-admin-page .form-actions {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .vendor-admin-page .form-actions {
+        flex-direction: column;
+    }
+
+    .vendor-admin-page .prev-btn,
+    .vendor-admin-page .next-btn,
+    .vendor-admin-page .submit-btn {
+        width: 100%;
+    }
+}
+
+/* Mobile Number intl-tel-input full width */
+.iti {
+    width: 100%;
+}
+
+/* Profile Image UI */
+.vendor-profile-img-wrap {
+    flex: 1;
+    position: relative;
+}
+.vendor-profile-img-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7b8898;
+    font-size: 14px;
+}
+.vendor-profile-img-input {
+    padding-top: 10px !important;
+    padding-left: 44px !important;
+    height: 45px;
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+    width: 100%;
+}
+.vendor-profile-img-preview {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e3d9c6;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}

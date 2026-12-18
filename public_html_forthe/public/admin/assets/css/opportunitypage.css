@@ -1,0 +1,1892 @@
+
+/* =========================================================
+   GOOGLE FONT - POPPINS
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+
+/* =========================================================
+   FONT AWESOME
+========================================================= */
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --bg: transparent;
+
+    --card: #FFFFFF;
+
+    --text: #292521;
+
+    --light: #746C65;
+
+    --muted: #91887F;
+
+    --border: #DED3C5;
+
+    --border-light: #ECE4DA;
+
+    --primary: var(--ib-green, #184C3A);
+
+    --green: var(--ib-green, #184C3A);
+
+    --green-dark: #123A2D;
+
+    --green-bg: #EEF8F3;
+
+    --neutral-bg: #F8F5F1;
+
+    --shadow:
+        0 8px 28px rgba(0,0,0,.045);
+}
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+
+    padding: 0;
+
+    background: transparent !important;
+}
+
+.candidate-opportunities-page,
+.fit-report-page,
+.candidate-opportunities-page *,
+.fit-report-page * {
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   FONT AWESOME ICON FIX
+========================================================= */
+
+.candidate-opportunities-page .fa,
+.candidate-opportunities-page .fas,
+.candidate-opportunities-page .far,
+.candidate-opportunities-page .fab,
+.candidate-opportunities-page .fa-solid,
+.candidate-opportunities-page .fa-regular,
+.candidate-opportunities-page .fa-brands,
+.fit-report-page .fa,
+.fit-report-page .fas,
+.fit-report-page .far,
+.fit-report-page .fab,
+.fit-report-page .fa-solid,
+.fit-report-page .fa-regular,
+.fit-report-page .fa-brands {
+
+    display: inline-block !important;
+
+    line-height: 1 !important;
+
+    vertical-align: middle;
+}
+
+.candidate-opportunities-page .fas,
+.candidate-opportunities-page .fa-solid,
+.fit-report-page .fas,
+.fit-report-page .fa-solid {
+
+    font-family: "Font Awesome 6 Free" !important;
+
+    font-weight: 900 !important;
+}
+
+.candidate-opportunities-page .far,
+.candidate-opportunities-page .fa-regular,
+.fit-report-page .far,
+.fit-report-page .fa-regular {
+
+    font-family: "Font Awesome 6 Free" !important;
+
+    font-weight: 400 !important;
+}
+
+.candidate-opportunities-page .fab,
+.candidate-opportunities-page .fa-brands,
+.fit-report-page .fab,
+.fit-report-page .fa-brands {
+
+    font-family: "Font Awesome 6 Brands" !important;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   PAGE
+   FULL WIDTH + TRANSPARENT BACKGROUND
+========================================================= */
+
+.candidate-opportunities-page,
+.fit-report-page {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 28px 0 55px !important;
+
+    background: transparent !important;
+
+    min-height: auto !important;
+
+    color: var(--text);
+}
+
+
+/* =========================================================
+   CONTAINER
+   FULL WIDTH
+========================================================= */
+
+.opportunity-container,
+.fit-container {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.opportunity-breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 15px;
+
+    color: #8A8178;
+
+    font-size: 14px !important;
+
+    line-height: 1.6;
+
+    font-weight: 400 !important;
+}
+
+.opportunity-breadcrumb a {
+
+    color: #8A8178;
+
+    text-decoration: none;
+
+    transition: .25s ease;
+}
+
+.opportunity-breadcrumb a:hover {
+
+    color: var(--green);
+}
+
+.opportunity-breadcrumb span {
+
+    color: #49423C;
+
+    font-weight: 400 !important;
+}
+
+.opportunity-breadcrumb i {
+
+    font-size: 12px !important;
+
+    color: #9A9188;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.opportunity-label,
+.report-label {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 11px;
+
+    margin-bottom: 12px;
+}
+
+.opportunity-label span,
+.report-label span {
+
+    width: 34px;
+
+    height: 2px;
+
+    flex-shrink: 0;
+
+    background: var(--primary);
+
+    border-radius: 20px;
+}
+
+.opportunity-label h6,
+.report-label small {
+
+    margin: 0;
+
+    font-size: 12px !important;
+
+    line-height: 1.5;
+
+    letter-spacing: 2px;
+
+    color: var(--primary);
+
+    font-weight: 400 !important;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.opportunity-heading,
+.fit-hero-card h1 {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.opportunity-heading h1 {
+
+    margin: 0;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 30px !important;
+
+    line-height: 1.35;
+
+    color: var(--text);
+
+    font-weight: 500 !important;
+}
+
+.opportunity-heading p,
+.fit-hero-card p {
+
+    margin: 9px auto 0;
+
+    max-width: 720px;
+
+    color: var(--light);
+
+    font-size: 14px !important;
+
+    line-height: 1.75;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   COMMON MAIN CARDS
+========================================================= */
+
+.opportunity-card,
+.fit-score-card,
+.fit-info-card,
+.fit-warning-card,
+.report-card,
+.fit-hero-card {
+
+    position: relative;
+
+    width: 100% !important;
+
+    background: #fff !important;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 18px;
+
+    padding: 28px !important;
+
+    box-shadow: var(--shadow) !important;
+
+    margin-bottom: 20px;
+
+    transition: .3s ease;
+}
+
+.opportunity-card:hover,
+.fit-score-card:hover,
+.fit-info-card:hover,
+.fit-warning-card:hover,
+.report-card:hover {
+
+    border-color: #CDBEAC;
+
+    box-shadow:
+        0 12px 32px rgba(0,0,0,.06);
+}
+
+
+/* =========================================================
+   MATCH SCORE
+========================================================= */
+
+.match-score {
+
+    position: absolute;
+
+    top: 18px;
+
+    right: 18px;
+
+    min-width: 42px;
+
+    height: 34px;
+
+    padding: 0 9px;
+
+    border-radius: 9px;
+
+    background: var(--green-bg);
+
+    color: var(--green);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px !important;
+
+    line-height: 1;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   OPPORTUNITY CONTENT
+========================================================= */
+
+.opportunity-content {
+
+    text-align: center;
+
+    padding: 0 45px;
+}
+
+.opportunity-content h2,
+.fit-hero-card h1 {
+
+    margin: 0;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 21px !important;
+
+    color: var(--text);
+
+    line-height: 1.45;
+
+    font-weight: 500 !important;
+}
+
+.property-meta {
+
+    margin: 9px 0;
+
+    color: #7A736C;
+
+    font-size: 14px !important;
+
+    line-height: 1.6;
+
+    font-weight: 400 !important;
+}
+
+.property-meta span {
+
+    margin: 0 7px;
+
+    color: #B2A99F;
+}
+
+.culture-line {
+
+    margin: 9px 0;
+
+    font-size: 14px !important;
+
+    line-height: 1.6;
+
+    color: #5F5852;
+
+    font-weight: 400 !important;
+}
+
+.culture-line strong {
+
+    color: #36302B;
+
+    font-weight: 400 !important;
+}
+
+.fit-note {
+
+    margin-top: 9px;
+
+    color: var(--primary);
+
+    font-size: 14px !important;
+
+    line-height: 1.6;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   REPORT FOOTER / TOPBAR
+========================================================= */
+
+.report-footer,
+.fit-topbar,
+.anonymous-footer {
+
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.fit-report-btn,
+.print-btn,
+.send-btn,
+.back-btn,
+.adjust-share-btn {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 0 20px;
+
+    border: 1px solid var(--border);
+
+    background: #FCFBF9;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.4;
+
+    font-weight: 400 !important;
+
+    color: var(--primary) !important;
+
+    transition: .3s ease;
+}
+
+.fit-report-btn i,
+.print-btn i,
+.send-btn i,
+.back-btn i,
+.adjust-share-btn i {
+
+    font-size: 14px !important;
+
+    line-height: 1 !important;
+}
+
+.fit-report-btn:hover,
+.print-btn:hover,
+.send-btn:hover,
+.back-btn:hover,
+.adjust-share-btn:hover {
+
+    background: var(--green-bg);
+
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+}
+
+.send-btn,
+.adjust-share-btn {
+
+    background: var(--primary);
+
+    color: #fff !important;
+
+    border: none;
+}
+
+.send-btn:hover,
+.adjust-share-btn:hover {
+
+    background: var(--green-dark);
+
+    color: #fff !important;
+
+    filter: none !important;
+}
+
+
+/* =========================================================
+   SKILL GAP CARD
+========================================================= */
+
+.skill-gap-card {
+
+    width: 100%;
+
+    background: #fff !important;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 26px;
+
+    box-shadow: var(--shadow) !important;
+
+    margin-bottom: 20px;
+}
+
+.skill-gap-card h3 {
+
+    margin: 0 0 18px;
+
+    text-align: center;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 20px !important;
+
+    line-height: 1.5;
+
+    color: var(--text);
+
+    font-weight: 500 !important;
+}
+
+
+/* =========================================================
+   LIST
+========================================================= */
+
+.skill-gap-card ul {
+
+    margin: 0;
+
+    padding-left: 20px;
+}
+
+.skill-gap-card li,
+.fit-info-card li,
+.fit-warning-card li {
+
+    color: #6E6761;
+
+    font-size: 14px !important;
+
+    line-height: 1.8;
+
+    margin-bottom: 8px;
+
+    font-weight: 400 !important;
+}
+
+.skill-gap-card li::marker,
+.fit-info-card li::marker,
+.fit-warning-card li::marker {
+
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   SCORE BREAKDOWN
+========================================================= */
+
+.score-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.score-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.score-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.score-top span {
+
+    color: #5E5751;
+
+    font-size: 14px !important;
+
+    line-height: 1.5;
+
+    font-weight: 400 !important;
+}
+
+.score-top strong {
+
+    color: #222;
+
+    font-size: 14px !important;
+
+    line-height: 1.5;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress {
+
+    width: 100%;
+
+    height: 8px;
+
+    background: #ECE7E1;
+
+    border-radius: 30px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+
+    height: 100%;
+
+    border-radius: 30px;
+
+    background: var(--primary) !important;
+
+    transition: width .5s ease;
+}
+
+
+/* =========================================================
+   SCORE CIRCLE
+========================================================= */
+
+.match-circle {
+
+    width: 155px;
+
+    height: 155px;
+
+    margin: 25px auto 18px;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--primary) 0deg,
+        var(--primary) 320deg,
+        #ECE6DF 320deg,
+        #ECE6DF 360deg
+    );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.circle-value {
+
+    width: 117px;
+
+    height: 117px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.circle-value h2 {
+
+    margin: 0;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 34px !important;
+
+    line-height: 1.2;
+
+    font-weight: 500 !important;
+
+    color: var(--text);
+}
+
+.circle-value span {
+
+    margin-top: 3px;
+
+    color: #888;
+
+    font-size: 13px !important;
+
+    line-height: 1.4;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.match-status {
+
+    margin-bottom: 18px;
+
+    text-align: center;
+}
+
+.status-success,
+.status-chip {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 34px;
+
+    padding: 6px 14px;
+
+    border-radius: 30px;
+
+    background: #EEF5F0;
+
+    color: var(--primary);
+
+    font-size: 13px !important;
+
+    line-height: 1.4;
+
+    font-weight: 400 !important;
+}
+
+.status-success i,
+.status-chip i {
+
+    font-size: 12px !important;
+}
+
+
+/* =========================================================
+   HERO TAGS
+========================================================= */
+
+.hero-tags {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.hero-tags .tag {
+
+    min-height: 32px;
+
+    padding: 6px 14px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 30px;
+
+    border: 1px solid var(--border);
+
+    background: #fff;
+
+    font-size: 13px !important;
+
+    line-height: 1.4;
+
+    color: #5F5852;
+
+    font-weight: 400 !important;
+}
+
+.hero-tags .green {
+
+    background: #EEF5F0;
+
+    color: var(--primary);
+
+    border-color: #DCEBE3;
+}
+
+
+/* =========================================================
+   PROPERTY CONTEXT
+========================================================= */
+
+.context-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.context-box {
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 16px;
+
+    background: #FCFAF8;
+
+    transition: .3s ease;
+}
+
+.context-box:hover {
+
+    border-color: var(--primary);
+
+    background: #fff;
+}
+
+.context-box h4 {
+
+    margin: 0 0 7px;
+
+    font-size: 11px !important;
+
+    line-height: 1.5;
+
+    color: #8B8177;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    font-weight: 400 !important;
+}
+
+.context-box p {
+
+    margin: 0;
+
+    font-size: 14px !important;
+
+    line-height: 1.6;
+
+    color: #282420;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   CANDIDATE EVIDENCE
+========================================================= */
+
+.evidence-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+}
+
+.evidence-item {
+
+    display: flex;
+
+    gap: 14px;
+
+    align-items: flex-start;
+}
+
+.evidence-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    min-width: 38px;
+
+    border-radius: 50%;
+
+    background: #EEF5F0;
+
+    color: var(--primary);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    font-size: 14px !important;
+}
+
+.evidence-item h4 {
+
+    margin: 0 0 5px;
+
+    font-size: 15px !important;
+
+    line-height: 1.5;
+
+    font-weight: 400 !important;
+
+    color: var(--text);
+}
+
+.evidence-item p {
+
+    margin: 0;
+
+    color: #69625C;
+
+    line-height: 1.7;
+
+    font-size: 13px !important;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   RECOMMENDATION
+========================================================= */
+
+.recommendation-box {
+
+    padding: 18px;
+
+    border-radius: 12px;
+}
+
+.recommendation-box.success {
+
+    background: #EEF5F0;
+
+    border-left: 4px solid var(--primary);
+}
+
+.recommendation-box h4 {
+
+    margin: 0 0 8px;
+
+    color: var(--primary);
+
+    font-size: 15px !important;
+
+    line-height: 1.5;
+
+    font-weight: 400 !important;
+}
+
+.recommendation-box p {
+
+    margin: 0;
+
+    line-height: 1.7;
+
+    color: #555;
+
+    font-size: 13px !important;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   OWNER / GM / HR ADVICE
+========================================================= */
+
+.advice-box {
+
+    display: flex;
+
+    gap: 15px;
+
+    align-items: flex-start;
+}
+
+.advice-box i {
+
+    width: 40px;
+
+    height: 40px;
+
+    min-width: 40px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: var(--primary);
+
+    background: #EEF5F0;
+
+    flex-shrink: 0;
+
+    font-size: 15px !important;
+}
+
+.advice-box h4 {
+
+    margin: 0 0 7px;
+
+    font-size: 15px !important;
+
+    line-height: 1.5;
+
+    font-weight: 400 !important;
+
+    color: var(--text);
+}
+
+.advice-box p {
+
+    margin: 0;
+
+    line-height: 1.7;
+
+    color: #666;
+
+    font-size: 13px !important;
+
+    font-weight: 400 !important;
+}
+
+.advice-box ul {
+
+    margin: 0;
+
+    padding-left: 20px;
+}
+
+.advice-box li {
+
+    margin-bottom: 7px;
+
+    color: #666;
+
+    font-size: 13px !important;
+
+    line-height: 1.7;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   INTERVIEW QUESTIONS
+========================================================= */
+
+.question-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.question-item {
+
+    display: flex;
+
+    gap: 14px;
+
+    align-items: flex-start;
+
+    padding: 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    background: #FCFBFA;
+
+    transition: .3s ease;
+}
+
+.question-item:hover {
+
+    border-color: var(--primary);
+
+    background: #fff;
+}
+
+.question-item span {
+
+    width: 32px;
+
+    height: 32px;
+
+    min-width: 32px;
+
+    border-radius: 50%;
+
+    background: #EEF5F0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-weight: 400 !important;
+
+    color: var(--primary);
+
+    flex-shrink: 0;
+
+    font-size: 13px !important;
+}
+
+.question-item p {
+
+    margin: 0;
+
+    line-height: 1.7;
+
+    font-size: 14px !important;
+
+    color: #4F4943;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   VISIBILITY
+========================================================= */
+
+.visibility-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.visibility-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    padding: 13px 15px;
+
+    background: #fff;
+
+    font-size: 14px !important;
+
+    color: var(--text);
+
+    font-weight: 400 !important;
+}
+
+.shared-tag,
+.private-tag {
+
+    min-height: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 5px 12px;
+
+    background: #EEF5F0;
+
+    color: var(--primary);
+
+    border-radius: 30px;
+
+    font-size: 12px !important;
+
+    line-height: 1.4;
+
+    font-weight: 400 !important;
+
+    white-space: nowrap;
+}
+
+.private-tag {
+
+    background: #F3ECE5;
+
+    color: #777069;
+}
+
+
+/* =========================================================
+   ADVISORY
+========================================================= */
+
+.advisory-note {
+
+    background: #FFFDF9;
+
+    border-color: #E7DCCB;
+}
+
+.advisory-note p {
+
+    margin: 0;
+
+    line-height: 1.7;
+
+    color: #666;
+
+    font-size: 13px !important;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   FIT TOPBAR
+========================================================= */
+
+.fit-topbar {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.top-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.top-actions .print-btn,
+.top-actions .send-btn {
+
+    width: auto;
+
+    min-width: 130px;
+}
+
+
+/* =========================================================
+   FIT CARD HEADER
+========================================================= */
+
+.fit-card-header,
+.report-card-title {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.fit-card-header h3,
+.report-card-title h3 {
+
+    margin: 0;
+
+    font-size: 19px !important;
+
+    line-height: 1.5;
+
+    font-weight: 500 !important;
+
+    color: var(--text);
+}
+
+
+/* =========================================================
+   MOBILE / TABLET
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .candidate-opportunities-page,
+    .fit-report-page {
+
+        padding: 22px 0 45px !important;
+    }
+
+    .context-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .visibility-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .fit-topbar {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .top-actions {
+
+        width: 100%;
+    }
+
+    .top-actions .print-btn,
+    .top-actions .send-btn {
+
+        flex: 1;
+
+        width: auto;
+    }
+
+    .fit-hero-card {
+
+        padding: 25px !important;
+    }
+
+    .fit-hero-card h1 {
+
+        font-size: 24px !important;
+    }
+
+    .match-circle {
+
+        width: 145px;
+
+        height: 145px;
+    }
+
+    .circle-value {
+
+        width: 109px;
+
+        height: 109px;
+    }
+
+    .circle-value h2 {
+
+        font-size: 31px !important;
+    }
+
+    .opportunity-heading h1 {
+
+        font-size: 27px !important;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .fit-report-page,
+    .candidate-opportunities-page {
+
+        padding: 18px 0 35px !important;
+    }
+
+    .opportunity-heading {
+
+        margin-bottom: 20px;
+    }
+
+    .opportunity-heading h1 {
+
+        font-size: 24px !important;
+
+        line-height: 1.4;
+    }
+
+    .opportunity-heading p,
+    .fit-hero-card p {
+
+        font-size: 13px !important;
+    }
+
+    .opportunity-label,
+    .report-label {
+
+        justify-content: center;
+    }
+
+    .opportunity-label h6,
+    .report-label small {
+
+        font-size: 11px !important;
+    }
+
+    .opportunity-card,
+    .fit-score-card,
+    .fit-info-card,
+    .fit-warning-card,
+    .report-card,
+    .fit-hero-card,
+    .skill-gap-card {
+
+        padding: 21px !important;
+
+        border-radius: 15px !important;
+    }
+
+    .opportunity-content {
+
+        padding: 0 10px;
+    }
+
+    .opportunity-content h2,
+    .fit-hero-card h1 {
+
+        font-size: 19px !important;
+    }
+
+    .property-meta,
+    .culture-line {
+
+        font-size: 13px !important;
+    }
+
+    .fit-note {
+
+        font-size: 13px !important;
+    }
+
+    .fit-card-header,
+    .report-card-title {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 9px;
+    }
+
+    .fit-card-header h3,
+    .report-card-title h3 {
+
+        font-size: 18px !important;
+    }
+
+    .advice-box {
+
+        flex-direction: column;
+
+        gap: 11px;
+    }
+
+    .hero-tags {
+
+        justify-content: flex-start;
+    }
+
+    .hero-tags .tag {
+
+        font-size: 12px !important;
+    }
+
+    .question-item {
+
+        flex-direction: row;
+
+        gap: 11px;
+    }
+
+    .question-item p {
+
+        font-size: 13px !important;
+    }
+
+    .score-top span,
+    .score-top strong {
+
+        font-size: 13px !important;
+    }
+
+    .skill-gap-card li,
+    .fit-info-card li,
+    .fit-warning-card li {
+
+        font-size: 13px !important;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .candidate-opportunities-page,
+    .fit-report-page {
+
+        padding: 15px 0 30px !important;
+    }
+
+    .opportunity-heading h1 {
+
+        font-size: 21px !important;
+    }
+
+    .opportunity-heading p {
+
+        font-size: 12px !important;
+    }
+
+    .opportunity-card,
+    .fit-score-card,
+    .fit-info-card,
+    .fit-warning-card,
+    .report-card,
+    .fit-hero-card,
+    .skill-gap-card {
+
+        padding: 17px !important;
+
+        border-radius: 14px !important;
+    }
+
+    .match-score {
+
+        top: 12px;
+
+        right: 12px;
+
+        min-width: 38px;
+
+        height: 31px;
+
+        font-size: 12px !important;
+    }
+
+    .opportunity-content {
+
+        padding: 0;
+    }
+
+    .opportunity-content h2,
+    .fit-hero-card h1 {
+
+        font-size: 17px !important;
+    }
+
+    .property-meta,
+    .culture-line {
+
+        font-size: 12px !important;
+    }
+
+    .fit-note {
+
+        font-size: 12px !important;
+    }
+
+    .skill-gap-card h3 {
+
+        font-size: 18px !important;
+    }
+
+    .score-top span,
+    .score-top strong {
+
+        font-size: 12px !important;
+    }
+
+    .progress {
+
+        height: 7px;
+    }
+
+    .match-circle {
+
+        width: 125px;
+
+        height: 125px;
+
+        margin: 20px auto 15px;
+    }
+
+    .circle-value {
+
+        width: 95px;
+
+        height: 95px;
+    }
+
+    .circle-value h2 {
+
+        font-size: 27px !important;
+    }
+
+    .circle-value span {
+
+        font-size: 11px !important;
+    }
+
+    .status-success,
+    .status-chip {
+
+        font-size: 12px !important;
+    }
+
+    .context-box {
+
+        padding: 13px;
+    }
+
+    .context-box p {
+
+        font-size: 13px !important;
+    }
+
+    .evidence-item h4 {
+
+        font-size: 14px !important;
+    }
+
+    .evidence-item p {
+
+        font-size: 12px !important;
+    }
+
+    .recommendation-box p {
+
+        font-size: 12px !important;
+    }
+
+    .advice-box h4 {
+
+        font-size: 14px !important;
+    }
+
+    .advice-box p,
+    .advice-box li {
+
+        font-size: 12px !important;
+    }
+
+    .question-item {
+
+        padding: 12px;
+    }
+
+    .question-item span {
+
+        width: 29px;
+
+        height: 29px;
+
+        min-width: 29px;
+
+        font-size: 12px !important;
+    }
+
+    .question-item p {
+
+        font-size: 12px !important;
+    }
+
+    .visibility-item {
+
+        padding: 11px 12px;
+
+        font-size: 12px !important;
+    }
+
+    .shared-tag,
+    .private-tag {
+
+        font-size: 11px !important;
+
+        padding: 5px 10px;
+    }
+
+    .advisory-note p {
+
+        font-size: 12px !important;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .opportunity-heading h1 {
+
+        font-size: 20px !important;
+    }
+
+    .opportunity-card,
+    .fit-score-card,
+    .fit-info-card,
+    .fit-warning-card,
+    .report-card,
+    .fit-hero-card,
+    .skill-gap-card {
+
+        padding: 15px !important;
+    }
+
+    .opportunity-content h2,
+    .fit-hero-card h1 {
+
+        font-size: 16px !important;
+    }
+
+    .property-meta,
+    .culture-line {
+
+        font-size: 11px !important;
+    }
+
+}
+

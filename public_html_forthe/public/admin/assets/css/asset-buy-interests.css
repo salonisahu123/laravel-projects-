@@ -1,0 +1,134 @@
+/*====================================================
+LOOKING TO BUY (ASSET BUY INTERESTS) ADMIN CSS
+====================================================*/
+
+.listing-action-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+}
+
+.listing-action-buttons .btn {
+    white-space: nowrap;
+}
+
+.listing-action-buttons form {
+    display: inline-block;
+    margin: 0;
+}
+
+.badge-cat-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #eef4ef;
+    color: #174a40;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 1px 2px;
+}
+
+.buy-interest-view-card {
+    border: 1px solid #e7dfd2;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.buy-interest-view-card > .card-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e9e2d7;
+    background: #fffdf9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.buy-interest-view-card > .card-header h4 {
+    margin: 0 0 4px;
+    color: #173f38;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.buy-interest-view-card > .card-header p {
+    margin: 0;
+    color: #777168;
+    font-size: 13px;
+}
+
+.buy-interest-view-card > .card-body {
+    padding: 25px;
+}
+
+.view-section-card {
+    padding: 22px 25px;
+    margin-bottom: 24px;
+    border: 1px solid #e6dfd4;
+    border-radius: 14px;
+    background: #fffefa;
+}
+
+.view-section-card:last-child {
+    margin-bottom: 0;
+}
+
+.view-section-heading {
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ebe4da;
+}
+
+.view-section-heading h5 {
+    margin: 0 0 4px;
+    color: #173f38;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.view-section-heading p {
+    margin: 0;
+    color: #7a746b;
+    font-size: 13px;
+}
+
+.detail-item-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #817b72;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.detail-item-value {
+    color: #173f38;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.pill-tag-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: #174a40;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 2px 4px 2px 0;
+}
+
+.status-badge-custom {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 16px;
+    background: #edf4ef;
+    color: #174a40;
+    font-size: 12px;
+    font-weight: 700;
+}

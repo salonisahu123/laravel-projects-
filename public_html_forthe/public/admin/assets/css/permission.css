@@ -1,0 +1,108 @@
+    .permission-card {
+        border-radius: 14px;
+    }
+
+    .permission-module-row {
+        border: 1px solid #e8edf2;
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 14px;
+        background: #ffffff;
+    }
+
+    .permission-module-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #001b3f;
+        margin-bottom: 4px;
+    }
+
+    .permission-module-subtitle {
+        font-size: 12px;
+        color: #788294;
+    }
+
+    .permission-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 12px;
+    }
+
+    .permission-item {
+        min-height: 52px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8fafc;
+        border: 1px solid #e8edf2;
+        border-radius: 11px;
+        padding: 8px 14px;
+    }
+
+    .permission-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #001b3f;
+        text-transform: capitalize;
+    }
+
+    .permission-switch {
+        width: 40px;
+        height: 21px;
+        position: relative;
+        display: inline-block;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .permission-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .permission-slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background-color: #d9dce0;
+        transition: .3s;
+        border-radius: 30px;
+    }
+
+    .permission-slider::before {
+        position: absolute;
+        content: "";
+        height: 13px;
+        width: 13px;
+        left: 4px;
+        bottom: 4px;
+        background-color: #ffffff;
+        transition: .3s;
+        border-radius: 50%;
+    }
+
+    .permission-switch input:checked + .permission-slider {
+        background-color: #1a3d26;
+    }
+
+    .permission-switch input:checked + .permission-slider::before {
+        transform: translateX(19px);
+    }
+
+    .role-select,
+    .role-input {
+        max-width: 580px;
+        height: 50px;
+        border-radius: 3px;
+    }
+
+    @media (max-width: 768px) {
+        .permission-module-row {
+            padding: 14px;
+        }
+
+        .permission-list {
+            grid-template-columns: 1fr;
+        }
+    }

@@ -1,0 +1,1161 @@
+/* =========================================================
+   GOOGLE FONT - POPPINS
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+
+/* =========================================================
+   FONT AWESOME
+========================================================= */
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --sharing-green: var(--ib-green, #184C3A);
+
+    --sharing-green-dark: #123A2D;
+
+    --sharing-green-light: #EEF8F3;
+
+    --sharing-heading: #25221F;
+
+    --sharing-text: #5F5952;
+
+    --sharing-muted: #8B837B;
+
+    --sharing-border: #DED3C5;
+
+    --sharing-border-light: #ECE4DA;
+
+    --sharing-white: #FFFFFF;
+
+    --sharing-shadow:
+        0 8px 28px rgba(0,0,0,.045);
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+
+    padding: 0;
+
+    background: transparent !important;
+}
+
+.sharing-page {
+
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+   FULL WIDTH + TRANSPARENT BACKGROUND
+========================================================= */
+
+.sharing-page {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 25px 0 55px !important;
+
+    background: transparent !important;
+
+    min-height: auto !important;
+
+    color: var(--sharing-text);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   FULL WIDTH
+========================================================= */
+
+.sharing-container {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.sharing-header {
+
+    width: 100% !important;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 30px;
+
+    margin-bottom: 25px !important;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.sharing-breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: var(--sharing-muted) !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.6 !important;
+
+    font-weight: 400 !important;
+}
+
+.sharing-breadcrumb strong {
+
+    color: #302C28 !important;
+
+    font-weight: 400 !important;
+}
+
+.sharing-breadcrumb i {
+
+    font-size: 12px !important;
+
+    color: #9A9187 !important;
+
+    line-height: 1 !important;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.sharing-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    color: var(--sharing-green) !important;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    font-size: 12px !important;
+
+    line-height: 1.5;
+
+    font-weight: 400 !important;
+}
+
+.sharing-label::before {
+
+    content: "";
+
+    width: 32px;
+
+    height: 2px;
+
+    flex-shrink: 0;
+
+    background: var(--sharing-green);
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.sharing-left h2 {
+
+    margin: 0 !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 29px !important;
+
+    line-height: 1.35 !important;
+
+    font-weight: 500 !important;
+
+    color: var(--sharing-heading) !important;
+}
+
+.sharing-left p {
+
+    margin: 9px 0 0 !important;
+
+    max-width: 750px;
+
+    color: var(--sharing-text) !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.7 !important;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   PREVIEW BUTTON
+========================================================= */
+
+.preview-btn {
+
+    min-height: 45px;
+
+    padding: 0 20px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    background: #fff !important;
+
+    border: 1px solid var(--sharing-border) !important;
+
+    border-radius: 11px;
+
+    color: var(--sharing-green) !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.4;
+
+    font-weight: 400 !important;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+
+    white-space: nowrap;
+}
+
+.preview-btn i {
+
+    display: inline-flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 14px !important;
+
+    line-height: 1 !important;
+
+    color: var(--sharing-green) !important;
+}
+
+.preview-btn:hover {
+
+    transform: translateY(-2px);
+
+    background: var(--sharing-green) !important;
+
+    border-color: var(--sharing-green) !important;
+
+    color: #fff !important;
+
+    box-shadow:
+        0 8px 20px rgba(24,76,58,.15);
+}
+
+.preview-btn:hover i {
+
+    color: #fff !important;
+}
+
+
+/* =========================================================
+   FONT AWESOME ICON FIX
+========================================================= */
+
+.sharing-page .fa,
+.sharing-page .fas,
+.sharing-page .far,
+.sharing-page .fab,
+.sharing-page .fa-solid,
+.sharing-page .fa-regular,
+.sharing-page .fa-brands {
+
+    display: inline-block !important;
+
+    line-height: 1 !important;
+
+    vertical-align: middle;
+}
+
+.sharing-page .fas,
+.sharing-page .fa-solid {
+
+    font-family:
+        "Font Awesome 6 Free" !important;
+
+    font-weight: 900 !important;
+}
+
+.sharing-page .far,
+.sharing-page .fa-regular {
+
+    font-family:
+        "Font Awesome 6 Free" !important;
+
+    font-weight: 400 !important;
+}
+
+.sharing-page .fab,
+.sharing-page .fa-brands {
+
+    font-family:
+        "Font Awesome 6 Brands" !important;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.sharing-card {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 30px !important;
+
+    background: #fff !important;
+
+    border: 1px solid var(--sharing-border) !important;
+
+    border-radius: 18px !important;
+
+    box-shadow: var(--sharing-shadow) !important;
+
+    transition: .3s ease;
+}
+
+.sharing-card:hover {
+
+    border-color: #D5C7B6;
+}
+
+
+/* =========================================================
+   TOP AREA
+========================================================= */
+
+.sharing-top {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-bottom: 22px;
+}
+
+.sharing-top h3 {
+
+    margin: 0 !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 19px !important;
+
+    line-height: 1.5;
+
+    font-weight: 500 !important;
+
+    color: var(--sharing-heading) !important;
+}
+
+.sharing-top p {
+
+    margin: 7px 0 0 !important;
+
+    color: var(--sharing-muted) !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.6;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.sharing-card hr {
+
+    width: 100%;
+
+    border: none;
+
+    border-top: 1px solid var(--sharing-border-light);
+
+    margin: 25px 0;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title {
+
+    margin: 0 0 18px !important;
+
+    text-align: center;
+
+    font-size: 17px !important;
+
+    line-height: 1.5;
+
+    color: #665E55 !important;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   TOGGLE ROW
+========================================================= */
+
+.toggle-row {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 15px 0;
+
+    font-size: 15px !important;
+
+    line-height: 1.6;
+
+    color: #35322F !important;
+
+    font-weight: 400 !important;
+
+    border-bottom:
+        1px solid #F0E9E1;
+}
+
+.toggle-row:last-child {
+
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   TOGGLE SWITCH
+========================================================= */
+
+.switch {
+
+    position: relative;
+
+    display: inline-block;
+
+    width: 50px;
+
+    height: 28px;
+
+    min-width: 50px;
+
+    flex-shrink: 0;
+}
+
+.switch input {
+
+    display: none;
+}
+
+.slider {
+
+    position: absolute;
+
+    inset: 0;
+
+    cursor: pointer;
+
+    background: #D5CAB8;
+
+    border-radius: 50px;
+
+    transition: .3s ease;
+}
+
+.slider::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 22px;
+
+    height: 22px;
+
+    left: 3px;
+
+    top: 3px;
+
+    background: #fff;
+
+    border-radius: 50%;
+
+    transition: .3s ease;
+
+    box-shadow:
+        0 3px 8px rgba(0,0,0,.14);
+}
+
+.switch input:checked + .slider {
+
+    background: var(--sharing-green);
+}
+
+.switch input:checked + .slider::before {
+
+    transform: translateX(22px);
+}
+
+
+/* =========================================================
+   PERMISSION CARD
+========================================================= */
+
+.permission-card {
+
+    width: 100% !important;
+
+    margin-top: 25px;
+
+    padding: 24px;
+
+    background: #fff !important;
+
+    border: 1px solid var(--sharing-border);
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.035);
+
+    transition: .3s ease;
+}
+
+.permission-card:hover {
+
+    transform: translateY(-2px);
+
+    border-color: var(--sharing-green);
+
+    box-shadow:
+        0 10px 25px rgba(24,76,58,.08);
+}
+
+.permission-card h3 {
+
+    margin: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 18px !important;
+
+    line-height: 1.5;
+
+    font-weight: 500 !important;
+
+    color: var(--sharing-heading) !important;
+}
+
+.permission-card h3 i {
+
+    display: inline-flex !important;
+
+    font-size: 17px !important;
+
+    color: var(--sharing-green) !important;
+
+    line-height: 1 !important;
+}
+
+.permission-card span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 28px;
+
+    padding: 4px 11px;
+
+    border-radius: 20px;
+
+    background: var(--sharing-green-light) !important;
+
+    font-family: "Poppins", sans-serif !important;
+
+    font-size: 12px !important;
+
+    line-height: 1.4;
+
+    color: var(--sharing-green) !important;
+
+    font-weight: 400 !important;
+}
+
+.permission-card p {
+
+    margin: 10px 0 0 !important;
+
+    color: var(--sharing-muted) !important;
+
+    font-size: 14px !important;
+
+    line-height: 1.7;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   VISIBILITY OPTIONS
+========================================================= */
+
+.visibility-item {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    min-height: 52px !important;
+    padding: 13px 18px !important;
+    margin-bottom: 11px !important;
+    background: #faf8f5 !important;
+    border: 1px solid #e7e2d9 !important;
+    border-radius: 11px !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left !important;
+    position: relative;
+}
+
+.visibility-item:hover {
+    border-color: #123d30 !important;
+}
+
+.visibility-item input {
+    display: none;
+}
+
+/* =========================================================
+   RADIO
+========================================================= */
+
+.radio-circle {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    border: 2px solid #cdbda9;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.radio-circle::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #123d30;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: all 0.2s ease;
+}
+
+.visibility-item.active {
+    border: 1px solid #123d30 !important;
+    background: #eef8f3 !important;
+}
+
+.visibility-item.active .radio-circle {
+    border-color: #123d30 !important;
+}
+
+.visibility-item.active .radio-circle::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.visibility-text-inline {
+    font-size: 14px !important;
+    color: #2f2b27 !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    display: block;
+}
+
+.visibility-item > div strong {
+
+    font-size: 15px !important;
+
+    line-height: 1.5;
+
+    font-weight: 400 !important;
+
+    color: #2F2B27 !important;
+}
+
+.visibility-item small {
+
+    display: block;
+
+    color: #7C756D !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.6;
+
+    font-weight: 400 !important;
+}
+
+
+/* =========================================================
+   VISIBILITY ICON
+========================================================= */
+
+.visibility-item i {
+
+    display: inline-flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 15px !important;
+
+    color: var(--sharing-green) !important;
+
+    flex-shrink: 0;
+
+    line-height: 1 !important;
+}
+
+
+/* =========================================================
+   GENERAL ICON
+========================================================= */
+
+.sharing-page i {
+
+    line-height: 1 !important;
+
+    vertical-align: middle;
+}
+
+
+/* =========================================================
+   BUTTON ICON
+========================================================= */
+
+.preview-btn i,
+.permission-card i {
+
+    flex-shrink: 0;
+
+    line-height: 1 !important;
+}
+
+
+/* =========================================================
+   992px RESPONSIVE
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .sharing-page {
+
+        padding: 22px 0 45px !important;
+    }
+
+    .sharing-header {
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .preview-btn {
+
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .sharing-card {
+
+        padding: 26px !important;
+    }
+
+    .sharing-left h2 {
+
+        font-size: 27px !important;
+    }
+}
+
+
+/* =========================================================
+   768px RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .sharing-page {
+
+        padding: 18px 0 35px !important;
+    }
+
+    .sharing-header {
+
+        margin-bottom: 20px !important;
+    }
+
+    .sharing-left h2 {
+
+        font-size: 24px !important;
+
+        line-height: 1.4 !important;
+    }
+
+    .sharing-left p {
+
+        font-size: 13px !important;
+
+        line-height: 1.7 !important;
+    }
+
+    .sharing-label {
+
+        font-size: 11px !important;
+
+        letter-spacing: 1.7px;
+    }
+
+    .sharing-breadcrumb {
+
+        font-size: 13px !important;
+    }
+
+    .sharing-card {
+
+        padding: 21px !important;
+
+        border-radius: 15px !important;
+    }
+
+    .sharing-top {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    .sharing-top h3 {
+
+        font-size: 18px !important;
+    }
+
+    .sharing-top p {
+
+        font-size: 13px !important;
+    }
+
+    .sharing-card hr {
+
+        margin: 22px 0;
+    }
+
+    .section-title {
+
+        font-size: 16px !important;
+    }
+
+    .toggle-row {
+
+        font-size: 14px !important;
+
+        gap: 15px;
+
+        padding: 14px 0;
+    }
+
+    .permission-card {
+
+        padding: 20px 16px;
+    }
+
+    .permission-card h3 {
+
+        font-size: 17px !important;
+    }
+
+    .permission-card p {
+
+        font-size: 13px !important;
+    }
+
+    .visibility-item {
+
+        align-items: flex-start;
+
+        padding: 14px;
+    }
+
+    .visibility-item > div {
+
+        font-size: 14px !important;
+    }
+
+    .visibility-item > div strong {
+
+        font-size: 14px !important;
+    }
+
+    .visibility-item small {
+
+        font-size: 12px !important;
+    }
+}
+
+
+/* =========================================================
+   480px RESPONSIVE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .sharing-page {
+
+        padding: 15px 0 30px !important;
+    }
+
+    .sharing-left h2 {
+
+        font-size: 21px !important;
+    }
+
+    .sharing-left p {
+
+        font-size: 12px !important;
+    }
+
+    .sharing-card {
+
+        padding: 17px !important;
+
+        border-radius: 14px !important;
+    }
+
+    .sharing-top h3 {
+
+        font-size: 17px !important;
+    }
+
+    .sharing-top p {
+
+        font-size: 12px !important;
+    }
+
+    .section-title {
+
+        font-size: 15px !important;
+    }
+
+    .toggle-row {
+
+        font-size: 13px !important;
+    }
+
+    .switch {
+
+        width: 46px;
+
+        height: 26px;
+
+        min-width: 46px;
+    }
+
+    .slider::before {
+
+        width: 20px;
+
+        height: 20px;
+
+        left: 3px;
+
+        top: 3px;
+    }
+
+    .switch input:checked + .slider::before {
+
+        transform: translateX(20px);
+    }
+
+    .permission-card h3 {
+
+        font-size: 16px !important;
+    }
+
+    .permission-card p {
+
+        font-size: 12px !important;
+    }
+
+    .visibility-item {
+
+        padding: 13px;
+    }
+
+    .visibility-item > div {
+
+        font-size: 13px !important;
+    }
+
+    .visibility-item > div strong {
+
+        font-size: 13px !important;
+    }
+
+    .visibility-item small {
+
+        font-size: 11px !important;
+
+        line-height: 1.6;
+    }
+}
+
+
+/* =========================================================
+   360px RESPONSIVE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .sharing-left h2 {
+
+        font-size: 20px !important;
+    }
+
+    .sharing-card {
+
+        padding: 15px !important;
+    }
+
+    .toggle-row {
+
+        font-size: 12px !important;
+    }
+
+    .visibility-item > div {
+
+        font-size: 12px !important;
+    }
+
+    .visibility-item > div strong {
+
+        font-size: 12px !important;
+    }
+
+}

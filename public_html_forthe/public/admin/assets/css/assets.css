@@ -1,0 +1,315 @@
+
+    .asset-view-card {
+        border: 1px solid #e7dfd2;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .asset-view-card .card-header {
+        padding: 20px 24px;
+        background: #fff;
+        border-bottom: 1px solid #e7dfd2;
+    }
+
+    .asset-view-card .card-body {
+        padding: 24px;
+    }
+
+    .asset-section {
+        padding: 22px;
+        margin-bottom: 22px;
+        border: 1px solid #e7dfd2;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .asset-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .section-heading {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ece5da;
+    }
+
+    .section-heading h5 {
+        margin-bottom: 4px;
+        color: #173f38;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .section-heading p {
+        margin-bottom: 0;
+        color: #777168;
+        font-size: 13px;
+    }
+
+    .asset-main-image {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border: 1px solid #e2dbcf;
+        border-radius: 12px;
+    }
+
+    .asset-image-placeholder {
+        width: 100%;
+        height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed #d6cec1;
+        border-radius: 12px;
+        background: #faf8f4;
+        color: #8e887f;
+        font-size: 14px;
+    }
+
+    .summary-title {
+        margin-bottom: 8px;
+        color: #173f38;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    .summary-subtitle {
+        margin-bottom: 22px;
+        color: #777168;
+        font-size: 14px;
+    }
+
+    .detail-item {
+        margin-bottom: 20px;
+    }
+
+    .detail-label {
+        display: block;
+        margin-bottom: 6px;
+        color: #777168;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .detail-value {
+        color: #173f38;
+        font-size: 14px;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    .price-value {
+        color: #173f38;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .price-tag,
+    .label-badge,
+    .status-badge,
+    .boolean-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin: 2px 4px 2px 0;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .price-tag,
+    .label-badge {
+        background: #eef4ef;
+        color: #174a40;
+    }
+
+    .status-active,
+    .boolean-yes {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-inactive,
+    .boolean-no {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .contact-link {
+        color: #174a40;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .contact-link:hover {
+        text-decoration: underline;
+    }
+
+    .description-content {
+        color: #444;
+        font-size: 14px;
+        line-height: 1.7;
+        word-break: break-word;
+    }
+
+    .action-btn {
+        min-width: 85px;
+    }
+
+    @media (max-width: 768px) {
+        .asset-view-card .card-header {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 14px;
+        }
+
+        .asset-main-image,
+        .asset-image-placeholder {
+            height: 220px;
+        }
+
+        .summary-title {
+            font-size: 23px;
+        }
+    }
+    
+    /* Page background */
+.content-wrapper {
+    background: #f4f1ea;
+    padding: 24px;
+    min-height: 100vh;
+}
+
+/* Main card */
+.asset-view-card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Header */
+.asset-view-card .card-header {
+    background: #ffffff;
+    border: 1px solid #ddd4c7;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(35, 48, 43, 0.06);
+}
+
+/* Body */
+.asset-view-card .card-body {
+    padding: 0 !important;
+}
+
+/* Every section */
+.asset-section {
+    background: #ffffff !important;
+    border: 1px solid #ddd4c7 !important;
+    border-radius: 14px !important;
+    padding: 24px !important;
+    margin-bottom: 22px !important;
+    box-shadow: 0 6px 18px rgba(35, 48, 43, 0.06);
+}
+
+/* Section heading */
+.section-heading {
+    margin-bottom: 22px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1px solid #e5ddd1 !important;
+}
+
+.section-heading h5 {
+    margin: 0 0 5px !important;
+    color: #123d35 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.section-heading p {
+    color: #7d7468 !important;
+    font-size: 13px !important;
+}
+
+/* Individual details */
+.detail-item {
+    background: #f8f6f1;
+    border: 1px solid #ebe4d9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px !important;
+    min-height: 82px;
+}
+
+/* Bootstrap column spacing fix */
+.asset-section .row {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+.asset-section .row > [class*="col-"] {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* Labels */
+.detail-label {
+    color: #857b6e !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px !important;
+}
+
+/* Values */
+.detail-value {
+    color: #123d35 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+/* Green badges */
+.boolean-yes,
+.status-active {
+    background: #d9f7e4 !important;
+    color: #13633e !important;
+}
+
+/* Red badges */
+.boolean-no,
+.status-inactive {
+    background: #fde2e2 !important;
+    color: #9d2424 !important;
+}
+
+/* Neutral badges */
+.price-tag,
+.label-badge {
+    background: #efe9dc !important;
+    color: #4b463d !important;
+}
+
+/* Image */
+.asset-main-image,
+.asset-image-placeholder {
+    box-shadow: 0 8px 20px rgba(24, 55, 47, 0.12);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .content-wrapper {
+        padding: 14px;
+    }
+
+    .asset-section {
+        padding: 16px !important;
+    }
+
+    .detail-item {
+        min-height: auto;
+    }
+}
