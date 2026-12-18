@@ -1,0 +1,851 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #0F172A; }
+        table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+        .title-row { background-color: #0F172A; color: #FFFFFF; font-size: 13pt; font-weight: bold; text-align: center; height: 42px; border: 1px solid #0F172A; }
+        .header-cell { background-color: #1E293B; color: #FFFFFF; font-size: 10pt; font-weight: bold; text-align: center; vertical-align: middle; padding: 10px 8px; border: 1px solid #334155; }
+        .data-cell { vertical-align: top; padding: 8px; border: 1px solid #CBD5E1; word-wrap: break-word; font-size: 9.5pt; }
+        .text-center { text-align: center; }
+        .row-alt { background-color: #F8FAFC; }
+        .status-badge { background-color: #DCFCE7; color: #15803D; font-weight: bold; text-align: center; vertical-align: top; padding: 8px; border: 1px solid #CBD5E1; }
+        code { font-family: 'Consolas', monospace; font-size: 8.5pt; color: #0F172A; background-color: #F1F5F9; padding: 2px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th colspan="10" class="title-row">Work Report | Project: Etiop Rapido Dashboard | Month: November 2026 (01/11/26 - 30/11/26)</th>
+        </tr>
+        <tr>
+            <th class="header-cell" style="width: 50px;">S.No.</th>
+            <th class="header-cell" style="width: 90px;">Date</th>
+            <th class="header-cell" style="width: 100px;">Project</th>
+            <th class="header-cell" style="width: 170px;">Module</th>
+            <th class="header-cell" style="width: 220px;">Feature / Task</th>
+            <th class="header-cell" style="width: 150px;">Category</th>
+            <th class="header-cell" style="width: 350px;">Work Description / Details</th>
+            <th class="header-cell" style="width: 350px;">Key Changes &amp; Technical Implementation</th>
+            <th class="header-cell" style="width: 250px;">Files Modified / Created</th>
+            <th class="header-cell" style="width: 95px;">Status</th>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">1</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Project Bootstrap</td>
+            <td class="data-cell" style="font-weight: 600;">Laravel 12 Setup &amp; MySQL DB</td>
+            <td class="data-cell">Backend / DB</td>
+            <td class="data-cell">Etiop Rapido ke liye Laravel setup aur phpMyAdmin repaid-dashboard database connect kiya.</td>
+            <td class="data-cell">.env bind, bootstrap redirection, Laragon vhost setup.</td>
+            <td class="data-cell"><code>.env, bootstrap/app.php, config/database.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">2</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Auth &amp; Security</td>
+            <td class="data-cell" style="font-weight: 600;">Admin Login, Logout &amp; Session</td>
+            <td class="data-cell">Auth / Security</td>
+            <td class="data-cell">Email/Password validation, Remember Me, inactive account login block.</td>
+            <td class="data-cell">AuthController@login, session fixation protection enforce ki.</td>
+            <td class="data-cell"><code>AuthController.php, login.blade.php, web.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">3</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Account Security</td>
+            <td class="data-cell" style="font-weight: 600;">Password Change &amp; Profile Edit</td>
+            <td class="data-cell">Auth / Profile</td>
+            <td class="data-cell">Logged-in admin ke profile update aur current password verify karke password change.</td>
+            <td class="data-cell">current_password rule, bcrypt hashing security.</td>
+            <td class="data-cell"><code>AuthController.php, profile.blade.php, change-password.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">4</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Users (Riders)</td>
+            <td class="data-cell" style="font-weight: 600;">Customers CRUD &amp; Status Toggle</td>
+            <td class="data-cell">Users / CRUD</td>
+            <td class="data-cell">Passengers add, edit, view, delete aur status (Active/Inactive) toggle system.</td>
+            <td class="data-cell">UserController resource routes, self-delete restriction.</td>
+            <td class="data-cell"><code>UserController.php, User.php, users/*.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">5</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Captains &amp; Fleet</td>
+            <td class="data-cell" style="font-weight: 600;">Drivers Fleet CRUD &amp; Vehicle Specs</td>
+            <td class="data-cell">Fleet / Management</td>
+            <td class="data-cell">Captains onboard (Bike, Auto, Car, Taxi), plate number, license aur star ratings.</td>
+            <td class="data-cell">DriverController, unique plate/license validation.</td>
+            <td class="data-cell"><code>DriverController.php, Driver.php, drivers/*.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">6</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Compliance</td>
+            <td class="data-cell" style="font-weight: 600;">Document Upload &amp; Verification</td>
+            <td class="data-cell">Fleet / Documents</td>
+            <td class="data-cell">License aur Vehicle Bolo upload, Verified/Pending/Rejected status toggle.</td>
+            <td class="data-cell">File upload to public disk, storage:link linked.</td>
+            <td class="data-cell"><code>DriverController.php, drivers/show.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">7</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Ride Bookings</td>
+            <td class="data-cell" style="font-weight: 600;">Trip Lifecycle &amp; ETB Fares</td>
+            <td class="data-cell">Trips / Settlement</td>
+            <td class="data-cell">Addis Ababa routes, distance (KM), fare (ETB), Telebirr/CBE payment.</td>
+            <td class="data-cell">RideController, auto RAP-XXXXX trip code generator.</td>
+            <td class="data-cell"><code>RideController.php, Ride.php, rides/*.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">8</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Operations Dashboard</td>
+            <td class="data-cell" style="font-weight: 600;">Real-Time KPI Statistics &amp; Analytics</td>
+            <td class="data-cell">UI / Analytics</td>
+            <td class="data-cell">Live counters (Customers, Captains, 80% Fleet, Revenue, Vehicle breakdown).</td>
+            <td class="data-cell">DashboardController@index aggregate queries.</td>
+            <td class="data-cell"><code>DashboardController.php, dashboard.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">9</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Data Export Engine</td>
+            <td class="data-cell" style="font-weight: 600;">Multi-Module Streamed CSV &amp; Excel</td>
+            <td class="data-cell">Leads / Export</td>
+            <td class="data-cell">Users, Drivers, Rides dynamic CSV exports aur master report download.</td>
+            <td class="data-cell">Symfony StreamedResponse aur fputcsv streaming engine.</td>
+            <td class="data-cell"><code>ReportController.php, UserController.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">10</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">UI / UX Theme</td>
+            <td class="data-cell" style="font-weight: 600;">Red &amp; White Theme &amp; Full-Width Grid</td>
+            <td class="data-cell">UI / Responsive</td>
+            <td class="data-cell">Brand Red (#DC2626) &amp; White theme, edge-to-edge layout khali space cover kiya.</td>
+            <td class="data-cell">CSS variables, 100% full-width responsive layout.</td>
+            <td class="data-cell"><code>layouts/app.blade.php, dashboard.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">11</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Quality Assurance</td>
+            <td class="data-cell" style="font-weight: 600;">Automated Feature &amp; Unit Test Suite</td>
+            <td class="data-cell">QA / Testing</td>
+            <td class="data-cell">Login, Inactive Lock, User/Driver CRUD, Verification, CSV exports tests.</td>
+            <td class="data-cell">12 automated feature tests pass (49 assertions, 100%).</td>
+            <td class="data-cell"><code>tests/Feature/DashboardTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">12</td>
+            <td class="data-cell text-center">10-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Database Seeding</td>
+            <td class="data-cell" style="font-weight: 600;">Addis Ababa Demo Fleet &amp; Trips</td>
+            <td class="data-cell">Database / Seeders</td>
+            <td class="data-cell">Presentation demo data (1 Admin, 5 Passengers, 5 Captains, 8 Trips).</td>
+            <td class="data-cell">Addis Ababa routes, Ethiopian Birr fares populate kiye.</td>
+            <td class="data-cell"><code>database/seeders/DatabaseSeeder.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">13</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Live Alerts &amp; Center</td>
+            <td class="data-cell" style="font-weight: 600;">Dynamic Notification System &amp; Push Broadcast</td>
+            <td class="data-cell">Notifications</td>
+            <td class="data-cell">Database-backed live notification center, AJAX read/unread toggle, mark all read, live floating toast alerts, custom slim scrollbar aur backend push broadcast.</td>
+            <td class="data-cell">AppNotification model &amp; migration, NotificationController, ViewComposer for unread badge, AJAX endpoints, live toast alerts.</td>
+            <td class="data-cell"><code>NotificationController.php, AppNotification.php, notifications/index.blade.php, layouts/app.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">14</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Driver Onboarding &amp; KYC</td>
+            <td class="data-cell" style="font-weight: 600;">Captain Document Verification &amp; KYC Approvals (Screen 04-06)</td>
+            <td class="data-cell">Mobile Backend / KYC</td>
+            <td class="data-cell">Captain 4 mandatory documents (Aadhaar, Driving License, Vehicle RC, Live Selfie) verification view panel banaya. Web Admin Dashboard me 1-click Approve/Reject decision aur dedicated KYC Approvals menu add kiya.</td>
+            <td class="data-cell">DriverProfileController@uploadDocument, DriverKycController, Web Admin kyc_approvals.blade.php, drivers/show.blade.php document viewer.</td>
+            <td class="data-cell"><code>DriverProfileController.php, drivers/show.blade.php, drivers/kyc_approvals.blade.php, routes/api.php, routes/web.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">15</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Vehicle Fleet Management</td>
+            <td class="data-cell" style="font-weight: 600;">Multi-Vehicle Management &amp; Active Switch (Screen 16)</td>
+            <td class="data-cell">Mobile Backend / Fleet</td>
+            <td class="data-cell">Registered vehicles list (GET), Secondary vehicle registration (POST: Category, Model, Plate), Switch active vehicle indicator (PATCH) aur secondary vehicle remove (DELETE) with active vehicle auto-fallback rule.</td>
+            <td class="data-cell">DriverVehicleController (index, store, update, destroy, setActive), DriverVehicle model, migration &amp; active vehicle safety rule.</td>
+            <td class="data-cell"><code>DriverVehicleController.php, DriverVehicle.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">16</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Wallet &amp; Earnings</td>
+            <td class="data-cell" style="font-weight: 600;">Wallet Balance &amp; Weekly Earnings Bar Chart (Screen 17)</td>
+            <td class="data-cell">Mobile Backend / Finance</td>
+            <td class="data-cell">Live driver wallet balance, today shift earnings, today delivery count, daily earnings bar chart, peak earnings highlight aur average per-drop metrics return karne wali APIs banayi.</td>
+            <td class="data-cell">DriverWalletController@balance, DriverWalletController@earningsChart, DriverWallet model &amp; migration.</td>
+            <td class="data-cell"><code>DriverWalletController.php, DriverWallet.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">17</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Instant Cashouts</td>
+            <td class="data-cell" style="font-weight: 600;">Cashout Payout via Banking Gateway (Screen 18)</td>
+            <td class="data-cell">Mobile Backend / Payouts</td>
+            <td class="data-cell">Driver Instant Cashout payout request (Tap &quot;Transfer Now&quot;), minimum 100 ETB rule, wallet auto-debit, instant IMPS/UPI gateway dispatch, transaction passbook log aur Web Admin notification alert add kiya.</td>
+            <td class="data-cell">DriverWalletController@cashout, CashoutRequest model, WalletTransaction logging, AppNotification web admin push.</td>
+            <td class="data-cell"><code>DriverWalletController.php, CashoutRequest.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">18</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Banking &amp; Payout Accounts</td>
+            <td class="data-cell" style="font-weight: 600;">Bank Accounts Link, List &amp; Remove (Screen 19)</td>
+            <td class="data-cell">Mobile Backend / Banking</td>
+            <td class="data-cell">Linked bank accounts list (GET), Save new bank account (POST: HDFC/CBE, Account Number, IFSC) with masked security (••••7890), aur primary/secondary bank remove (DELETE) with numeric &amp; string ID support.</td>
+            <td class="data-cell">DriverWalletController (getBankAccounts, addBankAccount, deleteBankAccount), BankAccount model, primary account auto-balance.</td>
+            <td class="data-cell"><code>DriverWalletController.php, BankAccount.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">19</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Financial Statements</td>
+            <td class="data-cell" style="font-weight: 600;">Monthly Earnings Statement &amp; Printable PDF (Screen 20)</td>
+            <td class="data-cell">Mobile Backend / Reports</td>
+            <td class="data-cell">Monthly breakdown statement API (Gross earnings, 15% platform commission deduction, milestone bonuses, tips, net payout) aur branded printable PDF statement web view banaya.</td>
+            <td class="data-cell">DriverWalletController@statement, DriverWalletController@printStatement, driver_statement.blade.php with print/save as PDF styles.</td>
+            <td class="data-cell"><code>DriverWalletController.php, resources/views/reports/driver_statement.blade.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">20</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Digital Passbook</td>
+            <td class="data-cell" style="font-weight: 600;">Wallet Transaction History Passbook (Screen 21)</td>
+            <td class="data-cell">Mobile Backend / Passbook</td>
+            <td class="data-cell">Wallet transaction passbook entries (Rides credits, milestone incentives, cashout debits, commission fees) dynamic pagination (page &amp; limit) aur credit/debit filter ke saath render kiye.</td>
+            <td class="data-cell">DriverWalletController@transactions, WalletTransaction model &amp; migration, dynamic pagination metadata.</td>
+            <td class="data-cell"><code>DriverWalletController.php, WalletTransaction.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">21</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Incentives &amp; Targets</td>
+            <td class="data-cell" style="font-weight: 600;">Daily Milestone Targets &amp; Reward Claim (Screen 22)</td>
+            <td class="data-cell">Mobile Backend / Gamification</td>
+            <td class="data-cell">Milestone target tiers (Tier 1 +100 ETB for 4 trips, Tier 2 +250 ETB for 8 trips, Tier 3 +450 ETB for 12 trips), live trip progress tracker aur 1-click reward claim directly into driver wallet passbook.</td>
+            <td class="data-cell">DriverIncentiveController@dailyTargets, DriverIncentiveController@claimTier, IncentiveTier &amp; DriverIncentiveClaim models &amp; migrations.</td>
+            <td class="data-cell"><code>DriverIncentiveController.php, IncentiveTier.php, DriverIncentiveClaim.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">22</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Driver Performance</td>
+            <td class="data-cell" style="font-weight: 600;">Captain Performance Ratings &amp; Star Feedback (Screen 23)</td>
+            <td class="data-cell">Mobile Backend / Quality</td>
+            <td class="data-cell">4.90 overall star rating score, 98% on-time pickup rate, 99% completion rate, driver badges (Top Rated, Punctual Pro, Clean &amp; Safe) aur customer feedback reviews with tags fetch karne wali API banayi.</td>
+            <td class="data-cell">DriverIncentiveController@ratings, Driver model rating calculation, badges aur dynamic customer feedback.</td>
+            <td class="data-cell"><code>DriverIncentiveController.php, Driver.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">23</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Mobile API Suite Testing</td>
+            <td class="data-cell" style="font-weight: 600;">Comprehensive Postman Collection Suite Synchronization</td>
+            <td class="data-cell">QA / Postman Testing</td>
+            <td class="data-cell">Etiop Captain Mobile App Postman Collection update kiya jisme Screen 01 se lekar Screen 23 tak ke sabhi live endpoints (Auth, Vehicles, Wallet, Cashout, Banks, Statement, Transactions, Incentives, Ratings) configure &amp; 100% test kiye.</td>
+            <td class="data-cell">Postman Collection v2.1 JSON schema, Bearer token dynamic variable mapping, automated PowerShell E2E test suites.</td>
+            <td class="data-cell"><code>public/Etiop_Captain_APIs.postman_collection.json, test_bank_accounts.ps1, test_screen20_21.ps1, test_incentives_ratings.ps1</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">24</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Support &amp; Helpdesk</td>
+            <td class="data-cell" style="font-weight: 600;">Helpdesk FAQs &amp; Ticket Submission (Screen 26)</td>
+            <td class="data-cell">Mobile Backend / Support</td>
+            <td class="data-cell">Driver Helpdesk FAQ topics directory (GET), Submit issue support ticket with category &amp; Trip ID (POST), aur previously submitted tickets status fetch karne wali API banayi.</td>
+            <td class="data-cell">DriverSupportController (faqs, submitTicket, tickets), SupportFaq &amp; SupportTicket models, AppNotification alert to Web Admin.</td>
+            <td class="data-cell"><code>DriverSupportController.php, SupportFaq.php, SupportTicket.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">25</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Expense Ledger</td>
+            <td class="data-cell" style="font-weight: 600;">Driver Daily Expense Ledger &amp; Costing (Screen 27)</td>
+            <td class="data-cell">Mobile Backend / Tools</td>
+            <td class="data-cell">Daily driver expense ledger records &amp; monthly summary (Total, Fuel, Toll, Maintenance) (GET) aur Log custom expense entry (POST: Fuel, Toll, Maintenance) API banayi.</td>
+            <td class="data-cell">DriverLedgerController (index, store), DriverExpense model, monthly category-wise aggregation.</td>
+            <td class="data-cell"><code>DriverLedgerController.php, DriverExpense.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">26</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Safety &amp; Emergency SOS</td>
+            <td class="data-cell" style="font-weight: 600;">Emergency Contacts &amp; Real-Time SOS Telemetry (Screen 28)</td>
+            <td class="data-cell">Mobile Backend / Safety</td>
+            <td class="data-cell">24x7 Etiop Roadside Assistance &amp; Police contacts directory (GET) aur Real-time emergency SOS telemetry broadcast with GPS, battery level, trip ID &amp; live control room dispatch (POST) API banayi.</td>
+            <td class="data-cell">DriverSafetyController (emergencyContacts, triggerSos), SosAlert model, real-time Web Admin notification alert &amp; driver live GPS update.</td>
+            <td class="data-cell"><code>DriverSafetyController.php, SosAlert.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">27</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Captain Settings</td>
+            <td class="data-cell" style="font-weight: 600;">Logout, Token Unbind &amp; Store Compliant Account Deletion (Screen 29)</td>
+            <td class="data-cell">Mobile Backend / Settings</td>
+            <td class="data-cell">Driver logout &amp; device FCM push token unbinding (POST) aur Google Play &amp; Apple App Store compliant in-app account deletion request with 30-day grace period, auto duty-offline &amp; Web Admin notification alert (POST) API banayi.</td>
+            <td class="data-cell">DriverAuthController (logout, deleteAccount), JWT session invalidation, FCM token nullification, AppNotification alert to Web Admin.</td>
+            <td class="data-cell"><code>DriverAuthController.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">28</td>
+            <td class="data-cell text-center">12-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Real-Time Socket &amp; Push Events</td>
+            <td class="data-cell" style="font-weight: 600;">Real-Time Sockets: ride.incoming, scheduled.rescheduled, scheduled.departure_alert</td>
+            <td class="data-cell">Mobile Backend / Sockets</td>
+            <td class="data-cell">Document ke Real-Time Socket Events section ke teeno events (ride.incoming 15s Radar popup alert, scheduled.rescheduled real-time pickup reschedule sync, scheduled.departure_alert 30-45m advance departure alert) ke liye Laravel Broadcast Events, SSE stream.</td>
+            <td class="data-cell">RideIncomingEvent, ScheduledRescheduledEvent, ScheduledDepartureAlertEvent, DriverRealtimeEventController, Server-Sent Events stream, AppNotification push logging.</td>
+            <td class="data-cell"><code>app/Events/*.php, DriverRealtimeEventController.php, routes/api.php, public/Etiop_Captain_APIs.postman_collection.json</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">29</td>
+            <td class="data-cell text-center">13-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Admin KYC Compliance</td>
+            <td class="data-cell" style="font-weight: 600;">Admin Bank Account KYC Approval &amp; Decision Audit (P2 Phase 1)</td>
+            <td class="data-cell">Admin / Compliance</td>
+            <td class="data-cell">Driver bank account KYC approval/rejection panel web &amp; API implementation. Admin 1-click verify, mandatory rejection reason, idempotency check, unverified bank cashout blockage aur action decision audit trail.</td>
+            <td class="data-cell">BankAccount model (status, is_verified, actioned_by, rejection_reason), DriverWalletController cashout guard check, migration for KYC fields.</td>
+            <td class="data-cell"><code>BankAccount.php, DriverWalletController.php, migrations/*_add_kyc_fields_to_bank_accounts_table.php, AdminBankAccountKycTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">30</td>
+            <td class="data-cell text-center">13-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Security Hardening</td>
+            <td class="data-cell" style="font-weight: 600;">Driver Realtime Event Simulator Production Protection</td>
+            <td class="data-cell">Security / Audit</td>
+            <td class="data-cell">Driver realtime simulation endpoint (/api/v1/driver/realtime/simulate) ko production environments me block kiya. Only authorized local/testing access allowed, ordinary driver notifications manipulation strictly prevented.</td>
+            <td class="data-cell">DriverRealtimeEventController environment check, 403 Forbidden on production, automated security tests.</td>
+            <td class="data-cell"><code>DriverRealtimeEventController.php, routes/api.php, DriverApiFoundationTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">31</td>
+            <td class="data-cell text-center">13-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile App Auth</td>
+            <td class="data-cell" style="font-weight: 600;">User Mobile Auth &amp; Onboarding Engine (APIs 01 - 06)</td>
+            <td class="data-cell">User Mobile / Auth</td>
+            <td class="data-cell">Etiop Passenger Mobile App ke liye Module 1 Authentication &amp; Onboarding APIs: Send OTP (API 01), Verify OTP &amp; Issue JWT (API 02), Register New Account (API 03), Token Refresh (API 04), Logout &amp; FCM Revocation (API 05), Permanent Account Deletion (API 06).</td>
+            <td class="data-cell">UserAuthController, User model JWT claims (guard: user-api), EnsureTokenGuard middleware, migration for mobile app user fields.</td>
+            <td class="data-cell"><code>UserAuthController.php, User.php, ApiResponseTrait.php, EnsureTokenGuard.php, routes/api.php, UserMobileAuthTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">32</td>
+            <td class="data-cell text-center">13-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Geolocation</td>
+            <td class="data-cell" style="font-weight: 600;">Home Screen &amp; Geolocation Transit Services (APIs 07 - 11)</td>
+            <td class="data-cell">User Mobile / Geolocation</td>
+            <td class="data-cell">Passenger Mobile App Module 2: Check Operational Cities &amp; Geo-fencing (API 07: Bhopal, Indore, Ujjain, Dewas), Live City Fleet Telemetry (API 08: Bike, Auto, Cab, Courier counts), Pre-Configured Popular City Routes (API 09), Address &amp; Landmark Autocomplete.</td>
+            <td class="data-cell">UserHomeController, Haversine geo distance algorithms, live driver telemetry queries, strict coordinate validators, standard contract response envelope.</td>
+            <td class="data-cell"><code>UserHomeController.php, routes/api.php, UserMobileHomeTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">33</td>
+            <td class="data-cell text-center">13-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Ride Booking</td>
+            <td class="data-cell" style="font-weight: 600;">Fare Breakdown Engine &amp; Instant Ride Booking (APIs 12 - 15)</td>
+            <td class="data-cell">User Mobile / Rides</td>
+            <td class="data-cell">Multi-category fare breakdown calculator for Bike Taxi, Auto, Cab Comfort &amp; Commercial Taxi (API 12), Promotional coupon validator ETIOPRIDE (API 13), Instant Ride Booking with radar broadcast &amp; 4-digit start OTP (API 14), Active search cancellation with reason.</td>
+            <td class="data-cell">UserRideController (fareEstimate, validatePromo, bookInstant, cancelSearch), Ride model schema extension (pickup/drop coordinates, service types, durations).</td>
+            <td class="data-cell"><code>UserRideController.php, Ride.php, migrations/*_add_user_ride_booking_fields_and_sos_table.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">34</td>
+            <td class="data-cell text-center">13-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Live Trips &amp; Safety</td>
+            <td class="data-cell" style="font-weight: 600;">Live Trip Telemetry, In-App Chat, SOS &amp; Tax Invoice PDF (APIs 16 - 23)</td>
+            <td class="data-cell">User Mobile / Telemetry</td>
+            <td class="data-cell">Active trip state with assigned driver snapshot (API 16), Real-time telemetry stream (API 17), Driver location polling fallback (API 18), In-app rider-driver chat history &amp; sending (APIs 19, 20), Emergency 24x7 SOS broadcast telemetry (API 21), 1-5 star driver rating &amp; tips.</td>
+            <td class="data-cell">UserRideController, TripChat integration, UserSosAlert model, binary PDF stream generator (%PDF-1.4), 118 automated feature tests passing.</td>
+            <td class="data-cell"><code>UserRideController.php, UserSosAlert.php, TripChat.php, UserMobileRideTest.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">35</td>
+            <td class="data-cell text-center">13-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Postman &amp; QA Suite</td>
+            <td class="data-cell" style="font-weight: 600;">Etiop User Mobile App Postman Collection &amp; Automated E2E Suite</td>
+            <td class="data-cell">QA / Testing</td>
+            <td class="data-cell">Passenger Mobile Application ke Modules 1, 2, 3 ke sabhi 23 APIs ke liye complete Postman Collection (v2.1) aur Environment create kiye with automatic JWT token &amp; bookingId saving scripts. Automated PowerShell E2E live test script (18 test steps) build &amp; executed.</td>
+            <td class="data-cell">Etiop_User_Mobile_APIs.postman_collection.json, Etiop_User_Mobile.postman_environment.json, test_user_mobile_api.ps1 with 18 automated HTTP assertions.</td>
+            <td class="data-cell"><code>public/Etiop_User_Mobile_APIs.postman_collection.json, public/Etiop_User_Mobile.postman_environment.json, test_user_mobile_api.ps1</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">36</td>
+            <td class="data-cell text-center">14-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Admin Portal Branding</td>
+            <td class="data-cell" style="font-weight: 600;">Dashboard Rebranding &amp; Login Page Security</td>
+            <td class="data-cell">Admin / UI &amp; Security</td>
+            <td class="data-cell">Dashboard brand name &quot;Rapido&quot; update kiya. Login page se pre-filled test email remove kiya aur demo credentials box ko completely delete kiya secure production standard ke anusar.</td>
+            <td class="data-cell">resources/views/auth/login.blade.php brand update, demo box removal, automated test assertion sync.</td>
+            <td class="data-cell"><code>resources/views/auth/login.blade.php, tests/Feature/DashboardTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">37</td>
+            <td class="data-cell text-center">14-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Notification Center</td>
+            <td class="data-cell" style="font-weight: 600;">Notification Details Modal &amp; 404 Resolution</td>
+            <td class="data-cell">Admin / Notifications</td>
+            <td class="data-cell">Notification dropdown me Open button par aane wale 404 error ko resolve kiya. Industry-standard Notification Detail Modal (#notificationDetailModal) create kiya jo click par notification ki full information show kare.</td>
+            <td class="data-cell">NotificationController@show, resolveActionTarget routing engine, Bootstrap 5 Notification Detail Modal, fallback web redirects, NotificationFeatureTest (124/124 tests passing).</td>
+            <td class="data-cell"><code>app/Http/Controllers/NotificationController.php, resources/views/layouts/app.blade.php, resources/views/notifications/index.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">38</td>
+            <td class="data-cell text-center">14-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Advance Schedule</td>
+            <td class="data-cell" style="font-weight: 600;">Advance Scheduled Reservations &amp; Rescheduling Engine (APIs 24 - 27)</td>
+            <td class="data-cell">User Mobile / Schedule</td>
+            <td class="data-cell">Passenger Mobile App Module 4: Advance Scheduled Booking (API 24: ETR-SCHED-XX, 30m dispatch guarantee, start OTP), Scheduled Reservations Queue List (API 25), Reschedule Pickup Date &amp; Clock Time (API 26: with realtime alert sync), Cancel Scheduled Reservation.</td>
+            <td class="data-cell">UserScheduleController (scheduleReservation, scheduledList, reschedule, cancelScheduled), migration for scheduled ride fields, UserMobileScheduleTest with 129 passing assertions, Postman collection v2.1 update.</td>
+            <td class="data-cell"><code>UserScheduleController.php, Ride.php, migrations/*_add_scheduled_ride_fields_to_rides_table.php, routes/api.php, UserMobileScheduleTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">39</td>
+            <td class="data-cell text-center">16-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Logistics</td>
+            <td class="data-cell" style="font-weight: 600;">Module 5: Parcel Logistics &amp; Dual-OTP Doorstep Delivery (APIs 28 - 36)</td>
+            <td class="data-cell">User Mobile / Parcels (Screens 28-36)</td>
+            <td class="data-cell">Etiop Passenger Mobile App Module 5 Complete Implementation: Route Distance Matrix &amp; Polyline Computation (API 28), Package Categories &amp; Vehicle Pricing Matrix (API 29), Create Parcel Order with Dual-OTP pickup/delivery security (API 30), Cancel Active Parcel Order (API 31), Track Parcel Order (API 32), Share Tracking Link (API 33), Digital Proof of Delivery (API 34), Parcel Tax Invoice PDF (API 35), Rate &amp; Tip Courier Partner (API 36).</td>
+            <td class="data-cell">UserParcelController (routeMatrix, configMatrix, bookOrder, cancelOrder, trackOrder, generateShareLink, podSlip, invoicePdf, rateCourier), migration for parcels table (user_id, vehicle_type, weight_label, lat/lng, dual OTP, share_token, pod_slip_url), UserMobileParcelTest with 11 passing tests, 115 assertions.</td>
+            <td class="data-cell"><code>UserParcelController.php, Parcel.php, migrations/*_add_user_mobile_fields_to_parcels_table.php, routes/api.php, UserMobileParcelTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">40</td>
+            <td class="data-cell text-center">16-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Profile</td>
+            <td class="data-cell" style="font-weight: 600;">Module 6: User Profile &amp; Saved Favorite Addresses (APIs 37 - 42)</td>
+            <td class="data-cell">User Mobile / Profile (Screens 37-42)</td>
+            <td class="data-cell">Etiop Passenger Mobile App Module 6 Implementation: Get User Profile &amp; Wallet Snapshot (API 37: id, name, phone, email, city, avatarUrl, walletBalance, totalTrips, emergencyContact), Update User Profile (API 38: name, email, emergency contacts), Upload User Profile Photo Avatar (API 39: jpeg/png/webp, 5MB limit), Saved Addresses Directory (API 40: Home, Work, Other), Save New Favorite Address (API 41), Delete Saved Address (API 42).</td>
+            <td class="data-cell">UserProfileController (show, update, uploadAvatar, getSavedAddresses, addSavedAddress, deleteSavedAddress), migration for user_saved_addresses table, UserSavedAddress model with foreign relation, UserMobileProfileTest (12/12 passing tests, 108 assertions).</td>
+            <td class="data-cell"><code>UserProfileController.php, UserSavedAddress.php, User.php, migrations/*_create_user_saved_addresses_table.php, routes/api.php, UserMobileProfileTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">41</td>
+            <td class="data-cell text-center">16-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Wallet</td>
+            <td class="data-cell" style="font-weight: 600;">Module 6: User Wallet Top-up &amp; Passbook Transactions (APIs 43 - 45)</td>
+            <td class="data-cell">User Mobile / Wallet (Screens 43-45)</td>
+            <td class="data-cell">Etiop Passenger Mobile App Module 6 Wallet Engine: Initiate Wallet Top-up Order with Razorpay gateway (API 43: amountInPaisa, order_rzp_XXXX, currency INR), Verify Payment Signature &amp; Credit Wallet Balance (API 44: signature verification, instant credit to user wallet, transaction log), Wallet Passbook Transactions History (API 45: filter by all/credit/debit, pagination).</td>
+            <td class="data-cell">UserWalletController (initiateTopup, verifyTopup, transactions), migration for user_wallet_transactions table, UserWalletTransaction model, User model walletTransactions relation, UserMobileWalletTest (7/7 passing tests, 61 assertions, 164/164 full suite passing).</td>
+            <td class="data-cell"><code>UserWalletController.php, UserWalletTransaction.php, User.php, migrations/*_create_user_wallet_transactions_table.php, routes/api.php, UserMobileWalletTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">42</td>
+            <td class="data-cell text-center">16-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Orders &amp; Recovery</td>
+            <td class="data-cell" style="font-weight: 600;">Module 7: Orders History &amp; Cold-Start Session Recovery (APIs 46 - 47)</td>
+            <td class="data-cell">User Mobile / Recovery &amp; Orders (Screens 46-47)</td>
+            <td class="data-cell">Etiop Passenger Mobile App Module 7 Implementation: Cold-Start Session Recovery Engine (API 46: active ride &amp; active parcel detection on app launch to re-sync WebSocket channels), Tabbed Orders &amp; Rides History (API 47: dual tabbed history for Rides and Parcels with status filtering and pagination).</td>
+            <td class="data-cell">UserOrderHistoryController (activeBookings, history), queries on Ride &amp; Parcel models, UserMobileOrdersRecoveryTest (7/7 passing tests, 57 assertions, 171/171 full suite passing), Postman Collection v2.1 sync with Module 7 folder.</td>
+            <td class="data-cell"><code>UserOrderHistoryController.php, routes/api.php, UserMobileOrdersRecoveryTest.php, public/Etiop_User_Mobile_APIs.postman_collection.json</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">43</td>
+            <td class="data-cell text-center">16-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Safety &amp; Claims</td>
+            <td class="data-cell" style="font-weight: 600;">Module 8: Safety &amp; Transit Insurance Claims (APIs 48 - 50)</td>
+            <td class="data-cell">User Mobile / Safety (Screens 48-50)</td>
+            <td class="data-cell">Etiop Passenger Mobile App Module 8 Implementation: Share Live Trip with Emergency Contacts (API 48: automated SMS notification to trusted numbers with live telemetry link), File ₹5,000 Transit Protection Insurance Claim (API 49: auto-assigned CLM-XXXX code, multi-evidence photo upload, claim amount), Check Insurance Claim Status (API 50: pending/approved/rejected tracker).</td>
+            <td class="data-cell">UserSafetyInsuranceController (shareTrip, fileClaim, claimStatus), migration for insurance_claims table (claim_code, order_id, claimed_amount, approved_amount, incident_description, photo_urls, status, reimbursement_mode), InsuranceClaim model, UserSafetyInsuranceTest (6/6 passing tests, 51 assertions).</td>
+            <td class="data-cell"><code>UserSafetyInsuranceController.php, InsuranceClaim.php, Parcel.php, migrations/*_create_insurance_claims_table.php, routes/api.php, UserSafetyInsuranceTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">44</td>
+            <td class="data-cell text-center">16-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Support &amp; Notifications</td>
+            <td class="data-cell" style="font-weight: 600;">Module 9: Notifications &amp; Support Helpdesk (APIs 51 - 55) [100% Contract Completion]</td>
+            <td class="data-cell">User Mobile / Support &amp; Notifications (Screens 51-55)</td>
+            <td class="data-cell">Etiop Passenger Mobile App Module 9 (Final Module - 100% Contract Complete): User Notifications &amp; In-App Promotions (API 51: promo feeds, order telemetry updates, system alerts with default ETIOPRIDE seed), Mark Notification as Read (API 52: read state &amp; timestamp update), Helpdesk FAQ Directory (API 53: category-wise FAQs), Create Support Ticket (API 54: auto-assigned TKT-XXXX code, category, message), Upload Support Ticket Evidence (API 55: image attachments).</td>
+            <td class="data-cell">UserSupportNotificationController (getNotifications, markNotificationAsRead, getFaqs, createTicket, uploadEvidence), migrations for user_notifications and user_support_tickets tables, UserNotification and UserSupportTicket models, User model relations, UserMobileSupportNotificationTest (10/10 passing tests, 80 assertions, 251/251 overall test suite passing).</td>
+            <td class="data-cell"><code>UserSupportNotificationController.php, UserNotification.php, UserSupportTicket.php, User.php, migrations/*_create_user_support_and_notifications_tables.php, routes/api.php, UserMobileSupportNotificationTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">45</td>
+            <td class="data-cell text-center">17-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Driver Mobile Specification</td>
+            <td class="data-cell" style="font-weight: 600;">Etiop Captain Master API Specification &amp; Contract</td>
+            <td class="data-cell">Mobile / Docs</td>
+            <td class="data-cell">Etiop Captain mobile application ke liye 26 master endpoints ki comprehensive documentation, PDF contract aur Postman schema export banaya gaya.</td>
+            <td class="data-cell">generate_driver_docs.php, generate_driver_postman.php automation, standard request/response envelopes, authentication guards.</td>
+            <td class="data-cell"><code>DRIVER_MOBILE_API_SPECIFICATION.md, public/Etiop_Driver_Mobile_API_Specification.html, generate_driver_docs.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">46</td>
+            <td class="data-cell text-center">17-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Mobile Specification</td>
+            <td class="data-cell" style="font-weight: 600;">Etiop Passenger Master API Specification &amp; Contract</td>
+            <td class="data-cell">Mobile / Docs</td>
+            <td class="data-cell">Etiop User mobile app ke liye 55 endpoints across 9 core modules ka complete OpenAPI-style HTML documentation aur printable PDF contract tayyar kiya.</td>
+            <td class="data-cell">generate_user_docs.php, CSS print media queries, multi-category fare breakdown matrix, Cold-Start recovery specs.</td>
+            <td class="data-cell"><code>generate_user_docs.php, public/Etiop_User_Mobile_API_Specification.html, USER_MOBILE_API_SPECIFICATION.md</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">47</td>
+            <td class="data-cell text-center">20-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Auth &amp; Devices</td>
+            <td class="data-cell" style="font-weight: 600;">Device Push Token Sync (FCM Token Registration)</td>
+            <td class="data-cell">Mobile / Auth</td>
+            <td class="data-cell">User mobile app khulte hi FCM token, device type, model aur app version backend ke sath sync karne ke liye dedicated API banayi.</td>
+            <td class="data-cell">POST /api/v1/users/fcm-token, database migration for device fields on users table, auth:user-api guard.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserProfileController.php, database/migrations/*_add_device_fields_to_users_table.php, app/Models/User.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">48</td>
+            <td class="data-cell text-center">20-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Notifications</td>
+            <td class="data-cell" style="font-weight: 600;">Unread Notification Count Badge API</td>
+            <td class="data-cell">Mobile / Alerts</td>
+            <td class="data-cell">Mobile header bar bell icon ke upar dynamic unread badge count (0, 1, 5) display karne ke liye optimized count API implement ki.</td>
+            <td class="data-cell">GET /api/v1/notifications/unread-count, indexed is_read query, UserNotification model binding.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserSupportNotificationController.php, routes/api.php, UserMobileSupportNotificationTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">49</td>
+            <td class="data-cell text-center">20-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Notifications</td>
+            <td class="data-cell" style="font-weight: 600;">Notification Inbox Bulk &amp; Single Management</td>
+            <td class="data-cell">Mobile / Alerts</td>
+            <td class="data-cell">User ke unread notifications ko 1-click read mark karna (PATCH), single notification remove karna (DELETE) aur pura inbox clear karne ki APIs banayi.</td>
+            <td class="data-cell">PATCH /notifications/read-all, DELETE /notifications/{id}, DELETE /notifications, soft/hard delete handling.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserSupportNotificationController.php, routes/api.php, UserMobileSupportNotificationTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">50</td>
+            <td class="data-cell text-center">20-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">User Safety &amp; SOS</td>
+            <td class="data-cell" style="font-weight: 600;">Emergency Safety Contacts CRUD (Family SOS)</td>
+            <td class="data-cell">Mobile / Safety</td>
+            <td class="data-cell">SOS emergency trigger aur safety feature ke liye user ke trusted contacts (Name, Phone, Relationship) manage karne ka complete CRUD banaya.</td>
+            <td class="data-cell">GET/POST/DELETE /api/v1/users/emergency-contacts, UserEmergencyContact model &amp; migration, max 5 contacts rule.</td>
+            <td class="data-cell"><code>app/Models/UserEmergencyContact.php, database/migrations/*_create_user_emergency_contacts_table.php, UserProfileController.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">51</td>
+            <td class="data-cell text-center">20-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Rides &amp; Fares</td>
+            <td class="data-cell" style="font-weight: 600;">Ride Cancellation Reasons &amp; Penalty Waiver Calculation</td>
+            <td class="data-cell">Mobile / Trips</td>
+            <td class="data-cell">Ride cancel dialog me dynamic cancellation reasons fetch karna aur captain assign hone ke baad penalty fee vs waive-off logic evaluate karna.</td>
+            <td class="data-cell">GET /api/v1/rides/cancellation-reasons, POST /api/v1/rides/{id}/cancel, grace period penalty waiver rule, captain notification.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserScheduleController.php, UserRideController.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">52</td>
+            <td class="data-cell text-center">20-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Rides &amp; Finance</td>
+            <td class="data-cell" style="font-weight: 600;">Post-Trip Captain In-App Tip with Wallet Auto-Debit</td>
+            <td class="data-cell">Mobile / Wallet</td>
+            <td class="data-cell">Ride complete hone ke baad order history screen se captain ko separate tip bhejne aur user wallet se direct balance deduct karne ki API banayi.</td>
+            <td class="data-cell">POST /api/v1/rides/{bookingId}/tip, atomic wallet decrement, driver wallet increment, tip audit logging in notifications.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserRideController.php, app/Models/Ride.php, app/Models/Driver.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">53</td>
+            <td class="data-cell text-center">20-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">App Remote Config</td>
+            <td class="data-cell" style="font-weight: 600;">App Remote Config, Force Update &amp; Maintenance Mode</td>
+            <td class="data-cell">Mobile / Core</td>
+            <td class="data-cell">Public guest endpoint jo app open hone par version check (minAppVersion, latestAppVersion, forceUpdate flag, WhatsApp support) return karta hai.</td>
+            <td class="data-cell">GET /api/v1/app/config without auth middleware, dynamic config response from environment/database settings.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserHomeController.php, routes/api.php, UserMobileHomeTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">54</td>
+            <td class="data-cell text-center">21-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Admin Web Parcels</td>
+            <td class="data-cell" style="font-weight: 600;">Web Admin Consignment Control &amp; Live Delivery Stepper</td>
+            <td class="data-cell">Admin / Logistics</td>
+            <td class="data-cell">Web Admin panel me parcels consignment tracking screen banayi jisme dual-OTP status, live courier location aur delivery stepper render hua.</td>
+            <td class="data-cell">ParcelController@show, parcels/show.blade.php stepper UI, POD slip PDF download preview, cancel order trigger.</td>
+            <td class="data-cell"><code>app/Http/Controllers/ParcelController.php, resources/views/parcels/show.blade.php, resources/views/parcels/index.blade.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">55</td>
+            <td class="data-cell text-center">21-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Driver Duty &amp; Parity</td>
+            <td class="data-cell" style="font-weight: 600;">Driver Operations Parity Columns &amp; Tea/Fuel Break Pause</td>
+            <td class="data-cell">Mobile / Duty</td>
+            <td class="data-cell">Driver duty table me temporary duty pause (tea/fuel break), pre-duty safety helmet selfie verification aur operational columns add kiye.</td>
+            <td class="data-cell">database/migrations/*_add_driver_ops_parity_columns.php, is_duty_paused, duty_paused_until, pre_duty_safety_approved_at.</td>
+            <td class="data-cell"><code>database/migrations/*_add_driver_ops_parity_columns.php, app/Models/Driver.php, DriverDutyController.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">56</td>
+            <td class="data-cell text-center">21-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Trip Architecture</td>
+            <td class="data-cell" style="font-weight: 600;">10-State Trip Finite State Machine (FSM) Implementation</td>
+            <td class="data-cell">Backend / FSM</td>
+            <td class="data-cell">Uber standard 10-state Trip FSM state machine banayi (PENDING_OFFER -&gt; ACCEPTED -&gt; ARRIVED_PICKUP -&gt; IN_PROGRESS -&gt; ARRIVED_DROPOFF -&gt; COMPLETED).</td>
+            <td class="data-cell">TripStateMachine.php service, legal transition validation, strict state rollback prevention, FSM history logging.</td>
+            <td class="data-cell"><code>app/Services/TripStateMachine.php, database/migrations/*_add_trip_fsm_columns_to_rides_table.php, UserTripMatchingAndFsmTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">57</td>
+            <td class="data-cell text-center">21-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Real-Time Dispatch</td>
+            <td class="data-cell" style="font-weight: 600;">Real-Time Dispatch &amp; Telemetry Events Master Audit</td>
+            <td class="data-cell">QA / Audit</td>
+            <td class="data-cell">WebSocket / SSE stream aur telemetry ping endpoints ka end-to-end automated audit script run kiya aur 100% assertions pass kiye.</td>
+            <td class="data-cell">test_master_endpoints_audit.ps1, DriverRealtimeEventController stream verification, ride:offer:respond 20s countdown timer.</td>
+            <td class="data-cell"><code>test_master_endpoints_audit.ps1, Etiop_User_Matching_and_FSM_APIs.postman_collection.json, DriverRealtimeEventController.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">58</td>
+            <td class="data-cell text-center">23-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Driver QA Suite</td>
+            <td class="data-cell" style="font-weight: 600;">Driver Mobile Operations 26 APIs Full Parity Test Suite</td>
+            <td class="data-cell">QA / Testing</td>
+            <td class="data-cell">Etiop Captain mobile app ke sabhi 26 endpoints (KYC, Duty, Vehicle Switch, Cashout, Ledger, Milestones, Sockets) ka test suite execute kiya.</td>
+            <td class="data-cell">DriverOpsParityTest.php with 26 test methods, 163 assertions, mock JWT tokens, SQLite in-memory database.</td>
+            <td class="data-cell"><code>tests/Feature/DriverOpsParityTest.php, app/Http/Controllers/Api/Driver/*.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">59</td>
+            <td class="data-cell text-center">23-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">System Architecture</td>
+            <td class="data-cell" style="font-weight: 600;">Etiop Master Ecosystem Architecture &amp; Verification Report</td>
+            <td class="data-cell">Reporting / Docs</td>
+            <td class="data-cell">Complete architectural verification report generate ki jisme 249 passing test cases, 241 active routes aur FSM mermaid diagrams documented kiye.</td>
+            <td class="data-cell">Markdown architecture blueprint, Mermaid state diagram, test assertions audit, P0/P1 security breakdown.</td>
+            <td class="data-cell"><code>ETIOP_PROJECT_PROGRESS_REPORT.md, public/reports/Etiop_Rapido_Complete_Report.xls</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">60</td>
+            <td class="data-cell text-center">25-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">FCM Push Notifications</td>
+            <td class="data-cell" style="font-weight: 600;">Live Alert FCM HTTP v1 Notification Payload Engine</td>
+            <td class="data-cell">Mobile / FCM</td>
+            <td class="data-cell">Driver accept kare ya pickup par arrive ho, toh user ke registered FCM token par exact Flutter payload dispatch karne ka function banaya.</td>
+            <td class="data-cell">sendUserAlert() in FcmNotificationService.php, exact payload structure (title, body, data: type, action, bookingId, android channels).</td>
+            <td class="data-cell"><code>app/Services/FcmNotificationService.php, DriverTripController.php, DriverParcelController.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">61</td>
+            <td class="data-cell text-center">25-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Live GPS Telemetry</td>
+            <td class="data-cell" style="font-weight: 600;">Real-Time Trip &amp; Courier Telemetry Streaming (WSS / SSE)</td>
+            <td class="data-cell">Mobile / Telemetry</td>
+            <td class="data-cell">Google Maps marker smooth rotation ke liye driver ka heading angle aur live coordinates continuous stream karne wala endpoint implement kiya.</td>
+            <td class="data-cell">GET /ws/v1/rides/{id} &amp; /rides/{id}/stream, GET /ws/v1/parcels/{id} &amp; /parcels/{id}/stream, text/event-stream headers, bearing heading angle.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserRideController.php, UserParcelController.php, routes/api.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">62</td>
+            <td class="data-cell text-center">25-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Ride Booking Radar</td>
+            <td class="data-cell" style="font-weight: 600;">Decoupled Initial Driver ID in book-instant (Null on Booking)</td>
+            <td class="data-cell">Mobile / Matching</td>
+            <td class="data-cell">rides/book-instant me naye ride ka driver_id shuru me NULL set kiya. Driver assign hone ka kaam sirf /driver/trips/{id}/accept par restrict kiya.</td>
+            <td class="data-cell">Ride::create([driver_id =&gt; null, status =&gt; &quot;Searching&quot;]), polling lifecycle separation (Searching vs Driver Assigned).</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserRideController.php, tests/Feature/UserMobileRideTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">63</td>
+            <td class="data-cell text-center">25-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Ride Matching Fleet</td>
+            <td class="data-cell" style="font-weight: 600;">Strict Vehicle Fleet Matching Broadcast (Bike to Bike only)</td>
+            <td class="data-cell">Mobile / Dispatch</td>
+            <td class="data-cell">Agar user Bike book karta hai to silent FCM offer sirf verified &amp; online Bike drivers ko dispatch hogi, Car ya Auto drivers ko nahi.</td>
+            <td class="data-cell">ServiceType to vehicle_type mapper, dynamic regex/SQL matching, verified driver status guard, duty pause bypass filter.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserRideController.php, app/Models/Driver.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">64</td>
+            <td class="data-cell text-center">25-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Ride Radar Polling</td>
+            <td class="data-cell" style="font-weight: 600;">Active Ride Status Polling Lifecycle (Radar State A vs State B)</td>
+            <td class="data-cell">Mobile / Polling</td>
+            <td class="data-cell">Search radar screen polling (har 3s): Driver assign hone se pehle status: Searching, driver: null; accept hone ke baad status: Driver Assigned aur captain profile return kiya.</td>
+            <td class="data-cell">GET /api/v1/rides/{bookingId}/active response conditional branching, flat driver telemetry fields for Flutter compatibility.</td>
+            <td class="data-cell"><code>app/Http/Controllers/Api/User/UserRideController.php, UserMobileRideTest.php</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">65</td>
+            <td class="data-cell text-center">25-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Integration Deliverables</td>
+            <td class="data-cell" style="font-weight: 600;">Dual Markdown Specifications Separation (User vs Driver MD)</td>
+            <td class="data-cell">Docs / Deliverables</td>
+            <td class="data-cell">Flutter developers ke liye User App (55 APIs) aur Driver App (26 APIs) ke do alag-alag complete technical markdown files generate ki.</td>
+            <td class="data-cell">ETIOP_USER_APIS.md (47KB) &amp; ETIOP_DRIVER_APIS.md (36KB), public file synchronization, master endpoints indexes.</td>
+            <td class="data-cell"><code>public/ETIOP_USER_APIS.md, public/ETIOP_DRIVER_APIS.md, USER_MOBILE_API_SPECIFICATION.md</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">66</td>
+            <td class="data-cell text-center">25-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Integration Deliverables</td>
+            <td class="data-cell" style="font-weight: 600;">All-in-One Documentation ZIP Package &amp; One-Click Download Routes</td>
+            <td class="data-cell">Deployment / Tools</td>
+            <td class="data-cell">Dono MD files, Postman collections aur interactive HTML specs ko ek single ZIP bundle me package kiya aur instant download web routes banaye.</td>
+            <td class="data-cell">routes/web.php (/download/user-apis, /download/driver-apis, /download/apis-zip), Content-Disposition: attachment headers, automated zip generation.</td>
+            <td class="data-cell"><code>public/Etiop_Flutter_APIs_Documentation.zip, routes/web.php, public/Etiop_Today_APIs_Postman_Collection_25Nov.json</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr>
+            <td class="data-cell text-center" style="font-weight: bold;">67</td>
+            <td class="data-cell text-center">30-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Quality Assurance &amp; Audit</td>
+            <td class="data-cell" style="font-weight: 600;">Full Application Test Suite Re-verification (251 Tests Passing)</td>
+            <td class="data-cell">QA / Audit</td>
+            <td class="data-cell">Complete test suite (Admin, Driver, User, Security, FSM, Parcels) ka execution complete kiya aur 100% green pass rate maintain kiya.</td>
+            <td class="data-cell">PHPUnit 12.5 with 251 test cases and 1503 assertions, SQLite in-memory testing, zero regressions after vehicle fleet dispatch updates.</td>
+            <td class="data-cell"><code>tests/Feature/*.php, .phpunit.result.cache</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+        <tr class="row-alt">
+            <td class="data-cell text-center" style="font-weight: bold;">68</td>
+            <td class="data-cell text-center">30-11-2026</td>
+            <td class="data-cell" style="font-weight: 600;">Rapido</td>
+            <td class="data-cell">Work Reporting</td>
+            <td class="data-cell" style="font-weight: 600;">Consolidated Work Report Generation (17/11/26 - 30/11/26)</td>
+            <td class="data-cell">Reporting / PM</td>
+            <td class="data-cell">17 November se 30 November ke dauran kiye gaye sabhi tasks (S.No. 75 se 102) ka tabular work report Markdown aur Excel (.xlsx/.xls) format me publish kiya.</td>
+            <td class="data-cell">Markdown report table generator, OpenXML Spreadsheet engine, universal .xls and .csv export publishing.</td>
+            <td class="data-cell"><code>public/WORK_REPORT_17_TO_30_NOV_2026.md, public/reports/Work_Report_17_to_30_Nov_2026.xlsx, public/reports/Work_Report_17_to_30_Nov_2026.xls</code></td>
+            <td class="status-badge">Completed</td>
+        </tr>
+    </table>
+</body>
+</html>

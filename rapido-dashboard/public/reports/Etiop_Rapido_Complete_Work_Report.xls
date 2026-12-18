@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Title>Work Report | Project: ETIOP RAPIDO</Title>
+  <Author>Etiop Rapido Engineering</Author>
+  <Created>2026-12-15T12:55:00Z</Created>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <ActiveSheet>0</ActiveSheet>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#0F172A"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="Banner">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0F172A"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0F172A"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0F172A"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0F172A"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#0F172A" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="TableHeader">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#334155"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#334155"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#334155"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#334155"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#1E293B" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="CenterCell">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#0F172A"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="BoldTextCell">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="TextCell">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Top" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#1E293B"/>
+   <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="StatusCompleted">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#166534"/>
+   <Interior ss:Color="#DCFCE7" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="TotalRow">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94A3B8"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94A3B8"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94A3B8"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94A3B8"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+   <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+
+ <Worksheet ss:Name="Project Tasks">
+  <Table ss:ExpandedColumnCount="10" ss:ExpandedRowCount="18" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="18">
+   <Column ss:Width="42"/>
+   <Column ss:Width="92"/>
+   <Column ss:Width="90"/>
+   <Column ss:Width="150"/>
+   <Column ss:Width="185"/>
+   <Column ss:Width="115"/>
+   <Column ss:Width="280"/>
+   <Column ss:Width="290"/>
+   <Column ss:Width="245"/>
+   <Column ss:Width="88"/>
+
+   <Row ss:Height="30">
+    <Cell ss:MergeAcross="9" ss:StyleID="Banner"><Data ss:Type="String">Work Report | Project: ETIOP RAPIDO — Ride-Hailing, Parcel Delivery &amp; Fleet Operations Platform | Dates: 10/11/2026 - 15/12/2026</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">S.No</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Date</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Project</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Module</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Feature / Task</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Category</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Work Description / Details</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Key Changes &amp; Technical Implementation</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Files Modified / Created</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Status</Data></Cell>
+   </Row>
+
+   <Row ss:Height="95">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Authentication &amp; Core Bootstrap</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Laravel 13 Bootstrap, Admin Auth &amp; Role Security</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Auth / Core</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Etiop Rapido operations dashboard ke liye Laravel 13 project bootstrap kiya gaya. Admin login, remember me, inactive account lock, logout, profile updates aur password change portal build kiya gaya.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Configured composer.json (laravel/framework ^13.17), AuthController (showLogin, login, logout, profile, updateProfile, updatePassword), User model aur Red-White Bootstrap 5.3 app layout.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">composer.json&#10;app/Http/Controllers/AuthController.php&#10;app/Models/User.php&#10;resources/views/auth/login.blade.php&#10;resources/views/auth/profile.blade.php&#10;resources/views/layouts/app.blade.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="85">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">User Management</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Passenger &amp; Admin Master CRUD, Search &amp; CSV Export</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Admin / CRM</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Registered passengers aur admin accounts manage karne ke liye full CRUD module banaya gaya jisme real-time search, role filtering, self-delete protection, status toggle aur CSV export shamil hai.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Implemented UserController (index, create, store, show, edit, update, destroy, toggleStatus, exportCsv), DatabaseSeeder demo accounts aur Blade views.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/UserController.php&#10;resources/views/users/&#10;database/seeders/DatabaseSeeder.php&#10;routes/web.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="95">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Drivers &amp; Fleet Management</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Captain Onboarding, Vehicle Specs &amp; Document KYC</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Fleet / Operations</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Bike, Bajaj/Auto, Private Car aur City Taxi captains ki onboarding, plate number, license number, document upload/view aur verification status (verified, pending, rejected) workflow build kiya gaya.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Implemented Driver model &amp; DriverController (CRUD, toggleStatus, updateVerification, kycApprovals, viewDocument, exportCsv) aur captain management views.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/DriverController.php&#10;app/Models/Driver.php&#10;resources/views/drivers/&#10;routes/web.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="95">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Ride Bookings &amp; Analytics</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Ride Dispatch, ETB Fares, Payment Settlements &amp; Dashboard KPIs</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Core / Dispatch</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Addis Ababa ride dispatches (ETR/RAP codes), passenger-captain assignment, Telebirr/CBE Birr/Cash settlement tracking, lifecycle updates aur dashboard revenue/fleet KPIs banaye gaye.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Built Ride model, RideController (CRUD, updateStatus, exportCsv) aur DashboardController KPI aggregations across users, drivers, rides, parcels &amp; KYC queues.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/RideController.php&#10;app/Models/Ride.php&#10;app/Http/Controllers/DashboardController.php&#10;resources/views/rides/&#10;resources/views/dashboard.blade.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="85">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Reporting &amp; Documentation</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Excel (.xls) &amp; CSV System Reports + Setup Guides</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Reporting</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Executive KPIs, module audits, users/drivers directories aur ride settlements ke one-click Excel (.xls) aur master CSV downloads + project documentation create kiye gaye.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Created ReportController (downloadExcel, downloadCsv) outputting formatted spreadsheets in public/reports/ aur comprehensive README.md guide.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/ReportController.php&#10;README.md&#10;routes/web.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="95">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">12-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Enterprise Notifications Hub</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">DB Notification Persistence, AJAX Read/Unread &amp; Broadcast</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Engagement</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Database-backed alert system banaya gaya jisme live notification bell badge, unread/type filter tabs, push broadcast modal aur AJAX mark-as-read / clear-all controls shamil hain.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Created AppNotification model &amp; NotificationController (index, show, markAsRead, markAllRead, clearAll, destroy, broadcast) with live AJAX bell updates.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/NotificationController.php&#10;app/Models/AppNotification.php&#10;resources/views/notifications/index.blade.php&#10;resources/views/layouts/app.blade.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="95">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">12-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Mobile API Architecture &amp; DB</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">JWT Multi-Guard Auth (driver-api, user-api), 13 Models &amp; 9 Migrations</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Architecture / API</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Flutter User App aur Driver App ke liye /api/v1 REST architecture, separate JWT guards (driver-api &amp; user-api), JSON exception handling aur expanded database schema implement kiya gaya.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Configured bootstrap/app.php (apiPrefix api/v1), config/auth.php (JWT guards/providers), EnsureTokenGuard middleware, 13 Eloquent models aur 9 migrations.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">bootstrap/app.php&#10;config/auth.php&#10;app/Http/Middleware/EnsureTokenGuard.php&#10;routes/api.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="105">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">13-11-2026 to&#10;30-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Captain / Driver Mobile APIs</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">58 Endpoints: OTP Auth, Duty/GPS, Trips, Vehicles, Wallet, Bank &amp; SOS</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Mobile API / Driver</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Flutter Captain App ke complete 58 APIs build kiye gaye: OTP auth, KYC upload, online duty, GPS telemetry, surge zones, trip accept/reject/OTP/cash, vehicles (max 2), wallet payouts, incentives, support, ledger &amp; SOS.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Built 16 modular API controllers in App\Http\Controllers\Api\Driver\*, live verification script test_master_endpoints_audit.ps1 aur master API spec doc.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/Api/Driver/*.php&#10;routes/api.php&#10;test_master_endpoints_audit.ps1&#10;public/ETIOP_DRIVER_APIS.md</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="105">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">9</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">13-11-2026 to&#10;30-11-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Passenger / User Mobile APIs</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">55 Endpoints Across 9 Modules: Auth, Rides, Schedules, Wallet &amp; Safety</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Mobile API / User</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Flutter User App v2.4.0 ke 55 endpoints build kiye gaye: OTP auth, app config, autocomplete &amp; reverse geocode, instant rides, scheduled bookings, wallet topup, saved addresses, emergency SOS, support &amp; notifications.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Built 11 modular API controllers in App\Http\Controllers\Api\User\*, added /trips/* &amp; /user/trips/* compatibility endpoints aur ETIOP_USER_APIS.md documentation.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/Api/User/*.php&#10;routes/api.php&#10;public/ETIOP_USER_APIS.md</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="95">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">01-12-2026 to&#10;02-12-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Parcels &amp; Bank KYC Admin Modules</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Dual-OTP Parcel Admin Panel &amp; Driver Bank Account KYC Review</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Admin / Modules</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Parcel consignments (ETP-xxxx) track/filter/export karne ke liye dedicated Parcels admin panel aur driver bank accounts verify/reject karne ke liye Bank Account KYC panel build kiya gaya.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Built Parcel model, ParcelController (search, filter, status update, CSV export), AdminBankAccountController (index, show, approve, reject) &amp; dashboard KPIs.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/ParcelController.php&#10;app/Models/Parcel.php&#10;resources/views/parcels/&#10;app/Http/Controllers/Admin/AdminBankAccountController.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="100">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">11</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">03-12-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Dual-OTP Parcel Dispatch API</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Fleet Matrix, Route Matrix, Aliased Payload &amp; Dual-OTP Delivery</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Mobile API / Parcel</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">User &amp; Driver apps ke liye parcel route matrix, fleet config, aliased booking input normalization aur Dual-OTP (pickupOtp + deliveryOtp) + POD photo upload flow build &amp; fix kiya gaya.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Updated UserParcelController::bookOrder() to accept Bike/Scooter/Auto &amp; contact/location aliases; implemented DriverParcelController verifyPickup, verifyDelivery &amp; uploadPod.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/Api/User/UserParcelController.php&#10;app/Http/Controllers/Api/Driver/DriverParcelController.php&#10;public/ETIOP_PARCEL_FLOW_APIS_UPDATE.md</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="105">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">12</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">04-12-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Real-Time Radar &amp; Unified Sync</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Nearby Drivers Endpoint, Live Location Alias &amp; ETR/ETP Resolution</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Mobile API / Sync</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Missing 404 endpoints (/user/nearby-drivers, /driver/location) add kiye aur driver endpoints me ModelNotFoundException crash fix karke numeric id, ETR-* aur ETP-* sabhi codes resolve kiye (262/262 tests passed).</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Added UserHomeController::nearbyDrivers(), aliased DriverDutyController::telemetry() on /driver/location, updated DriverTripController lookup &amp; parcel offers with isParcel: true.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Http/Controllers/Api/User/UserHomeController.php&#10;app/Http/Controllers/Api/Driver/DriverDutyController.php&#10;app/Http/Controllers/Api/Driver/DriverTripController.php&#10;public/ETIOP_FLUTTER_API_UPDATES_04DEC.md</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="105">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">13</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">04-12-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">UI / UX Polish &amp; Notification Fixes</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Unified SVG Icon Component, Green Parcel Timeline &amp; 500 Bugfix</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">UI / Bugfix</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Dashboard ke sabhi modules ke icons ko crisp inline SVG component se replace kiya, Delivered parcel timeline ko green kiya, aur notification click 500 error (Unknown column booking_id) + live unread count fix kiya.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Created &lt;x-icon /&gt; Blade component, updated ParcelController/parcels/show.blade.php, fixed NotificationController::resolveActionTarget() aur bell SVG animation.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">resources/views/components/icon.blade.php&#10;resources/views/parcels/show.blade.php&#10;app/Http/Controllers/ParcelController.php&#10;app/Http/Controllers/NotificationController.php&#10;resources/views/notifications/index.blade.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="105">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">14</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">04-12-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Landing Page &amp; Driver Avatars</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Driver Photo Upload (/storage Fallback), Public Home &amp; Google Play CTA</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">UI / Frontend</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Public landing page (/) design ki gayi with navbar Google Play button, App Download section, Contact Us form (saving alerts to admin notifications), logout redirect (/), plus Driver profile photo upload &amp; 403-safe storage route.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Built welcome.blade.php, POST /contact-inquiry, /storage/{path} fallback route in web.php, avatar handling in DriverController &amp; DriverProfileController.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">resources/views/welcome.blade.php&#10;routes/web.php&#10;app/Http/Controllers/DriverController.php&#10;app/Http/Controllers/Api/Driver/DriverProfileController.php&#10;resources/views/drivers/partials/avatar.blade.php</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="105">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">15</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">05-12-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Global GPS Matching &amp; Flutter Docs</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Worldwide Haversine 15km Matching, Offer Ranking Fix &amp; API Guide</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">API / Matching</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">City restriction hata kar kisi bhi GPS coordinate se Ride ya Parcel book karne ke liye 15 km Haversine matching implement ki, Parcel offers blocking fix ki aur Flutter Developer .md guide with JSON responses deliver ki.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Added Driver::haversineKm() &amp; prioritizeNearest(), auto-routed parcel payloads on /rides/book-instant &amp; /trips/book, fixed DriverTripController::pendingOffers() sorting.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">app/Models/Driver.php&#10;app/Http/Controllers/Api/User/UserRideController.php&#10;app/Http/Controllers/Api/User/UserTripController.php&#10;app/Http/Controllers/Api/Driver/DriverTripController.php&#10;public/ETIOP_FLUTTER_GLOBAL_BOOKING_AND_PARCEL_APIS.md</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="85">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">15-12-2026</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Etiop Rapido</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Project Work Reporting</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Complete Chronological Work Report (Excel Workbook + Markdown)</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Documentation</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Project starting (10-11-2026) se abhi tak (15-12-2026) ki complete task history, module summary, technical changes aur files directory ek consolidated multi-sheet Excel &amp; Markdown report me compile ki gayi.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Generated multi-sheet SpreadsheetML Excel workbook (Project Tasks + Module Summary tabs) &amp; PROJECT_WORK_REPORT.md matching reference layout.</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">public/reports/Etiop_Rapido_Complete_Work_Report.xls&#10;PROJECT_WORK_REPORT.md</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Layout x:Orientation="Landscape"/>
+   </PageSetup>
+   <Selected/>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>2</SplitHorizontal>
+   <TopRowBottomPane>2</TopRowBottomPane>
+   <ActivePane>2</ActivePane>
+   <Panes>
+    <Pane><Number>3</Number></Pane>
+    <Pane><Number>2</Number><ActiveRow>2</ActiveRow><ActiveCol>0</ActiveCol></Pane>
+   </Panes>
+  </WorksheetOptions>
+  <AutoFilter x:Range="R2C1:R18C10" xmlns="urn:schemas-microsoft-com:office:excel"/>
+ </Worksheet>
+
+ <Worksheet ss:Name="Module Summary">
+  <Table ss:ExpandedColumnCount="9" ss:ExpandedRowCount="13" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="18">
+   <Column ss:Width="45"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="125"/>
+   <Column ss:Width="85"/>
+   <Column ss:Width="85"/>
+   <Column ss:Width="95"/>
+   <Column ss:Width="140"/>
+   <Column ss:Width="340"/>
+   <Column ss:Width="95"/>
+
+   <Row ss:Height="30">
+    <Cell ss:MergeAcross="8" ss:StyleID="Banner"><Data ss:Type="String">Module Summary | Project: ETIOP RAPIDO — Ride-Hailing, Parcel Delivery &amp; Fleet Operations Platform | Dates: 10/11/2026 - 15/12/2026</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">S.No</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Module</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Category</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Total Tasks</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Completed</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Completion %</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Timeline</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Module Scope &amp; Key Deliverables</Data></Cell>
+    <Cell ss:StyleID="TableHeader"><Data ss:Type="String">Status</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Authentication &amp; Core Bootstrap</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Auth / Core</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Laravel 13 setup, Admin Auth, Password/Profile management, Bootstrap 5.3 Red &amp; White layout</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">User Management</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Admin / CRM</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Customer &amp; Admin CRUD, Search/Filter, Active Toggle, CSV Export</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">3</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Drivers &amp; Fleet Management</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Fleet / Operations</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Captain Onboarding, Vehicle Specs, License/Bolo KYC Review, CSV Export</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Ride Bookings &amp; Analytics</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Core / Dispatch</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Ride Dispatch CRUD, ETB Fares, Telebirr/CBE Birr/Cash Settlements &amp; Dashboard KPIs</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">5</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Enterprise Notifications Hub</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Engagement</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">12-11-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Persistent DB Notifications, Filter Tabs, Live Bell Badge &amp; Push Broadcasts</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Mobile API Architecture &amp; DB</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Architecture / API</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">12-11-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Separate JWT Guards (driver-api / user-api), 13 Models &amp; 9 Migrations</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="48">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Captain &amp; User Mobile APIs</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Mobile API</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">4</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">13-11-2026 to 05-12-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">58 Driver + 55 User Endpoints, Dual-OTP Parcel Flow, Nearby Radar &amp; Global 15km Haversine Matching</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Parcels &amp; Bank KYC Admin Modules</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Admin / Modules</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">1</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">01-12-2026 to 02-12-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Parcel Consignment Dashboard (ETP-*), Bank Account KYC Approve/Reject Workflow</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="48">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">9</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">UI / UX, Landing Page &amp; Bugfixes</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">UI / Frontend</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">04-12-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Unified SVG Icon Library, Green Parcel Timeline, 500 Bugfix, Driver Avatars &amp; Public Landing Page</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="42">
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:StyleID="BoldTextCell"><Data ss:Type="String">Reporting &amp; Documentation</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">Reporting / Docs</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">2</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="CenterCell"><Data ss:Type="String">10-11-2026 to 15-12-2026</Data></Cell>
+    <Cell ss:StyleID="TextCell"><Data ss:Type="String">Excel/CSV Operations Reports, 5 Flutter API Documentation Files &amp; Master Project Work Report</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+
+   <Row ss:Height="32">
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="String">—</Data></Cell>
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="String">TOTAL / OVERALL PROJECT</Data></Cell>
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="String">All Modules</Data></Cell>
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="Number">16</Data></Cell>
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="String">10-11-2026 to 15-12-2026</Data></Cell>
+    <Cell ss:StyleID="TotalRow"><Data ss:Type="String">Complete Web Admin Panel + Dual Mobile App API Platform (User &amp; Captain)</Data></Cell>
+    <Cell ss:StyleID="StatusCompleted"><Data ss:Type="String">Completed</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Layout x:Orientation="Landscape"/>
+   </PageSetup>
+   <FreezePanes/>
+   <FrozenNoSplit/>
+   <SplitHorizontal>2</SplitHorizontal>
+   <TopRowBottomPane>2</TopRowBottomPane>
+  </WorksheetOptions>
+  <AutoFilter x:Range="R2C1:R13C9" xmlns="urn:schemas-microsoft-com:office:excel"/>
+ </Worksheet>
+</Workbook>

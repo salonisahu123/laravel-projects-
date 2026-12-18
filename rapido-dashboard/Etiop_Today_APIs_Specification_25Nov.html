@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etiop Mobile APIs Specification - 25 Nov 2026</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            padding: 40px;
+        }
+        .header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 26px;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+        .badges-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .meta-pill.pass {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .download-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-download:hover { background: #1d4ed8; }
+        .btn-download.secondary {
+            background: #0f172a;
+        }
+        .btn-download.secondary:hover { background: #1e293b; }
+        .btn-download.green {
+            background: #059669;
+        }
+        .btn-download.green:hover { background: #047857; }
+        
+        .api-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 25px;
+            background: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .api-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .method-badge {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+        .badge-get { background: #dcfce7; color: #15803d; }
+        .badge-post { background: #dbeafe; color: #1d4ed8; }
+        .badge-patch { background: #fef3c7; color: #b45309; }
+        .badge-delete { background: #fee2e2; color: #b91c1c; }
+        .badge-event { background: #f3e8ff; color: #7e22ce; }
+        .api-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .api-meta {
+            background: #f8fafc;
+            border-left: 3px solid #3b82f6;
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+        .api-meta div { margin-bottom: 4px; }
+        .api-meta div:last-child { margin-bottom: 0; }
+        .api-desc {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+        .code-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-top: 15px;
+            margin-bottom: 6px;
+        }
+        .code-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Etiop Mobile APIs Master Specification & Contract</h1>
+            <p class="subtitle">Complete Backend API Documentation with exact Requests, Headers, JSON Payloads & Live Responses</p>
+            <div class="badges-bar">
+                <span class="meta-pill pass">✔ All 251 Test Cases Passing (100%)</span>
+                <span class="meta-pill">Date: 25 November 2026</span>
+                <span class="meta-pill">Auth Guard: auth:user-api</span>
+                <span class="meta-pill">Local: http://localhost:8000/api/v1</span>
+            </div>
+            <div class="download-bar">
+                <a class="btn-download" href="/Etiop_Today_APIs_Postman_Collection_25Nov.json" download>📥 Download Postman Collection (.json)</a>
+                <a class="btn-download secondary" href="/Etiop_Today_APIs_Specification_25Nov.md" download>📄 Download Markdown Spec (.md)</a>
+                <a class="btn-download green" href="javascript:window.print()">🖨 Print / Save as PDF</a>
+            </div>
+        </div>
+
+        <div class="api-card" id="api-1">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 1] Update Device Push Token (FCM Token Sync)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/users/fcm-token</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">User mobile app khulte hi ya token refresh hone par FCM token backend ke sath sync karta hai taaki push notifications smoothly receive ho sakein.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;fcmToken&quot;: &quot;c2x_abcd1234efgh5678ijkl9012mnop_fcm_token_example&quot;,
+    &quot;deviceType&quot;: &quot;android&quot;,
+    &quot;deviceModel&quot;: &quot;Samsung Galaxy S22&quot;,
+    &quot;appVersion&quot;: &quot;2.4.0&quot;
+}</code></pre>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;FCM device token synced successfully&quot;,
+    &quot;data&quot;: {
+        &quot;fcmToken&quot;: &quot;c2x_abcd1234efgh5678ijkl9012mnop_fcm_token_example&quot;,
+        &quot;deviceType&quot;: &quot;android&quot;,
+        &quot;deviceModel&quot;: &quot;Samsung Galaxy S22&quot;,
+        &quot;appVersion&quot;: &quot;2.4.0&quot;
+    }
+}</code></pre></div><div class="api-card" id="api-2">  <div class="api-header">    <span class="method-badge badge-get">GET</span>    <span class="api-title">[API 2] Get Unread Notifications Count</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/notifications/unread-count</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">App bar ya notification bell icon ke upar unread notification badge count (e.g. 0, 1, 5) display karne ke liye.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;Unread notifications count fetched successfully&quot;,
+    &quot;data&quot;: {
+        &quot;unreadCount&quot;: 0
+    }
+}</code></pre></div><div class="api-card" id="api-3">  <div class="api-header">    <span class="method-badge badge-patch">PATCH</span>    <span class="api-title">[API 3] Mark All Notifications As Read</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/notifications/read-all</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Ek click mein user ke inbox ke saare unread notifications ko read (isRead: true) mark karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;All notifications marked as read&quot;
+}</code></pre></div><div class="api-card" id="api-4">  <div class="api-header">    <span class="method-badge badge-delete">DELETE</span>    <span class="api-title">[API 4] Delete Single Notification</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/notifications/{id}</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Notification screen se kisi ek specific notification ko ID (e.g. notif_01 ya numeric id) ke through permanently remove karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;Notification deleted successfully&quot;
+}</code></pre></div><div class="api-card" id="api-5">  <div class="api-header">    <span class="method-badge badge-delete">DELETE</span>    <span class="api-title">[API 5] Clear All Notifications (Empty Inbox)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/notifications</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">User ka pura notification inbox ek sath khali (empty) karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;All notifications cleared successfully&quot;
+}</code></pre></div><div class="api-card" id="api-6">  <div class="api-header">    <span class="method-badge badge-get">GET</span>    <span class="api-title">[API 6] Ride Cancellation Reasons List</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/rides/cancellation-reasons</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Ride cancel popup bottom sheet mein dikhane ke liye database/backend se dynamic cancellation reasons fetch karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: &quot;driver_delayed&quot;,
+            &quot;title&quot;: &quot;Captain is not moving or delayed&quot;
+        },
+        {
+            &quot;id&quot;: &quot;driver_demanded_cash&quot;,
+            &quot;title&quot;: &quot;Captain asked extra offline cash&quot;
+        },
+        {
+            &quot;id&quot;: &quot;wrong_address&quot;,
+            &quot;title&quot;: &quot;Booked wrong pickup or drop location&quot;
+        },
+        {
+            &quot;id&quot;: &quot;driver_asked_cancel&quot;,
+            &quot;title&quot;: &quot;Captain requested to cancel ride&quot;
+        },
+        {
+            &quot;id&quot;: &quot;change_of_plans&quot;,
+            &quot;title&quot;: &quot;Change of plans / Emergency&quot;
+        },
+        {
+            &quot;id&quot;: &quot;other&quot;,
+            &quot;title&quot;: &quot;Other reason&quot;
+        }
+    ]
+}</code></pre></div><div class="api-card" id="api-7">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 7] Cancel Active Ride (Post Captain Assignment / Arrival)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/rides/{bookingId}/cancel</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Captain assign hone ya location par pahunchne ke baad ride cancel karta hai. Penalty (cancellation fee) waiving calculation return karta hai.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;reasonId&quot;: &quot;driver_delayed&quot;,
+    &quot;reason&quot;: &quot;Captain is not moving towards pickup&quot;
+}</code></pre>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;Ride cancelled successfully&quot;,
+    &quot;data&quot;: {
+        &quot;cancellationFee&quot;: 0,
+        &quot;feeWaived&quot;: true
+    }
+}</code></pre></div><div class="api-card" id="api-8">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 8] Tip Captain Post-Trip (From History / Invoice)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/rides/{bookingId}/tip</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Ride complete hone ke baad order history (invoice) screen se captain ko alag se tip bhejna aur user wallet se balance deduct karna.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;tipAmount&quot;: 30,
+    &quot;paymentMethod&quot;: &quot;wallet&quot;
+}</code></pre>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;Tip of ₹30 sent successfully to your captain.&quot;
+}</code></pre></div><div class="api-card" id="api-9A">  <div class="api-header">    <span class="method-badge badge-get">GET</span>    <span class="api-title">[API 9A] Emergency Contacts - Get List</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/users/emergency-contacts</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">SOS alert aur safety feature ke liye user ke saved emergency family contacts fetch karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;name&quot;: &quot;Rohan Sharma&quot;,
+            &quot;phone&quot;: &quot;+919876500000&quot;,
+            &quot;relationship&quot;: &quot;Brother&quot;,
+            &quot;isSosPrimary&quot;: true
+        }
+    ]
+}</code></pre></div><div class="api-card" id="api-9B">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 9B] Emergency Contacts - Add New Contact</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/users/emergency-contacts</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">SOS trigger par live tracking SMS/Alert bhejne ke liye naya family emergency contact add karta hai.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;name&quot;: &quot;Rohan Sharma&quot;,
+    &quot;phone&quot;: &quot;+919876500000&quot;,
+    &quot;relationship&quot;: &quot;Brother&quot;
+}</code></pre>  <div class="code-title">Response Payload (200 OK / 201 Created)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;Emergency contact added successfully&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;Rohan Sharma&quot;,
+        &quot;phone&quot;: &quot;+919876500000&quot;,
+        &quot;relationship&quot;: &quot;Brother&quot;
+    }
+}</code></pre></div><div class="api-card" id="api-9C">  <div class="api-header">    <span class="method-badge badge-delete">DELETE</span>    <span class="api-title">[API 9C] Emergency Contacts - Delete Contact</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/users/emergency-contacts/{id}</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Emergency contacts list se kisi contact ko remove karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;message&quot;: &quot;Emergency contact deleted successfully&quot;
+}</code></pre></div><div class="api-card" id="api-10A">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 10A] Dynamic Available Fleet - Rides Radar</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/rides/available-fleet</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Pickup coordinates ke aadhar par sirf wahi gadiyan (Bike, Auto, Cab) return karta hai jo actively online hain, sath hi unka ETA aur radar coordinates return karta hai.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;pickupLat&quot;: 23.2599,
+    &quot;pickupLng&quot;: 77.4126,
+    &quot;dropLat&quot;: 23.2332,
+    &quot;dropLng&quot;: 77.4343
+}</code></pre>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;data&quot;: {
+        &quot;fleet&quot;: [
+            {
+                &quot;serviceType&quot;: &quot;bike&quot;,
+                &quot;title&quot;: &quot;Bike Taxi&quot;,
+                &quot;available&quot;: true,
+                &quot;etaMinutes&quot;: 3,
+                &quot;estimatedFare&quot;: 35,
+                &quot;nearbyCaptains&quot;: [
+                    {
+                        &quot;lat&quot;: 23.2612,
+                        &quot;lng&quot;: 77.4135,
+                        &quot;bearing&quot;: 45
+                    },
+                    {
+                        &quot;lat&quot;: 23.2585,
+                        &quot;lng&quot;: 77.411,
+                        &quot;bearing&quot;: 120
+                    }
+                ]
+            },
+            {
+                &quot;serviceType&quot;: &quot;auto&quot;,
+                &quot;title&quot;: &quot;Auto Rickshaw&quot;,
+                &quot;available&quot;: true,
+                &quot;etaMinutes&quot;: 5,
+                &quot;estimatedFare&quot;: 60,
+                &quot;nearbyCaptains&quot;: [
+                    {
+                        &quot;lat&quot;: 23.262,
+                        &quot;lng&quot;: 77.414,
+                        &quot;bearing&quot;: 90
+                    }
+                ]
+            },
+            {
+                &quot;serviceType&quot;: &quot;cab&quot;,
+                &quot;title&quot;: &quot;Cab Comfort AC&quot;,
+                &quot;available&quot;: true,
+                &quot;etaMinutes&quot;: 6,
+                &quot;estimatedFare&quot;: 110,
+                &quot;nearbyCaptains&quot;: [
+                    {
+                        &quot;lat&quot;: 23.257,
+                        &quot;lng&quot;: 77.41,
+                        &quot;bearing&quot;: 180
+                    }
+                ]
+            }
+        ]
+    }
+}</code></pre></div><div class="api-card" id="api-10B">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 10B] Dynamic Available Fleet - Parcels Radar</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/parcels/available-fleet</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Doorstep parcel pickup ke liye nearest online 2-wheeler aur 3-wheeler cargo couriers ki live availability aur ETA return karta hai.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;pickupLat&quot;: 23.2599,
+    &quot;pickupLng&quot;: 77.4126,
+    &quot;dropLat&quot;: 23.2332,
+    &quot;dropLng&quot;: 77.4343
+}</code></pre>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;data&quot;: {
+        &quot;fleet&quot;: [
+            {
+                &quot;vehicleType&quot;: &quot;2_wheeler&quot;,
+                &quot;title&quot;: &quot;2-Wheeler Bike Courier&quot;,
+                &quot;available&quot;: true,
+                &quot;etaMinutes&quot;: 4,
+                &quot;nearbyCouriers&quot;: [
+                    {
+                        &quot;lat&quot;: 23.2605,
+                        &quot;lng&quot;: 77.413,
+                        &quot;bearing&quot;: 30
+                    }
+                ]
+            }
+        ]
+    }
+}</code></pre></div><div class="api-card" id="api-11">  <div class="api-header">    <span class="method-badge badge-get">GET</span>    <span class="api-title">[API 11] App Remote Config &amp; Force Update Check</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/app/config</code></div>    <div><strong>Auth:</strong> <code>Public (No Auth Required)</code></div>  </div>  <p class="api-desc">App launch hote hi version compatibility, PlayStore force update requirement, maintenance mode flag aur customer support WhatsApp number check karne ke liye.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;data&quot;: {
+        &quot;minAppVersion&quot;: &quot;2.0.0&quot;,
+        &quot;latestAppVersion&quot;: &quot;2.4.0&quot;,
+        &quot;forceUpdate&quot;: false,
+        &quot;maintenanceMode&quot;: false,
+        &quot;whatsappSupport&quot;: &quot;+919876543210&quot;
+    }
+}</code></pre></div><div class="api-card" id="api-12">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 12] Instant Ride Booking (Radar Dispatch)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/rides/book-instant</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">User jab &quot;Book&quot; button press kare toh backend Booking ID aur Start OTP generate karke 3-5KM radius ke nearest captains ko Firebase push broadcast karta hai.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;serviceType&quot;: &quot;bike&quot;,
+    &quot;pickupAddress&quot;: &quot;Arera Hills, Bhopal&quot;,
+    &quot;dropAddress&quot;: &quot;MP Nagar Zone 1, Bhopal&quot;,
+    &quot;pickupLat&quot;: 23.2332,
+    &quot;pickupLng&quot;: 77.4343,
+    &quot;dropLat&quot;: 23.2156,
+    &quot;dropLng&quot;: 77.4412,
+    &quot;totalFare&quot;: 45,
+    &quot;paymentMode&quot;: &quot;cash&quot;
+}</code></pre>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;data&quot;: {
+        &quot;bookingId&quot;: &quot;ETR-INST-9412&quot;,
+        &quot;status&quot;: &quot;Searching&quot;,
+        &quot;searchTimeoutSeconds&quot;: 45,
+        &quot;startOtp&quot;: &quot;5124&quot;
+    }
+}</code></pre></div><div class="api-card" id="api-13">  <div class="api-header">    <span class="method-badge badge-post">POST</span>    <span class="api-title">[API 13] Instant Parcel Booking (Order Dispatch)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/parcels/book-order</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Dual-OTP doorstep parcel booking create karta hai (pickup OTP sender ke liye aur delivery OTP receiver ke liye).</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;pickupAddress&quot;: &quot;Arera Hills, Bhopal&quot;,
+    &quot;dropoffAddress&quot;: &quot;MP Nagar Zone 1, Bhopal&quot;,
+    &quot;receiverName&quot;: &quot;Sunil Gupta&quot;,
+    &quot;receiverPhone&quot;: &quot;+919876543210&quot;,
+    &quot;packageCategory&quot;: &quot;Documents &amp; Books&quot;,
+    &quot;weight&quot;: &quot;1-3 kg&quot;,
+    &quot;vehicleType&quot;: &quot;2_wheeler&quot;,
+    &quot;paymentMode&quot;: &quot;Cash&quot;
+}</code></pre>  <div class="code-title">Response Payload (201 Created)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;data&quot;: {
+        &quot;bookingId&quot;: &quot;ETR-PARCEL-8421&quot;,
+        &quot;status&quot;: &quot;Booking Confirmed&quot;,
+        &quot;startOtp&quot;: &quot;4491&quot;,
+        &quot;pickupOtp&quot;: &quot;4491&quot;,
+        &quot;deliveryOtp&quot;: &quot;8821&quot;,
+        &quot;price&quot;: 55,
+        &quot;createdAt&quot;: 1764069800000
+    }
+}</code></pre></div><div class="api-card" id="api-14">  <div class="api-header">    <span class="method-badge badge-get">GET</span>    <span class="api-title">[API 14] Active Ride Status Polling (Search Radar &amp; Live State)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/rides/{bookingId}/active</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Search radar screen par (har 3 seconds me) driver acceptance check karne ke liye hit ki jaati hai. Driver assign hone par live coordinates aur details return karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;statusCode&quot;: 200,
+    &quot;data&quot;: {
+        &quot;bookingId&quot;: &quot;ETR-INST-9412&quot;,
+        &quot;status&quot;: &quot;Driver Assigned&quot;,
+        &quot;startOtp&quot;: &quot;5124&quot;,
+        &quot;driverName&quot;: &quot;Ramesh Sharma&quot;,
+        &quot;driverPhone&quot;: &quot;+919876543210&quot;,
+        &quot;driverPhoneMasked&quot;: &quot;+91 98****3210&quot;,
+        &quot;driverRating&quot;: 4.88,
+        &quot;vehiclePlate&quot;: &quot;MP 04 AZ 3657&quot;,
+        &quot;vehicleModel&quot;: &quot;Hero Splendor Plus&quot;,
+        &quot;currentLat&quot;: 23.2355,
+        &quot;currentLng&quot;: 77.436,
+        &quot;driver&quot;: {
+            &quot;name&quot;: &quot;Ramesh Sharma&quot;,
+            &quot;rating&quot;: 4.88,
+            &quot;vehiclePlate&quot;: &quot;MP 04 AZ 3657&quot;,
+            &quot;vehicleModel&quot;: &quot;Hero Splendor Plus&quot;,
+            &quot;etaMinutes&quot;: 3
+        }
+    }
+}</code></pre></div><div class="api-card" id="api-15">  <div class="api-header">    <span class="method-badge badge-get">GET</span>    <span class="api-title">[API 15] Active Parcel Status Tracking</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/parcels/{bookingId}/track</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Active parcel order ka status, assigned courier location aur verification OTPs return karta hai.</p>  <div class="code-title">Response Payload (200 OK)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;data&quot;: {
+        &quot;bookingId&quot;: &quot;ETR-PARCEL-8421&quot;,
+        &quot;status&quot;: &quot;In Transit&quot;,
+        &quot;pickupOtp&quot;: &quot;4491&quot;,
+        &quot;deliveryOtp&quot;: &quot;8821&quot;,
+        &quot;courierName&quot;: &quot;Vikas Patel&quot;,
+        &quot;courierPhone&quot;: &quot;+91 98765 11223&quot;,
+        &quot;courierRating&quot;: 4.85,
+        &quot;vehiclePlate&quot;: &quot;MP 04 CB 8812&quot;,
+        &quot;currentLat&quot;: 23.224,
+        &quot;currentLng&quot;: 77.438,
+        &quot;etaMinutes&quot;: 8
+    }
+}</code></pre></div><div class="api-card" id="api-16">  <div class="api-header">    <span class="method-badge badge-event">FCM HTTP v1 Event</span>    <span class="api-title">[API 16] FCM Push Notification Payload (Driver Assigned / Arrived / Parcel)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>Firebase Cloud Messaging (Background / Killed State Alert)</code></div>    <div><strong>Auth:</strong> <code>Handled by Backend -&gt; User Device FCM Token</code></div>  </div>  <p class="api-desc">Jab bhi Captain order accept kare ya pickup par arrive ho, toh backend user ke FCM Token par ye payload dispatch karta hai jisse click par live tracking map open ho jaye.</p>  <div class="code-title">Request Payload (JSON)</div>  <pre class="code-box"><code>{
+    &quot;message&quot;: {
+        &quot;token&quot;: &quot;USER_FCM_TOKEN_HERE&quot;,
+        &quot;notification&quot;: {
+            &quot;title&quot;: &quot;Driver Assigned! 🚗&quot;,
+            &quot;body&quot;: &quot;Ramesh Sharma is arriving in 5 mins. OTP: 5124&quot;
+        },
+        &quot;data&quot;: {
+            &quot;type&quot;: &quot;ride&quot;,
+            &quot;action&quot;: &quot;ride&quot;,
+            &quot;bookingId&quot;: &quot;ETR-INST-9412&quot;
+        },
+        &quot;android&quot;: {
+            &quot;priority&quot;: &quot;HIGH&quot;,
+            &quot;notification&quot;: {
+                &quot;channel_id&quot;: &quot;etiop_updates_channel&quot;,
+                &quot;sound&quot;: &quot;default&quot;,
+                &quot;click_action&quot;: &quot;FLUTTER_NOTIFICATION_CLICK&quot;
+            }
+        }
+    }
+}</code></pre>  <div class="code-title">Response Payload (Dispatched automatically on Driver Accept &amp; Arrive)</div>  <pre class="code-box"><code>{
+    &quot;success&quot;: true,
+    &quot;messageId&quot;: &quot;projects/etiop-app-production/messages/498a123f...&quot;,
+    &quot;simulated&quot;: false
+}</code></pre></div><div class="api-card" id="api-17">  <div class="api-header">    <span class="method-badge badge-get">GET / WSS</span>    <span class="api-title">[API 17] Real-Time Trip Telemetry (WebSocket / SSE Stream)</span>  </div>  <div class="api-meta">    <div><strong>Endpoint:</strong> <code>/api/v1/ws/v1/rides/{bookingId}  (or  /rides/{bookingId}/stream)</code></div>    <div><strong>Auth:</strong> <code>Bearer &lt;USER_TOKEN&gt;</code></div>  </div>  <p class="api-desc">Google Map ke upar car/bike ka marker bina kisi delay ya lag ke smoothly aage badhane aur rotate karne ke liye streaming telemetry event.</p>  <div class="code-title">Response Payload (200 OK (text/event-stream))</div>  <pre class="code-box"><code>{
+    &quot;event&quot;: &quot;DRIVER_LOCATION&quot;,
+    &quot;data&quot;: {
+        &quot;bookingId&quot;: &quot;ETR-INST-9412&quot;,
+        &quot;currentLat&quot;: 23.2355,
+        &quot;currentLng&quot;: 77.436,
+        &quot;heading&quot;: 182,
+        &quot;etaMinutes&quot;: 2,
+        &quot;status&quot;: &quot;Arriving&quot;
+    }
+}</code></pre></div>
+    </div>
+</body>
+</html>

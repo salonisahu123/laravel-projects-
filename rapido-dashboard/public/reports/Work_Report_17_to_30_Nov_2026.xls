@@ -1,0 +1,342 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Calibri, sans-serif; font-size: 10pt; }
+    table { border-collapse: collapse; width: 100%; }
+    .title { background-color: #0F172A; color: #FFFFFF; font-size: 13pt; font-weight: bold; text-align: center; padding: 12px; }
+    th { background-color: #1E293B; color: #FFFFFF; font-weight: bold; padding: 8px 10px; border: 1px solid #475569; text-align: left; }
+    th.center { text-align: center; }
+    td { border: 1px solid #CBD5E1; padding: 8px 10px; vertical-align: top; line-height: 1.4; }
+    td.center { text-align: center; }
+    td.bold { font-weight: bold; text-align: center; }
+    .status-completed { background-color: #DCFCE7; color: #166534; font-weight: bold; text-align: center; }
+    .even { background-color: #F8FAFC; }
+    code { font-family: Consolas, monospace; font-size: 9pt; color: #0284C7; }
+</style>
+</head>
+<body>
+<table>
+    <tr>
+        <td colspan="10" class="title">Work Report | Projects: Rapido, Runtime & Jeevan Setu | Dates: 17/11/26 - 30/11/26</td>
+    </tr>
+    <tr>
+        <th class="center" style="width: 50px;">S.No.</th>
+        <th class="center" style="width: 95px;">Date</th>
+        <th style="width: 100px;">Project</th>
+        <th style="width: 160px;">Module</th>
+        <th style="width: 220px;">Feature / Task</th>
+        <th style="width: 130px;">Category</th>
+        <th style="width: 320px;">Work Description / Details</th>
+        <th style="width: 320px;">Key Changes &amp; Technical Implementation</th>
+        <th style="width: 260px;">Files Modified / Created</th>
+        <th class="center" style="width: 95px;">Status</th>
+    </tr><tr>
+        <td class="bold">75</td>
+        <td class="bold">17-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Driver Mobile Specification</td>
+        <td><strong>Etiop Captain Master API Specification &amp; Contract</strong></td>
+        <td>Mobile / Docs</td>
+        <td>Etiop Captain mobile application ke liye 26 master endpoints ki comprehensive documentation, PDF contract aur Postman schema export banaya gaya.</td>
+        <td>generate_driver_docs.php, generate_driver_postman.php automation, standard request/response envelopes, authentication guards.</td>
+        <td><code>DRIVER_MOBILE_API_SPECIFICATION.md, public/Etiop_Driver_Mobile_API_Specification.html, generate_driver_docs.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">76</td>
+        <td class="bold">17-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>User Mobile Specification</td>
+        <td><strong>Etiop Passenger Master API Specification &amp; Contract</strong></td>
+        <td>Mobile / Docs</td>
+        <td>Etiop User mobile app ke liye 55 endpoints across 9 core modules ka complete OpenAPI-style HTML documentation aur printable PDF contract tayyar kiya.</td>
+        <td>generate_user_docs.php, CSS print media queries, multi-category fare breakdown matrix, Cold-Start recovery specs.</td>
+        <td><code>generate_user_docs.php, public/Etiop_User_Mobile_API_Specification.html, USER_MOBILE_API_SPECIFICATION.md</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">77</td>
+        <td class="bold">17-11-2026</td>
+        <td><strong>Jeevan Setu</strong></td>
+        <td>Donor Management</td>
+        <td><strong>Donor Record Validation &amp; Production DB Sync</strong></td>
+        <td>Database / Sync</td>
+        <td>Production SQL dump se live donor records ko sync kiya gaya aur replacement donor unique prefix validation resolve ki.</td>
+        <td>DonorController validation rules update, database collation sync, foreign key constraint preservation.</td>
+        <td><code>app/Http/Controllers/DonorController.php, u275868401_jeevan_setu_17.sql</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">78</td>
+        <td class="bold">17-11-2026</td>
+        <td><strong>Runtime</strong></td>
+        <td>Data Consolidation</td>
+        <td><strong>Somya Group Multi-Business Bio Code &amp; Employee Register Consolidation</strong></td>
+        <td>Data Migration</td>
+        <td>Mahindra, Kia, Jawa aur Workshop sabhi 5 units ke biometric codes aur employee registers ko merge karke centralized register banaya.</td>
+        <td>XLSX parser script, biometric code normalization, multi-sheet cross verification, duplicate code detection.</td>
+        <td><code>17_11_26/Bio Code.xls, 17_11_26/Employee_Register.xlsx, updated_all_employee_details.xlsx</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">79</td>
+        <td class="bold">18-11-2026</td>
+        <td><strong>Jeevan Setu</strong></td>
+        <td>Camp Management</td>
+        <td><strong>Camp Duty Staff Allocation &amp; Duty Rostering</strong></td>
+        <td>Backend / UI</td>
+        <td>Blood donation camps ke liye staff duty allocation module banaya jisme doctors, nurses aur phlebotomists ko camp assign karne ka UI aur CRUD implement kiya.</td>
+        <td>CampController CRUD, CampDuty model, role-based staff selection dropdowns, active camp date validation.</td>
+        <td><code>app/Http/Controllers/CampController.php, app/Models/CampDuty.php, resources/views/camp-management/camp-duty/*.blade.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">80</td>
+        <td class="bold">18-11-2026</td>
+        <td><strong>Jeevan Setu</strong></td>
+        <td>Camp Duty UI</td>
+        <td><strong>Camp Duty Inspection, Edit &amp; View Stepper</strong></td>
+        <td>UI / Blade</td>
+        <td>Camp duty assigned staff list, view modal, duty time slots aur emergency reallocation features implement kiye.</td>
+        <td>Bootstrap 5 responsive table, modal duty inspector, eager loaded staff relationships, print duty slip.</td>
+        <td><code>resources/views/camp-management/camp-duty/camp-duty-view.blade.php, show-camp-duty.blade.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">81</td>
+        <td class="bold">20-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>User Auth &amp; Devices</td>
+        <td><strong>Device Push Token Sync (FCM Token Registration)</strong></td>
+        <td>Mobile / Auth</td>
+        <td>User mobile app khulte hi FCM token, device type, model aur app version backend ke sath sync karne ke liye dedicated API banayi.</td>
+        <td>POST /api/v1/users/fcm-token, database migration for device fields on users table, auth:user-api guard.</td>
+        <td><code>app/Http/Controllers/Api/User/UserProfileController.php, database/migrations/*_add_device_fields_to_users_table.php, app/Models/User.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">82</td>
+        <td class="bold">20-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>User Notifications</td>
+        <td><strong>Unread Notification Count Badge API</strong></td>
+        <td>Mobile / Alerts</td>
+        <td>Mobile header bar bell icon ke upar dynamic unread badge count (0, 1, 5) display karne ke liye optimized count API implement ki.</td>
+        <td>GET /api/v1/notifications/unread-count, indexed is_read query, UserNotification model binding.</td>
+        <td><code>app/Http/Controllers/Api/User/UserSupportNotificationController.php, routes/api.php, UserMobileSupportNotificationTest.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">83</td>
+        <td class="bold">20-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>User Notifications</td>
+        <td><strong>Notification Inbox Bulk &amp; Single Management</strong></td>
+        <td>Mobile / Alerts</td>
+        <td>User ke unread notifications ko 1-click read mark karna (PATCH), single notification remove karna (DELETE) aur pura inbox clear karne ki APIs banayi.</td>
+        <td>PATCH /notifications/read-all, DELETE /notifications/{id}, DELETE /notifications, soft/hard delete handling.</td>
+        <td><code>app/Http/Controllers/Api/User/UserSupportNotificationController.php, routes/api.php, UserMobileSupportNotificationTest.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">84</td>
+        <td class="bold">20-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>User Safety &amp; SOS</td>
+        <td><strong>Emergency Safety Contacts CRUD (Family SOS)</strong></td>
+        <td>Mobile / Safety</td>
+        <td>SOS emergency trigger aur safety feature ke liye user ke trusted contacts (Name, Phone, Relationship) manage karne ka complete CRUD banaya.</td>
+        <td>GET/POST/DELETE /api/v1/users/emergency-contacts, UserEmergencyContact model &amp; migration, max 5 contacts rule.</td>
+        <td><code>app/Models/UserEmergencyContact.php, database/migrations/*_create_user_emergency_contacts_table.php, UserProfileController.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">85</td>
+        <td class="bold">20-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Rides &amp; Fares</td>
+        <td><strong>Ride Cancellation Reasons &amp; Penalty Waiver Calculation</strong></td>
+        <td>Mobile / Trips</td>
+        <td>Ride cancel dialog me dynamic cancellation reasons fetch karna aur captain assign hone ke baad penalty fee vs waive-off logic evaluate karna.</td>
+        <td>GET /api/v1/rides/cancellation-reasons, POST /api/v1/rides/{id}/cancel, grace period penalty waiver rule, captain notification.</td>
+        <td><code>app/Http/Controllers/Api/User/UserScheduleController.php, UserRideController.php, routes/api.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">86</td>
+        <td class="bold">20-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Rides &amp; Finance</td>
+        <td><strong>Post-Trip Captain In-App Tip with Wallet Auto-Debit</strong></td>
+        <td>Mobile / Wallet</td>
+        <td>Ride complete hone ke baad order history screen se captain ko separate tip bhejne aur user wallet se direct balance deduct karne ki API banayi.</td>
+        <td>POST /api/v1/rides/{bookingId}/tip, atomic wallet decrement, driver wallet increment, tip audit logging in notifications.</td>
+        <td><code>app/Http/Controllers/Api/User/UserRideController.php, app/Models/Ride.php, app/Models/Driver.php, routes/api.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">87</td>
+        <td class="bold">20-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>App Remote Config</td>
+        <td><strong>App Remote Config, Force Update &amp; Maintenance Mode</strong></td>
+        <td>Mobile / Core</td>
+        <td>Public guest endpoint jo app open hone par version check (minAppVersion, latestAppVersion, forceUpdate flag, WhatsApp support) return karta hai.</td>
+        <td>GET /api/v1/app/config without auth middleware, dynamic config response from environment/database settings.</td>
+        <td><code>app/Http/Controllers/Api/User/UserHomeController.php, routes/api.php, UserMobileHomeTest.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">88</td>
+        <td class="bold">21-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Admin Web Parcels</td>
+        <td><strong>Web Admin Consignment Control &amp; Live Delivery Stepper</strong></td>
+        <td>Admin / Logistics</td>
+        <td>Web Admin panel me parcels consignment tracking screen banayi jisme dual-OTP status, live courier location aur delivery stepper render hua.</td>
+        <td>ParcelController@show, parcels/show.blade.php stepper UI, POD slip PDF download preview, cancel order trigger.</td>
+        <td><code>app/Http/Controllers/ParcelController.php, resources/views/parcels/show.blade.php, resources/views/parcels/index.blade.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">89</td>
+        <td class="bold">21-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Driver Duty &amp; Parity</td>
+        <td><strong>Driver Operations Parity Columns &amp; Tea/Fuel Break Pause</strong></td>
+        <td>Mobile / Duty</td>
+        <td>Driver duty table me temporary duty pause (tea/fuel break), pre-duty safety helmet selfie verification aur operational columns add kiye.</td>
+        <td>database/migrations/*_add_driver_ops_parity_columns.php, is_duty_paused, duty_paused_until, pre_duty_safety_approved_at.</td>
+        <td><code>database/migrations/*_add_driver_ops_parity_columns.php, app/Models/Driver.php, DriverDutyController.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">90</td>
+        <td class="bold">21-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Trip Architecture</td>
+        <td><strong>10-State Trip Finite State Machine (FSM) Implementation</strong></td>
+        <td>Backend / FSM</td>
+        <td>Uber standard 10-state Trip FSM state machine banayi (PENDING_OFFER -&gt; ACCEPTED -&gt; ARRIVED_PICKUP -&gt; IN_PROGRESS -&gt; ARRIVED_DROPOFF -&gt; COMPLETED).</td>
+        <td>TripStateMachine.php service, legal transition validation, strict state rollback prevention, FSM history logging.</td>
+        <td><code>app/Services/TripStateMachine.php, database/migrations/*_add_trip_fsm_columns_to_rides_table.php, UserTripMatchingAndFsmTest.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">91</td>
+        <td class="bold">21-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Real-Time Dispatch</td>
+        <td><strong>Real-Time Dispatch &amp; Telemetry Events Master Audit</strong></td>
+        <td>QA / Audit</td>
+        <td>WebSocket / SSE stream aur telemetry ping endpoints ka end-to-end automated audit script run kiya aur 100% assertions pass kiye.</td>
+        <td>test_master_endpoints_audit.ps1, DriverRealtimeEventController stream verification, ride:offer:respond 20s countdown timer.</td>
+        <td><code>test_master_endpoints_audit.ps1, Etiop_User_Matching_and_FSM_APIs.postman_collection.json, DriverRealtimeEventController.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">92</td>
+        <td class="bold">23-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Driver QA Suite</td>
+        <td><strong>Driver Mobile Operations 26 APIs Full Parity Test Suite</strong></td>
+        <td>QA / Testing</td>
+        <td>Etiop Captain mobile app ke sabhi 26 endpoints (KYC, Duty, Vehicle Switch, Cashout, Ledger, Milestones, Sockets) ka test suite execute kiya.</td>
+        <td>DriverOpsParityTest.php with 26 test methods, 163 assertions, mock JWT tokens, SQLite in-memory database.</td>
+        <td><code>tests/Feature/DriverOpsParityTest.php, app/Http/Controllers/Api/Driver/*.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">93</td>
+        <td class="bold">23-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>System Architecture</td>
+        <td><strong>Etiop Master Ecosystem Architecture &amp; Verification Report</strong></td>
+        <td>Reporting / Docs</td>
+        <td>Complete architectural verification report generate ki jisme 249 passing test cases, 241 active routes aur FSM mermaid diagrams documented kiye.</td>
+        <td>Markdown architecture blueprint, Mermaid state diagram, test assertions audit, P0/P1 security breakdown.</td>
+        <td><code>ETIOP_PROJECT_PROGRESS_REPORT.md, public/reports/Etiop_Rapido_Complete_Report.xls</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">94</td>
+        <td class="bold">25-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>FCM Push Notifications</td>
+        <td><strong>Live Alert FCM HTTP v1 Notification Payload Engine</strong></td>
+        <td>Mobile / FCM</td>
+        <td>Driver accept kare ya pickup par arrive ho, toh user ke registered FCM token par exact Flutter payload dispatch karne ka function banaya.</td>
+        <td>sendUserAlert() in FcmNotificationService.php, exact payload structure (title, body, data: type, action, bookingId, android channels).</td>
+        <td><code>app/Services/FcmNotificationService.php, DriverTripController.php, DriverParcelController.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">95</td>
+        <td class="bold">25-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Live GPS Telemetry</td>
+        <td><strong>Real-Time Trip &amp; Courier Telemetry Streaming (WSS / SSE)</strong></td>
+        <td>Mobile / Telemetry</td>
+        <td>Google Maps marker smooth rotation ke liye driver ka heading angle aur live coordinates continuous stream karne wala endpoint implement kiya.</td>
+        <td>GET /ws/v1/rides/{id} &amp; /rides/{id}/stream, GET /ws/v1/parcels/{id} &amp; /parcels/{id}/stream, text/event-stream headers, bearing heading angle.</td>
+        <td><code>app/Http/Controllers/Api/User/UserRideController.php, UserParcelController.php, routes/api.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">96</td>
+        <td class="bold">25-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Ride Booking Radar</td>
+        <td><strong>Decoupled Initial Driver ID in book-instant (Null on Booking)</strong></td>
+        <td>Mobile / Matching</td>
+        <td>rides/book-instant me naye ride ka driver_id shuru me NULL set kiya. Driver assign hone ka kaam sirf /driver/trips/{id}/accept par restrict kiya.</td>
+        <td>Ride::create([driver_id =&gt; null, status =&gt; &quot;Searching&quot;]), polling lifecycle separation (Searching vs Driver Assigned).</td>
+        <td><code>app/Http/Controllers/Api/User/UserRideController.php, tests/Feature/UserMobileRideTest.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">97</td>
+        <td class="bold">25-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Ride Matching Fleet</td>
+        <td><strong>Strict Vehicle Fleet Matching Broadcast (Bike to Bike only)</strong></td>
+        <td>Mobile / Dispatch</td>
+        <td>Agar user Bike book karta hai to silent FCM offer sirf verified &amp; online Bike drivers ko dispatch hogi, Car ya Auto drivers ko nahi.</td>
+        <td>ServiceType to vehicle_type mapper, dynamic regex/SQL matching, verified driver status guard, duty pause bypass filter.</td>
+        <td><code>app/Http/Controllers/Api/User/UserRideController.php, app/Models/Driver.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">98</td>
+        <td class="bold">25-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Ride Radar Polling</td>
+        <td><strong>Active Ride Status Polling Lifecycle (Radar State A vs State B)</strong></td>
+        <td>Mobile / Polling</td>
+        <td>Search radar screen polling (har 3s): Driver assign hone se pehle status: Searching, driver: null; accept hone ke baad status: Driver Assigned aur captain profile return kiya.</td>
+        <td>GET /api/v1/rides/{bookingId}/active response conditional branching, flat driver telemetry fields for Flutter compatibility.</td>
+        <td><code>app/Http/Controllers/Api/User/UserRideController.php, UserMobileRideTest.php</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">99</td>
+        <td class="bold">25-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Integration Deliverables</td>
+        <td><strong>Dual Markdown Specifications Separation (User vs Driver MD)</strong></td>
+        <td>Docs / Deliverables</td>
+        <td>Flutter developers ke liye User App (55 APIs) aur Driver App (26 APIs) ke do alag-alag complete technical markdown files generate ki.</td>
+        <td>ETIOP_USER_APIS.md (47KB) &amp; ETIOP_DRIVER_APIS.md (36KB), public file synchronization, master endpoints indexes.</td>
+        <td><code>public/ETIOP_USER_APIS.md, public/ETIOP_DRIVER_APIS.md, USER_MOBILE_API_SPECIFICATION.md</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">100</td>
+        <td class="bold">25-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Integration Deliverables</td>
+        <td><strong>All-in-One Documentation ZIP Package &amp; One-Click Download Routes</strong></td>
+        <td>Deployment / Tools</td>
+        <td>Dono MD files, Postman collections aur interactive HTML specs ko ek single ZIP bundle me package kiya aur instant download web routes banaye.</td>
+        <td>routes/web.php (/download/user-apis, /download/driver-apis, /download/apis-zip), Content-Disposition: attachment headers, automated zip generation.</td>
+        <td><code>public/Etiop_Flutter_APIs_Documentation.zip, routes/web.php, public/Etiop_Today_APIs_Postman_Collection_25Nov.json</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr>
+        <td class="bold">101</td>
+        <td class="bold">30-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Quality Assurance &amp; Audit</td>
+        <td><strong>Full Application Test Suite Re-verification (251 Tests Passing)</strong></td>
+        <td>QA / Audit</td>
+        <td>Complete test suite (Admin, Driver, User, Security, FSM, Parcels) ka execution complete kiya aur 100% green pass rate maintain kiya.</td>
+        <td>PHPUnit 12.5 with 251 test cases and 1503 assertions, SQLite in-memory testing, zero regressions after vehicle fleet dispatch updates.</td>
+        <td><code>tests/Feature/*.php, .phpunit.result.cache</code></td>
+        <td class="status-completed">Completed</td>
+    </tr><tr class="even">
+        <td class="bold">102</td>
+        <td class="bold">30-11-2026</td>
+        <td><strong>Rapido</strong></td>
+        <td>Work Reporting</td>
+        <td><strong>Consolidated Work Report Generation (17/11/26 - 30/11/26)</strong></td>
+        <td>Reporting / PM</td>
+        <td>17 November se 30 November ke dauran kiye gaye sabhi tasks (S.No. 75 se 102) ka tabular work report Markdown aur Excel (.xlsx/.xls) format me publish kiya.</td>
+        <td>Markdown report table generator, OpenXML Spreadsheet engine, universal .xls and .csv export publishing.</td>
+        <td><code>public/WORK_REPORT_17_TO_30_NOV_2026.md, public/reports/Work_Report_17_to_30_Nov_2026.xlsx, public/reports/Work_Report_17_to_30_Nov_2026.xls</code></td>
+        <td class="status-completed">Completed</td>
+    </tr></table></body></html>

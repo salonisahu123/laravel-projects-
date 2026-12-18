@@ -1,0 +1,2172 @@
+{
+    "info": {
+        "name": "Etiop User Mobile Application APIs (Modules 1 to 7 Complete)",
+        "description": "Complete Postman Collection for Etiop Passenger / User Mobile Application Backend REST APIs.\n\nClient Version: 2.4.0 Production Build\nModules covered:\n- Module 1: Authentication & User Onboarding (APIs 01-06)\n- Module 2: Home Screen & Geolocation Services (APIs 07-11)\n- Module 3: Ride Booking, Radar Dispatch & Live Trip Telemetry (APIs 12-23)\n- Module 4: Advance Scheduled Reservations & Rescheduling Engine (APIs 24-27)\n\nAuto-Variables:\n- {{baseUrl}}: API Base URL\n- {{token}}: JWT access token (automatically saved on OTP verify / Register)\n- {{bookingId}}: Active instant ride booking ID\n- {{scheduledBookingId}}: Advance scheduled ride booking ID\n- Module 5: Parcel Logistics and Dual-OTP Doorstep Delivery (APIs 28-36)\n\n- {{parcelBookingId}}: Active parcel consignment order ID (automatically saved)\n- Module 6: User Profile and Saved Addresses (APIs 37-42)\n\n- {{addressId}}: Saved address identifier (e.g. addr_01)\n- Module 6 (Wallet): Wallet Top-up & Transactions Passbook (APIs 43-45)\n\n- {{razorpayOrderId}}: Razorpay order ID (automatically saved)\n- Module 7: Orders History & Cold-Start Session Recovery (APIs 46-47)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://127.0.0.1:8000/api/v1",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "sessionId",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "bookingId",
+            "value": "ETR-INST-8821",
+            "type": "string"
+        },
+        {
+            "key": "scheduledBookingId",
+            "value": "ETR-SCHED-01",
+            "type": "string"
+        },
+        {
+            "key": "parcelBookingId",
+            "value": "ETP-9842",
+            "type": "string"
+        },
+        {
+            "key": "addressId",
+            "value": "addr_01",
+            "type": "string"
+        },
+        {
+            "key": "razorpayOrderId",
+            "value": "order_rzp_98412",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "01. Module 1: Authentication & Onboarding (APIs 01 - 06)",
+            "item": [
+                {
+                    "name": "[API 01] Send Mobile OTP",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.sessionId) {",
+                                    "    pm.collectionVariables.set(\"sessionId\", jsonData.data.sessionId);",
+                                    "    console.log(\"Saved sessionId: \" + jsonData.data.sessionId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phoneNumber\": \"9876543210\",\n    \"countryCode\": \"+91\",\n    \"appSignature\": \"ETIOP_SMS_HASH_STRING\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/send-otp",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "send-otp"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 02] Verify Mobile OTP & Issue Session Tokens",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.accessToken) {",
+                                    "    pm.collectionVariables.set(\"token\", jsonData.data.accessToken);",
+                                    "    console.log(\"JWT Token auto-saved: \" + jsonData.data.accessToken);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phoneNumber\": \"9876543210\",\n    \"otp\": \"4829\",\n    \"sessionId\": \"{{sessionId}}\",\n    \"fcmToken\": \"fcm_token_device_abc\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/verify-otp",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "verify-otp"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 03] Register New User Account",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.accessToken) {",
+                                    "    pm.collectionVariables.set(\"token\", jsonData.data.accessToken);",
+                                    "    console.log(\"JWT Token auto-saved: \" + jsonData.data.accessToken);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Pooja Verma\",\n    \"phone\": \"9826098765\",\n    \"email\": \"pooja.verma@example.com\",\n    \"city\": \"Indore\",\n    \"fcmToken\": \"fcm_token_device_abc\",\n    \"agreedToTerms\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/register",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 04] Refresh Expired Access Token",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.accessToken) {",
+                                    "    pm.collectionVariables.set(\"token\", jsonData.data.accessToken);",
+                                    "    console.log(\"Refreshed JWT Token auto-saved!\");",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"refreshToken\": \"dGhpcyBpcyBhIHZhbGlkIHJlZnJlc2ggdG9rZW4...\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/refresh-token",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "refresh-token"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 05] User Logout & Revoke Device Tokens",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"fcmToken\": \"fcm_token_device_abc\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/logout",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "logout"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 06] Permanent Account Deletion (GDPR / Play Store)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users/me",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "me"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "02. Module 2: Home Screen & Geolocation Services (APIs 07 - 11)",
+            "item": [
+                {
+                    "name": "[API 07] Check Operational Cities & Geo-Fencing",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/cities/available",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "cities",
+                                "available"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 08] City Live Fleet Telemetry (Bhopal)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/telemetry/city-fleet?city=Bhopal",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "telemetry",
+                                "city-fleet"
+                            ],
+                            "query": [
+                                {
+                                    "key": "city",
+                                    "value": "Bhopal"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 08b] City Live Fleet Telemetry (Indore)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/telemetry/city-fleet?city=Indore",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "telemetry",
+                                "city-fleet"
+                            ],
+                            "query": [
+                                {
+                                    "key": "city",
+                                    "value": "Indore"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 09] Popular Pre-Configured City Routes (Bhopal)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/routes/popular?city=Bhopal",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "routes",
+                                "popular"
+                            ],
+                            "query": [
+                                {
+                                    "key": "city",
+                                    "value": "Bhopal"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 09b] Popular Pre-Configured City Routes (Indore)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/routes/popular?city=Indore",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "routes",
+                                "popular"
+                            ],
+                            "query": [
+                                {
+                                    "key": "city",
+                                    "value": "Indore"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 10] Places & Address Autocomplete Search (Arera)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/locations/autocomplete?query=Arera&city=Bhopal&lat=23.2332&lng=77.4343",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "locations",
+                                "autocomplete"
+                            ],
+                            "query": [
+                                {
+                                    "key": "query",
+                                    "value": "Arera"
+                                },
+                                {
+                                    "key": "city",
+                                    "value": "Bhopal"
+                                },
+                                {
+                                    "key": "lat",
+                                    "value": "23.2332"
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "77.4343"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 10b] Places & Address Autocomplete Search (MP Nagar)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/locations/autocomplete?query=MP Nagar&city=Bhopal",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "locations",
+                                "autocomplete"
+                            ],
+                            "query": [
+                                {
+                                    "key": "query",
+                                    "value": "MP Nagar"
+                                },
+                                {
+                                    "key": "city",
+                                    "value": "Bhopal"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 11] Reverse Geocoding (MP Nagar Zone-1)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/locations/reverse-geocode?lat=23.2332&lng=77.4343",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "locations",
+                                "reverse-geocode"
+                            ],
+                            "query": [
+                                {
+                                    "key": "lat",
+                                    "value": "23.2332"
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "77.4343"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 11b] Reverse Geocoding (Arera Colony E-7)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/locations/reverse-geocode?lat=23.2156&lng=77.4412",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "locations",
+                                "reverse-geocode"
+                            ],
+                            "query": [
+                                {
+                                    "key": "lat",
+                                    "value": "23.2156"
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "77.4412"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "03. Module 3: Ride Booking, Radar Dispatch & Live Trip (APIs 12 - 23)",
+            "item": [
+                {
+                    "name": "[API 12] Multi-Category Fare Breakdown Engine",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"pickupAddress\": \"MP Nagar Zone-1, Bhopal\",\n    \"dropoffAddress\": \"Arera Colony (10 No.), Bhopal\",\n    \"pickupLat\": 23.2332,\n    \"pickupLng\": 77.4343,\n    \"dropLat\": 23.2156,\n    \"dropLng\": 77.4412\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/fare-estimate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "fare-estimate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 13] Validate Promo / Coupon Code (ETIOPRIDE)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"promoCode\": \"ETIOPRIDE\",\n    \"serviceType\": \"cab_comfort\",\n    \"grossFare\": 134\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/promos/validate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "promos",
+                                "validate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 14] Create Instant Ride Request & Start Radar Broadcast",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.bookingId) {",
+                                    "    pm.collectionVariables.set(\"bookingId\", jsonData.data.bookingId);",
+                                    "    console.log(\"Auto-saved bookingId: \" + jsonData.data.bookingId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"serviceType\": \"cab_comfort\",\n    \"serviceTitle\": \"Cab Comfort AC (4-Wheeler)\",\n    \"pickupAddress\": \"MP Nagar Zone-1, Bhopal\",\n    \"dropoffAddress\": \"Arera Colony (10 No.), Bhopal\",\n    \"pickupLat\": 23.2332,\n    \"pickupLng\": 77.4343,\n    \"dropLat\": 23.2156,\n    \"dropLng\": 77.4412,\n    \"distanceKm\": 4.8,\n    \"durationMins\": 16,\n    \"paymentMode\": \"Cash\",\n    \"promoCode\": \"ETIOPRIDE\",\n    \"totalFare\": 104\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/book-instant",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "book-instant"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 15] Cancel Active Ride Search",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"Driver search took too long\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/cancel-search",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "cancel-search"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 16] Get Active Trip State & Driver Telemetry",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/active",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "active"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 17] Driver Location Stream (SSE / Real-time)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "text/event-stream"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/stream",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "stream"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 18] Driver Location Polling Fallback",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/driver-location",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "driver-location"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 19] Get In-App Chat History",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/chat-history",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "chat-history"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 20] Send In-App Chat Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"message\": \"I am standing near the main gate.\",\n    \"senderType\": \"rider\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/chat",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "chat"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 21] Emergency SOS Telemetry Trigger",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"bookingId\": \"{{bookingId}}\",\n    \"currentLat\": 23.2312,\n    \"currentLng\": 77.438,\n    \"dialedNumber\": \"112\",\n    \"batteryPercent\": 84\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/safety/sos",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "safety",
+                                "sos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 22] Rate Driver, Submit Tags & Tip",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"rating\": 5,\n    \"feedback\": \"Great driving and clean vehicle\",\n    \"tags\": [\n        \"Polite Driver\",\n        \"Clean Cab\",\n        \"Safe Route\"\n    ],\n    \"tipAmount\": 20,\n    \"tipPaymentMode\": \"Wallet\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/rate-and-tip",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "rate-and-tip"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 23] Download Digital Tax Invoice (PDF)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/pdf"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{bookingId}}/invoice-pdf",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{bookingId}}",
+                                "invoice-pdf"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "04. Module 4: Advance Scheduled Reservations (APIs 24 - 27)",
+            "item": [
+                {
+                    "name": "[API 24] Create Advance Scheduled Booking",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.bookingId) {",
+                                    "    pm.collectionVariables.set(\"scheduledBookingId\", jsonData.data.bookingId);",
+                                    "    console.log(\"Saved scheduledBookingId: \" + jsonData.data.bookingId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"serviceType\": \"commercial_taxi\",\n    \"serviceTitle\": \"Commercial Taxi (Yellow Plate)\",\n    \"pickupAddress\": \"Arera Colony (E-7), Bhopal\",\n    \"dropoffAddress\": \"Bhopal Junction Railway Station, Platform 1\",\n    \"pickupLat\": 23.2156,\n    \"pickupLng\": 77.4412,\n    \"dropLat\": 23.2682,\n    \"dropLng\": 77.4124,\n    \"scheduledDateTime\": \"2026-11-15T08:30:00Z\",\n    \"scheduledDateLabel\": \"Tomorrow\",\n    \"scheduledTimeSlot\": \"08:30 AM\",\n    \"advanceGuarantee\": true,\n    \"paymentMode\": \"Cash\",\n    \"totalFare\": 318.10\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/schedule-reservation",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "schedule-reservation"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 25] Get Scheduled Reservations Queue List",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/scheduled-list",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "scheduled-list"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 26] Reschedule Pickup Date & Exact Clock Time",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"newScheduledDateTime\": \"2026-11-16T09:30:00Z\",\n    \"newScheduledDateLabel\": \"Day After\",\n    \"newScheduledTimeSlot\": \"09:30 AM\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{scheduledBookingId}}/reschedule",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{scheduledBookingId}}",
+                                "reschedule"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 27] Cancel Scheduled Reservation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"Change of plans\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/rides/{{scheduledBookingId}}/cancel",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "rides",
+                                "{{scheduledBookingId}}",
+                                "cancel"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "05. Module 5: Parcel Logistics & Dual-OTP Doorstep Delivery (APIs 28 - 36)",
+            "item": [
+                {
+                    "name": "[API 28] Route Distance Matrix & Polyline",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"pickupLat\": 23.2332,\n    \"pickupLng\": 77.4343,\n    \"dropLat\": 23.2156,\n    \"dropLng\": 77.4412\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/route-matrix",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "route-matrix"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 29] Package Categories & Vehicle Pricing Matrix",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/config-matrix",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "config-matrix"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 30] Create Parcel Order (Dual-OTP Generation)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.bookingId) {",
+                                    "    pm.collectionVariables.set(\"parcelBookingId\", jsonData.data.bookingId);",
+                                    "    console.log(\"Saved parcelBookingId: \" + jsonData.data.bookingId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"pickupAddress\": \"Flat 302, Sagar Landmark, MP Nagar, Bhopal\",\n    \"dropoffAddress\": \"Plot 14, E-7 Arera Colony, Bhopal\",\n    \"packageCategory\": \"Documents\",\n    \"weight\": \"1-5 kg\",\n    \"vehicleType\": \"2_wheeler\",\n    \"senderName\": \"Pooja Verma\",\n    \"senderPhone\": \"9876543210\",\n    \"receiverName\": \"Rahul Saxena\",\n    \"receiverPhone\": \"9123456789\",\n    \"price\": 65,\n    \"packageNotes\": \"Please do not bend the envelope.\",\n    \"insuranceOpted\": true,\n    \"paymentMode\": \"Cash\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/book-order",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "book-order"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 31] Cancel Active Parcel Order",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"Receiver rescheduled delivery requirement\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/{{parcelBookingId}}/cancel",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "{{parcelBookingId}}",
+                                "cancel"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 32] Get Live Parcel Tracking State & Courier Telemetry",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/{{parcelBookingId}}/track",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "{{parcelBookingId}}",
+                                "track"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 33] Generate Shareable Public Web Tracking URL",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/{{parcelBookingId}}/generate-share-link",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "{{parcelBookingId}}",
+                                "generate-share-link"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 34] Download Proof of Delivery (POD) Slip",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/{{parcelBookingId}}/pod-slip",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "{{parcelBookingId}}",
+                                "pod-slip"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 35] Download Parcel Tax Invoice (PDF)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/{{parcelBookingId}}/invoice-pdf",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "{{parcelBookingId}}",
+                                "invoice-pdf"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 36] Rate Courier & Delivery Experience",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"rating\": 5,\n    \"feedback\": \"Super fast delivery and careful handling\",\n    \"courierId\": \"cr_102\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/parcels/{{parcelBookingId}}/rate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "parcels",
+                                "{{parcelBookingId}}",
+                                "rate"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "06. Module 6: Profile, Saved Addresses & Wallet Services (APIs 37 - 45)",
+            "item": [
+                {
+                    "name": "[API 37] Get User Profile & Wallet Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users/me",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "me"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 38] Update User Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Pooja Verma\",\n    \"email\": \"pooja.verma@example.com\",\n    \"emergencyContactPhone\": \"+91 98260 11223\",\n    \"emergencyContactName\": \"Father\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/me",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "me"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 39] Upload Profile Picture (Avatar)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "image",
+                                    "type": "file",
+                                    "description": "JPEG or PNG image under 5MB"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/avatar",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "avatar"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 40] Get Saved Favorite Addresses",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users/saved-addresses",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "saved-addresses"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 41] Add New Saved Address",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.id) {",
+                                    "    pm.collectionVariables.set(\"addressId\", jsonData.data.id);",
+                                    "    console.log(\"Saved addressId: \" + jsonData.data.id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Gym & Fitness Hub\",\n    \"tag\": \"Other\",\n    \"address\": \"Gold Gym, E-3 Arera Colony, Bhopal\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/users/saved-addresses",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "saved-addresses"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 42] Delete Saved Address",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users/saved-addresses/{{addressId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "saved-addresses",
+                                "{{addressId}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 43] Initiate Wallet Top-Up",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.success && jsonData.data && jsonData.data.orderId) {",
+                                    "    pm.collectionVariables.set(\"razorpayOrderId\", jsonData.data.orderId);",
+                                    "    console.log(\"Saved razorpayOrderId: \" + jsonData.data.orderId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"amount\": 200,\n    \"gateway\": \"RAZORPAY\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallet/topup/initiate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallet",
+                                "topup",
+                                "initiate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 44] Verify Wallet Payment Signature & Credit Balance",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"orderId\": \"{{razorpayOrderId}}\",\n    \"paymentId\": \"pay_rzp_88412\",\n    \"signature\": \"sig_abc123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/wallet/topup/verify",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallet",
+                                "topup",
+                                "verify"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 45] Get Wallet Passbook & Transaction Statements",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/wallet/transactions?page=1&limit=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "wallet",
+                                "transactions"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "07. Module 7: Orders History & Cold-Start Recovery (APIs 46 - 47)",
+            "item": [
+                {
+                    "name": "[API 46] Active Booking Recovery on App Launch",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/users/active-bookings",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "users",
+                                "active-bookings"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "[API 47] Get Tabbed Orders & Rides History",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/orders/history?type=all&status=all&page=1&limit=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "orders",
+                                "history"
+                            ],
+                            "query": [
+                                {
+                                    "key": "type",
+                                    "value": "all"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "all"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "08. Module 8: Safety & Transit Insurance Claims (APIs 48 - 50)",
+            "description": "Etiop User Mobile App - Module 8: Safety, Emergency Trip Sharing & Rs 5,000 Transit Protection Insurance Claims (safety_insurance_screen.dart).",
+            "item": [
+                {
+                    "name": "API 48: Share Live Trip with Emergency Contacts",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"bookingId\": \"{{bookingId}}\",\n    \"contactPhones\": [\n        \"+91 98260 11223\",\n        \"+91 98260 44556\"\n    ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/safety/share-trip",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "safety",
+                                "share-trip"
+                            ]
+                        },
+                        "description": "Dispatches real-time trip GPS tracking link via SMS to emergency contacts."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API 49: File Rs 5,000 Transit Protection Insurance Claim",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var res = pm.response.json();",
+                                    "if (res.data && res.data.claimId) {",
+                                    "    pm.environment.set(\"claimId\", res.data.claimId);",
+                                    "    pm.collectionVariables.set(\"claimId\", res.data.claimId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"orderId\": \"{{bookingId}}\",\n    \"claimType\": \"Damage\",\n    \"claimedAmount\": 2500,\n    \"incidentDescription\": \"Electronic device package arrived with damaged outer seal and screen damage.\",\n    \"photoUrls\": [\n        \"https://cdn.etiop.in/claims/sample_proof_1.jpg\"\n    ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/insurance/claims",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "insurance",
+                                "claims"
+                            ]
+                        },
+                        "description": "Files up to Rs 5,000 transit protection claim with auto-assigned 24-hour SLA."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API 50: Check Transit Insurance Claim Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/insurance/claims/{{claimId}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "insurance",
+                                "claims",
+                                "{{claimId}}"
+                            ]
+                        },
+                        "description": "Retrieves claim review status, approved compensation amount, and wallet reimbursement mode."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "09. Module 9: Notifications & Support Helpdesk (APIs 51 - 55)",
+            "description": "Etiop User Mobile App - Module 9: In-App Push Promotions, Read State, Support FAQs, Ticket Dispatch & Evidence Upload (notifications_screen.dart & customer_support_screen.dart).",
+            "item": [
+                {
+                    "name": "API 51: Get User Notifications & Promotions",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var res = pm.response.json();",
+                                    "if (res.data && res.data.length > 0) {",
+                                    "    pm.environment.set(\"notifId\", res.data[0].id);",
+                                    "    pm.collectionVariables.set(\"notifId\", res.data[0].id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications"
+                            ]
+                        },
+                        "description": "Retrieves promo feeds, order telemetry updates, and security alerts."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API 52: Mark Notification as Read",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/notifications/{{notifId}}/read",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "notifications",
+                                "{{notifId}}",
+                                "read"
+                            ]
+                        },
+                        "description": "Marks targeted notification as read and updates timestamp."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API 53: Get Categorized Support FAQs",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/support/faqs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "support",
+                                "faqs"
+                            ]
+                        },
+                        "description": "Fetches categorized FAQs covering transit protection, courier arrival times, and cancellation rules."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API 54: Submit Customer Support Ticket",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var res = pm.response.json();",
+                                    "if (res.data && res.data.ticketId) {",
+                                    "    pm.environment.set(\"ticketId\", res.data.ticketId);",
+                                    "    pm.collectionVariables.set(\"ticketId\", res.data.ticketId);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"orderId\": \"{{parcelBookingId}}\",\n    \"category\": \"Delayed Delivery\",\n    \"description\": \"Courier arrived 25 minutes after dispatch.\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/support/tickets",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "support",
+                                "tickets"
+                            ]
+                        },
+                        "description": "Submits customer support grievance ticket with auto-generated TCK-XXXX code."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "API 55: Upload Support Evidence / Damage Photo",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "file",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/support/upload-evidence",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "support",
+                                "upload-evidence"
+                            ]
+                        },
+                        "description": "Uploads multipart/form-data incident evidence images (Max 10MB)."
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,220 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+            <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+            <style>
+                body { font-family: Calibri, sans-serif; }
+                table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+                th { background-color: #DC2626; color: #FFFFFF; font-weight: bold; border: 1px solid #991B1B; padding: 8px; text-align: left; }
+                td { border: 1px solid #E5E7EB; padding: 6px 8px; font-size: 11pt; }
+                .title-row { background-color: #991B1B; color: #FFFFFF; font-size: 16pt; font-weight: bold; text-align: center; }
+                .section-header { background-color: #FEE2E2; color: #991B1B; font-size: 13pt; font-weight: bold; }
+                .status-active { background-color: #DCFCE7; color: #166534; font-weight: bold; }
+                .status-inactive { background-color: #FEE2E2; color: #991B1B; font-weight: bold; }
+                .num { text-align: right; }
+            </style>
+        </head>
+        <body>
+            <!-- Title -->
+            <table>
+                <tr>
+                    <td colspan="7" class="title-row" style="padding: 15px;">ETIOP RAPIDO - COMPREHENSIVE SYSTEM & OPERATIONS REPORT</td>
+                </tr>
+                <tr>
+                    <td colspan="7" style="text-align: center; color: #4B5563; font-size: 11pt; padding: 6px;">
+                        Report Generation Date: <strong>04 December 2026, 05:47 AM</strong> | Environment: <strong>Laragon Localhost (PHP 8.4, MySQL repaid-dashboard)</strong>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Section 1: Executive KPI Summary -->
+            <table>
+                <tr>
+                    <td colspan="4" class="section-header">1. EXECUTIVE KPI & FLEET OVERVIEW</td>
+                </tr>
+                <tr>
+                    <th>Metric Indicator</th>
+                    <th>Value</th>
+                    <th>Operational Status</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td><strong>Total Registered Passengers</strong></td>
+                    <td class="num"><strong>2</strong></td>
+                    <td class="status-active">2 Active (0 Inactive)</td>
+                    <td>Riders onboarded in Addis Ababa</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Captains / Fleet Size</strong></td>
+                    <td class="num"><strong>1</strong></td>
+                    <td class="status-active">1 Active | 1 Documents Verified</td>
+                    <td>Bike, Auto, Car, City Taxi registered</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Trips Dispatched</strong></td>
+                    <td class="num"><strong>1</strong></td>
+                    <td>1 Completed | 0 In Progress</td>
+                    <td>Real-time routes logged</td>
+                </tr>
+                <tr>
+                    <td><strong>Completed Revenue Generated</strong></td>
+                    <td class="num" style="color: #DC2626; font-weight: bold;"><strong>120.00 ETB</strong></td>
+                    <td>Settled via Telebirr, CBE Birr & Cash</td>
+                    <td>Ethiopian Birr Gross Volume</td>
+                </tr>
+            </table>
+
+            <!-- Section 2: Features Audit -->
+            <table>
+                <tr>
+                    <td colspan="5" class="section-header">2. MODULE IMPLEMENTATION & STATUS AUDIT</td>
+                </tr>
+                <tr>
+                    <th>Module</th>
+                    <th>Implemented Functionalities</th>
+                    <th>Security / Rules</th>
+                    <th>Date Completed</th>
+                    <th>Test Status</th>
+                </tr>
+                <tr>
+                    <td><strong>Authentication</strong></td>
+                    <td>Admin Login, Remember Me, Inactive Account Lock, Secure Logout, Profile Updates, Password Change</td>
+                    <td>Bcrypt rounds 12, Current Password Verification, CSRF Protection</td>
+                    <td>10 Nov 2026</td>
+                    <td class="status-active">100% Passed (Unit/Feature)</td>
+                </tr>
+                <tr>
+                    <td><strong>User Module</strong></td>
+                    <td>Add User, Edit Profile, Delete User (Self-delete blocked), View Details, Status Toggle (Active/Inactive), Search & Role Filtering</td>
+                    <td>Email uniqueness, Role validation, Password Confirmation</td>
+                    <td>10 Nov 2026</td>
+                    <td class="status-active">100% Passed</td>
+                </tr>
+                <tr>
+                    <td><strong>Driver Module</strong></td>
+                    <td>Add Captain, Vehicle Specs (Bike/Auto/Car/Taxi), Plate #, License #, Document Upload (PDF/IMG), Rating, Verification Status Toggle</td>
+                    <td>Plate & License validation, File mime checks, Active toggle</td>
+                    <td>10 Nov 2026</td>
+                    <td class="status-active">100% Passed</td>
+                </tr>
+                <tr>
+                    <td><strong>Ride Bookings</strong></td>
+                    <td>Trip Dispatch, Passenger & Captain Assignment, Route Itinerary, Distance & Fare (ETB), Telebirr/CBE Birr/Cash, Status Updates</td>
+                    <td>Unique Trip Code (RAP-XXXXX), Status transition rules</td>
+                    <td>10 Nov 2026</td>
+                    <td class="status-active">100% Passed</td>
+                </tr>
+                <tr>
+                    <td><strong>Data Export Engine</strong></td>
+                    <td>One-click CSV/Excel Export for Users, Drivers, and Trip Records</td>
+                    <td>Streamed PHP response, RFC 4180 CSV Compliant</td>
+                    <td>10 Nov 2026</td>
+                    <td class="status-active">100% Passed</td>
+                </tr>
+                <tr>
+                    <td><strong>Notifications Hub</strong></td>
+                    <td>Live Notification Bell, Unread Alert Counter, Alert History, Push Broadcast Modal to Fleet & Users</td>
+                    <td>Bootstrap modal, Real-time badge indicators</td>
+                    <td>10 Nov 2026</td>
+                    <td class="status-active">100% Passed</td>
+                </tr>
+                <tr>
+                    <td><strong>UI / UX Theme</strong></td>
+                    <td>Red & White Branding, Full-width edge-to-edge layout, Responsive White Sidebar with Crimson Red Accents</td>
+                    <td>CSS variables, Mobile Collapsible Toggle, Clean Bootstrap 5.3</td>
+                    <td>10 Nov 2026</td>
+                    <td class="status-active">100% Passed</td>
+                </tr>
+            </table>
+
+            <!-- Section 3: Registered Users Directory -->
+            <table>
+                <tr>
+                    <td colspan="7" class="section-header">3. REGISTERED USERS DIRECTORY (CUSTOMERS & ADMINS)</td>
+                </tr>
+                <tr>
+                    <th>User ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Phone Number</th>
+                    <th>Role</th>
+                    <th>Account Status</th>
+                    <th>Registration Date</th>
+                </tr><tr>
+                <td class="num">#1</td>
+                <td><strong>Admin User</strong></td>
+                <td>admin@etioprapido.com</td>
+                <td>+251 91 123 4567</td>
+                <td>Admin</td>
+                <td class="status-active">Active</td>
+                <td>2026-12-04 05:47</td>
+            </tr><tr>
+                <td class="num">#2</td>
+                <td><strong>View Test Rider</strong></td>
+                <td>viewrider@example.com</td>
+                <td>+251 91 111 2233</td>
+                <td>User</td>
+                <td class="status-active">Active</td>
+                <td>2026-12-04 05:47</td>
+            </tr></table>
+
+            <!-- Section 4: Drivers Registry -->
+            <table>
+                <tr>
+                    <td colspan="10" class="section-header">4. DRIVERS & FLEET REGISTRY (CAPTAINS)</td>
+                </tr>
+                <tr>
+                    <th>Driver ID</th>
+                    <th>Captain Name</th>
+                    <th>Phone</th>
+                    <th>Vehicle Type</th>
+                    <th>Vehicle Model</th>
+                    <th>Plate Number</th>
+                    <th>License Number</th>
+                    <th>Rating</th>
+                    <th>Fleet Status</th>
+                    <th>Document Verification</th>
+                </tr><tr>
+                <td class="num">#1</td>
+                <td><strong>View Test Captain</strong></td>
+                <td>+251 92 333 4455</td>
+                <td>Bike</td>
+                <td>Standard</td>
+                <td><strong>ET-AA-2-12345</strong></td>
+                <td>DL-12345</td>
+                <td class="num">5.00 / 5.0</td>
+                <td class="status-active">Active</td>
+                <td class="status-active">Verified</td>
+            </tr></table>
+
+            <!-- Section 5: Ride Bookings -->
+            <table>
+                <tr>
+                    <td colspan="11" class="section-header">5. RIDE BOOKINGS & TRIP SETTLEMENTS (ADDIS ABABA)</td>
+                </tr>
+                <tr>
+                    <th>Trip Code</th>
+                    <th>Passenger</th>
+                    <th>Captain</th>
+                    <th>Vehicle</th>
+                    <th>Pickup Address</th>
+                    <th>Dropoff Address</th>
+                    <th>Distance</th>
+                    <th>Fare (ETB)</th>
+                    <th>Trip Status</th>
+                    <th>Payment Gateway</th>
+                    <th>Payment Status</th>
+                </tr><tr>
+                <td><strong>RAP-VIEW99</strong></td>
+                <td>View Test Rider</td>
+                <td>View Test Captain</td>
+                <td>Bike</td>
+                <td>Bole Medhanealem</td>
+                <td>Kazanchis</td>
+                <td class="num">4.5 km</td>
+                <td class="num"><strong>120.00 ETB</strong></td>
+                <td class="status-active">Completed</td>
+                <td>Telebirr</td>
+                <td>Paid</td>
+            </tr></table>
+        </body>
+        </html>

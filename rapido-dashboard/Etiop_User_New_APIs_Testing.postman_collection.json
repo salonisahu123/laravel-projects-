@@ -1,0 +1,557 @@
+{
+    "info": {
+        "name": "Etiop User Mobile - Yesterday New APIs Testing Suite",
+        "description": "Complete step-by-step Postman collection for all new Etiop User Mobile APIs created on 20-Nov-2026.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://127.0.0.1:8000/api/v1",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "sessionId",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "notifId",
+            "value": "notif_01",
+            "type": "string"
+        },
+        {
+            "key": "contactId",
+            "value": "emg_1",
+            "type": "string"
+        },
+        {
+            "key": "bookingId",
+            "value": "ETR-INST-8821",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "00. Remote Config & Force Update (Public)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/app/config",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "app",
+                        "config"
+                    ]
+                },
+                "description": "Public API called at app launch / splash screen."
+            }
+        },
+        {
+            "name": "01. Auth - Send Mobile OTP",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.success && jsonData.data) {",
+                            "    pm.collectionVariables.set(\"sessionId\", jsonData.data.sessionId);",
+                            "    console.log(\"Saved sessionId:\", jsonData.data.sessionId);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"phoneNumber\": \"9876543210\",\n    \"countryCode\": \"+91\",\n    \"appSignature\": \"ETIOP_SMS_HASH_STRING\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/auth/send-otp",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "send-otp"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "02. Auth - Verify OTP & Get Token",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.success && jsonData.data && jsonData.data.accessToken) {",
+                            "    pm.collectionVariables.set(\"token\", jsonData.data.accessToken);",
+                            "    console.log(\"Saved Token:\", jsonData.data.accessToken);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"phoneNumber\": \"9876543210\",\n    \"otp\": \"4829\",\n    \"sessionId\": \"{{sessionId}}\",\n    \"fcmToken\": \"fcm_device_test_123\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/auth/verify-otp",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "verify-otp"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "03. [API 1] Device FCM Token Sync",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"fcmToken\": \"eX_91abCd_firebase_live_token_sample\",\n    \"deviceType\": \"android\",\n    \"deviceModel\": \"Pixel 7 \\/ Samsung SM-G998B\",\n    \"appVersion\": \"2.4.0\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/users/fcm-token",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "users",
+                        "fcm-token"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "04. [API 2] Notification Unread Count Badge",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/notifications/unread-count",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "notifications",
+                        "unread-count"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "05. [API 3] Mark All Notifications as Read",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/notifications/read-all",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "notifications",
+                        "read-all"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "06. [API 4] Delete Single Notification",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/notifications/{{notifId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "notifications",
+                        "{{notifId}}"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "07. [API 5] Clear All Notifications",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/notifications",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "notifications"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "08. [API 6] Ride Cancellation Reasons List",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/rides/cancellation-reasons",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "rides",
+                        "cancellation-reasons"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "09. [API 7] Cancel Active Ride",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"reasonId\": \"driver_delayed\",\n    \"reason\": \"Captain is not moving towards pickup\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/rides/{{bookingId}}/cancel",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "rides",
+                        "{{bookingId}}",
+                        "cancel"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "10. [API 8] Tip Captain Post-Trip",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"tipAmount\": 30,\n    \"paymentMethod\": \"wallet\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/rides/{{bookingId}}/tip",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "rides",
+                        "{{bookingId}}",
+                        "tip"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "11. [API 9a] Get Emergency Contacts List",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/users/emergency-contacts",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "users",
+                        "emergency-contacts"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "12. [API 9b] Add Emergency Contact",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.success && jsonData.data && jsonData.data.id) {",
+                            "    pm.collectionVariables.set(\"contactId\", jsonData.data.id);",
+                            "    console.log(\"Saved contactId:\", jsonData.data.id);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Rohan Sharma\",\n    \"phone\": \"+919876500000\",\n    \"relationship\": \"Brother\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/users/emergency-contacts",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "users",
+                        "emergency-contacts"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "13. [API 9c] Delete Emergency Contact",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/users/emergency-contacts/{{contactId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "users",
+                        "emergency-contacts",
+                        "{{contactId}}"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "14. [API 10a] Location-Based Ride Available Fleet",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"pickupLat\": 23.2599,\n    \"pickupLng\": 77.4126,\n    \"dropLat\": 23.2332,\n    \"dropLng\": 77.4343\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/rides/available-fleet",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "rides",
+                        "available-fleet"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "15. [API 10b] Location-Based Parcel Available Fleet",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"pickupLat\": 23.2332,\n    \"pickupLng\": 77.4343,\n    \"dropLat\": 23.2156,\n    \"dropLng\": 77.4412\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/parcels/available-fleet",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "parcels",
+                        "available-fleet"
+                    ]
+                }
+            }
+        }
+    ]
+}

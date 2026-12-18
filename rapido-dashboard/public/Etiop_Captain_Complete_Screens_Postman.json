@@ -1,0 +1,1689 @@
+{
+  "info": {
+    "name": "Etiop Captain Mobile App (All Screens 01 to 29)",
+    "description": "Complete Postman Collection for Etiop Captain / Driver Mobile Application matching the 50 Endpoints Specification PDF.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sampleBookingId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "00. System Health Check",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Part A - Authentication & Onboarding (Screens 01-04)",
+      "item": [
+        {
+          "name": "Screen 01 - Send OTP",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"phoneNumber\": \"+919876543210\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/send-otp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "send-otp"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 02 - Verify OTP & Get JWT Token (Auto-Sets Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.success && jsonData.data && jsonData.data.accessToken) {",
+                  "    pm.collectionVariables.set('token', jsonData.data.accessToken);",
+                  "    console.log('✅ JWT Token automatically saved to {{token}}');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"phoneNumber\": \"+919876543210\",\n    \"otp\": \"7194\",\n    \"fcmToken\": \"sample_fcm_token_device_abc\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/verify-otp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "verify-otp"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 02 - Resend OTP",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"phoneNumber\": \"+919876543210\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/send-otp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "send-otp"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 03 - Forgot Password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"captain@etioprapido.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/forgot-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "forgot-password"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 04 - Register New Captain",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Rohit Verma\",\n    \"phone\": \"+919876543211\",\n    \"city\": \"Bhopal\",\n    \"vehicleType\": \"Bike\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "register"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part B - KYC & Document Verification (Screens 05-06)",
+      "item": [
+        {
+          "name": "Screen 05 - Upload KYC Documents (Multipart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "aadhar_card",
+                  "type": "text",
+                  "value": "aadhar_card_doc.jpg"
+                },
+                {
+                  "key": "driving_license",
+                  "type": "text",
+                  "value": "driving_license.jpg"
+                },
+                {
+                  "key": "vehicle_rc",
+                  "type": "text",
+                  "value": "vehicle_rc.jpg"
+                },
+                {
+                  "key": "driver_selfie",
+                  "type": "text",
+                  "value": "selfie.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/kyc/upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "kyc",
+                "upload"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 06 - Check KYC Approval Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/kyc/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "kyc",
+                "status"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part C - Profile (Screens 07-08)",
+      "item": [
+        {
+          "name": "Screen 07 - Get Captain Profile (GET)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 07 - Get Captain Profile (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 08 - Edit Profile Changes",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Rohit Verma\",\n    \"email\": \"rohit@etiop.in\",\n    \"emergencyContact\": \"+919876599999\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "profile"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part D - Dashboard & Duty (Screens 09, 24, 25)",
+      "item": [
+        {
+          "name": "Screen 09 - Duty Toggle (Go Online/Offline)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"isOnline\": true,\n    \"activeVehicleId\": \"veh_bike_1\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/duty/toggle",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "duty",
+                "toggle"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 09 - Duty Summary (Today's Earnings)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/duty/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "duty",
+                "summary"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 09 - Live GPS Telemetry Dispatch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"latitude\": 28.712,\n    \"longitude\": 77.1137,\n    \"bearing\": 182.5,\n    \"speedKmph\": 28.4\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/duty/telemetry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "duty",
+                "telemetry"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 24 - Hotzones & Radar Surge Pricing",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/hotzones/surge-zones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "hotzones",
+                "surge-zones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 25 - Notifications List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "notifications"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 25 - Mark All Notifications Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/notifications/mark-read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "notifications",
+                "mark-read"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part E - Rides, Trips & Parcels (Screens 10-15)",
+      "item": [
+        {
+          "name": "Screen 10 - Accept Ride (within 15s)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/accept",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "accept"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 10 - Reject Ride",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"reason\": \"distance_too_far\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/reject",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "reject"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Restore Active Trip",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "active"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Status 1 (Arrived at Pickup)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"Arrived\",\n    \"driverLat\": 28.712,\n    \"driverLng\": 77.1137\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Status 2 (Start Trip with OTP)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"In Progress\",\n    \"startOtp\": \"7194\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Status 3 (Reached Destination)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"Reached Destination\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Collect Cash Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cashCollected\": 185,\n    \"isFullAmountReceived\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/collect-cash",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "collect-cash"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Digital Itemized Invoice",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/invoice",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "invoice"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Rate Rider",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"rating\": 5,\n    \"feedbackTags\": [\n        \"Punctual\",\n        \"Polite\",\n        \"Clean Ride\"\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/rate-rider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "rate-rider"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Cancel Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"reason\": \"rider_no_show\",\n    \"waitingTimeMins\": 7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "cancel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Get In-Ride Chat Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "chat"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Send In-Ride Chat Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"I have reached outside the gate.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}",
+                "chat"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 11 - Emergency SOS Trigger",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"latitude\": 28.712,\n    \"longitude\": 77.1137,\n    \"tripId\": \"{{sampleBookingId}}\",\n    \"alertType\": \"police_112\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/safety/sos-trigger",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "safety",
+                "sos-trigger"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 12 - Delivery / Pre-Trip Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/{{sampleBookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "{{sampleBookingId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 13 - My Deliveries (Active Tab)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/my-deliveries?tab=active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "my-deliveries"
+              ],
+              "query": [
+                {
+                  "key": "tab",
+                  "value": "active"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 13 - Scheduled Rides Queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/scheduled",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "scheduled"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 13 - My Deliveries (Completed Tab)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/my-deliveries?tab=completed",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "my-deliveries"
+              ],
+              "query": [
+                {
+                  "key": "tab",
+                  "value": "completed"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 13 - My Deliveries (Cancelled Tab)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/my-deliveries?tab=cancelled",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "my-deliveries"
+              ],
+              "query": [
+                {
+                  "key": "tab",
+                  "value": "cancelled"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 14 - Ride History (All / Category Filter)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/trips/history?filter=all&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "trips",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "all"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 15 - Book Courier / Parcel Consignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"senderName\": \"Abebe Bikila\",\n    \"senderPhone\": \"+251911223344\",\n    \"receiverName\": \"Derartu Tulu\",\n    \"receiverPhone\": \"+251922334455\",\n    \"packageCategory\": \"Documents\",\n    \"weightKg\": 1.5,\n    \"pickupAddress\": \"Bole Medhanealem Mall\",\n    \"dropoffAddress\": \"Mexico Square\",\n    \"priceQuote\": 180\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/parcels/create-order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "parcels",
+                "create-order"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part F - Vehicle Management (Screens 16-17)",
+      "item": [
+        {
+          "name": "Screen 16 - Get All Driver Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/vehicles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "vehicles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 16 - Add New Vehicle (Max 2 Rule)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"vehicleType\": \"Bike\",\n    \"makeModel\": \"Honda Activa 6G\",\n    \"plateNumber\": \"ET-AA-2-99881\",\n    \"color\": \"Black\",\n    \"year\": 2024\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/vehicles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "vehicles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 17 - Set Active Vehicle",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/vehicles/1/set-active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "vehicles",
+                "1",
+                "set-active"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part G - Wallet & Payouts (Screens 18-21)",
+      "item": [
+        {
+          "name": "Screen 18 - Wallet Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/wallet/balance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "wallet",
+                "balance"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 19 - Earnings Analytics Chart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/wallet/earnings-chart?range=weekly",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "wallet",
+                "earnings-chart"
+              ],
+              "query": [
+                {
+                  "key": "range",
+                  "value": "weekly"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 20 - Request Cashout / Payout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\": 500,\n    \"bankAccountId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/wallet/cashout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "wallet",
+                "cashout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 21 - Get Bank Accounts List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/wallet/bank-accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "wallet",
+                "bank-accounts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 21 - Add Bank Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"bankName\": \"Commercial Bank of Ethiopia\",\n    \"accountNumber\": \"1000123456789\",\n    \"accountHolderName\": \"Rohit Verma\",\n    \"ifscOrBranch\": \"Bole Branch\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/wallet/bank-accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "wallet",
+                "bank-accounts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 21 - Wallet Statement Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/wallet/statement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "wallet",
+                "statement"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part H - Incentives & Ratings (Screens 22-23)",
+      "item": [
+        {
+          "name": "Screen 22 - Daily Incentive Targets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/incentives/daily-targets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "incentives",
+                "daily-targets"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 22 - Claim Tier Reward",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"tierId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/incentives/claim-tier",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "incentives",
+                "claim-tier"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 23 - Performance Ratings & Badges",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/incentives/ratings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "incentives",
+                "ratings"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part I - Support, Ledger & Session (Screens 26-29)",
+      "item": [
+        {
+          "name": "Screen 26 - Support Helpdesk FAQs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/support/faqs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "support",
+                "faqs"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 26 - Create Support Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"category\": \"Payment Issue\",\n    \"subject\": \"Incentive bonus not credited\",\n    \"description\": \"Completed 15 trips today but tier 2 reward is pending.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/support/ticket",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "support",
+                "ticket"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 27 - List Support Tickets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/support/tickets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "support",
+                "tickets"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 28 - Refresh JWT Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/refresh-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "refresh-token"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 28 - Update FCM Push Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fcmToken\": \"updated_fcm_token_xyz\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/fcm-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "fcm-token"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 28 - Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "auth",
+                "logout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 29 - Expense Ledger (Get Entries)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/driver/tools/ledger",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "tools",
+                "ledger"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screen 29 - Expense Ledger (Add Entry)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"category\": \"Fuel\",\n    \"amount\": 350,\n    \"notes\": \"Petrol fill up for morning shift\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/driver/tools/ledger/entry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "driver",
+                "tools",
+                "ledger",
+                "entry"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

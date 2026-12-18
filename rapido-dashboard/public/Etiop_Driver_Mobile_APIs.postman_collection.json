@@ -1,0 +1,903 @@
+{
+    "info": {
+        "name": "Etiop Captain / Driver 26 Backend APIs - Master Collection",
+        "description": "Complete, ready-to-test Postman collection for all 26 Driver Backend APIs across 6 modules:\n1. Authentication & Onboarding\n2. Dashboard & Duty Management\n3. Rides & Trips (Dispatch)\n4. Wallet & Payments (Earnings)\n5. Vehicle & Profile Management\n6. Parcel Deliveries (Courier Module)\n+ Bonus: Customer Ride Booking & Matching System",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://127.0.0.1:8000/api/v1",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "tripId",
+            "value": "1",
+            "type": "string"
+        },
+        {
+            "key": "parcelId",
+            "value": "PAR-TEST-01",
+            "type": "string"
+        },
+        {
+            "key": "phone",
+            "value": "+919810482918",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Authentication & Onboarding (Auth Module)",
+            "item": [
+                {
+                    "name": "1.1 Send Mobile OTP",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phoneNumber\": \"{{phone}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/auth/send-otp",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "auth",
+                                "send-otp"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1.2 Verify OTP (Auto-saves Token)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.accessToken) {",
+                                    "    pm.collectionVariables.set(\"token\", jsonData.data.accessToken);",
+                                    "    pm.environment.set(\"token\", jsonData.data.accessToken);",
+                                    "    console.log(\"Token automatically saved:\", jsonData.data.accessToken);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"phoneNumber\": \"{{phone}}\",\n    \"otp\": \"719482\",\n    \"fcmToken\": \"fcm_device_token_driver_app\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/auth/verify-otp",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "auth",
+                                "verify-otp"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1.3 Register New Captain",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Akash Yadav\",\n    \"phone\": \"+919810482919\",\n    \"city\": \"Bhopal\",\n    \"email\": \"akash.driver@etiop.in\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/auth/register",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "auth",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1.4 Upload KYC Documents (Multipart)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "aadhar_card",
+                                    "type": "file",
+                                    "description": "Aadhar card front/back (optional in local test)"
+                                },
+                                {
+                                    "key": "driving_license",
+                                    "type": "file",
+                                    "description": "Driver License photo"
+                                },
+                                {
+                                    "key": "vehicle_rc",
+                                    "type": "file",
+                                    "description": "Vehicle RC document"
+                                },
+                                {
+                                    "key": "driver_selfie",
+                                    "type": "file",
+                                    "description": "Driver Selfie photo"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/kyc/upload",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "kyc",
+                                "upload"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1.5 Get KYC Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/kyc/status",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "kyc",
+                                "status"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Dashboard & Duty Management (Duty Module)",
+            "item": [
+                {
+                    "name": "2.1 Toggle Driver Online/Offline Duty",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"isOnline\": true,\n    \"activeVehicleId\": \"1\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/duty/toggle",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "duty",
+                                "toggle"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2.2 Get Today's Duty & Earnings Summary",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/duty/summary",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "duty",
+                                "summary"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2.3 Ingest Live GPS Telemetry",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"latitude\": 23.2332,\n    \"longitude\": 77.4343,\n    \"bearing\": 182.5,\n    \"speedKmph\": 28.4\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/duty/telemetry",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "duty",
+                                "telemetry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2.4 Get Radar Surge Pricing Zones",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/hotzones/surge-zones",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "hotzones",
+                                "surge-zones"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. Rides & Trips (Trip Module - Dispatch)",
+            "item": [
+                {
+                    "name": "3.1 Get Active Ongoing Trip",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/trips/active",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "trips",
+                                "active"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3.2 Accept Ride Request",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/trips/{{tripId}}/accept",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "trips",
+                                "{{tripId}}",
+                                "accept"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3.3 Reject Ride Request",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"Pickup location is too far away.\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/trips/{{tripId}}/reject",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "trips",
+                                "{{tripId}}",
+                                "reject"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3.4 Update Trip Status (Start with OTP / Arrived / Reached)",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": \"In Progress\",\n    \"startOtp\": \"7194\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/trips/{{tripId}}/status",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "trips",
+                                "{{tripId}}",
+                                "status"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3.5 Confirm Cash Collection",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"cashCollected\": 180,\n    \"isFullAmountReceived\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/trips/{{tripId}}/collect-cash",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "trips",
+                                "{{tripId}}",
+                                "collect-cash"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3.6 Cancel Trip Mid-Way",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"Passenger requested cancellation \\/ emergency\",\n    \"waitingTimeMins\": 5\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/trips/{{tripId}}/cancel",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "trips",
+                                "{{tripId}}",
+                                "cancel"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. Wallet & Payments (Earnings Module)",
+            "item": [
+                {
+                    "name": "4.1 Get Wallet Balance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/wallet/balance",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "wallet",
+                                "balance"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "4.2 Get Wallet Passbook Transactions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/wallet/transactions?page=1&limit=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "wallet",
+                                "transactions"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "4.3 Get Linked Bank Accounts",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/wallet/bank-accounts",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "wallet",
+                                "bank-accounts"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "4.4 Link New Bank Account",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"bank_name\": \"State Bank of India\",\n    \"account_number\": \"100293847561\",\n    \"ifsc_code\": \"SBIN0001234\",\n    \"account_holder_name\": \"Akash Yadav\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/wallet/bank-accounts",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "wallet",
+                                "bank-accounts"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "4.5 Request Instant Bank Cashout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "csh_postman_test_1001"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"amount\": 500\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/wallet/cashout",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "wallet",
+                                "cashout"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "5. Vehicle & Profile Management",
+            "item": [
+                {
+                    "name": "5.1 Get Driver Profile Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/profile",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "profile"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "5.2 Get Registered Vehicles (Max 2 Rule)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/vehicles",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "vehicles"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "6. Parcel Deliveries (Courier Module)",
+            "item": [
+                {
+                    "name": "6.1 Upload Proof of Delivery (POD) Photo",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"pod_photo_url\": \"https:\\/\\/cdn.etiop.in\\/pod\\/PAR-SAMPLE.jpg\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/parcels/{{parcelId}}/upload-pod",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "parcels",
+                                "{{parcelId}}",
+                                "upload-pod"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "6.2 Verify Parcel Pickup with OTP",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"otp\": \"4491\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/parcels/{{parcelId}}/verify-pickup",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "parcels",
+                                "{{parcelId}}",
+                                "verify-pickup"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "6.3 Verify Parcel Delivery with OTP",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"otp\": \"8821\",\n    \"recipientSignature\": \"Akash \\/ Recipient Signed\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/driver/parcels/{{parcelId}}/verify-delivery",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "driver",
+                                "parcels",
+                                "{{parcelId}}",
+                                "verify-delivery"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "7. User Matching & FSM Compatibility Endpoints",
+            "item": [
+                {
+                    "name": "7.1 Estimate Fare & Matrix",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"pickup\": {\n        \"lat\": 23.2185,\n        \"lng\": 77.4328\n    },\n    \"dropoff\": {\n        \"lat\": 23.2325,\n        \"lng\": 77.4352\n    }\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/user/trips/estimate-fare",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "user",
+                                "trips",
+                                "estimate-fare"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "7.2 Create Passenger Ride Booking",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.data && jsonData.data.trip_id) {",
+                                    "    pm.collectionVariables.set(\"tripId\", jsonData.data.trip_id);",
+                                    "    pm.environment.set(\"tripId\", jsonData.data.trip_id);",
+                                    "    console.log(\"Trip ID set to:\", jsonData.data.trip_id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"service_type\": \"AUTO\",\n    \"pickup\": {\n        \"address\": \"Arera Colony\",\n        \"lat\": 23.2185,\n        \"lng\": 77.4328\n    },\n    \"dropoff\": {\n        \"address\": \"MP Nagar Zone 1\",\n        \"lat\": 23.2325,\n        \"lng\": 77.4352\n    },\n    \"payment_method\": \"CASH\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/user/trips/book",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "user",
+                                "trips",
+                                "book"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "7.3 Live Tracking & Start OTP",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/user/trips/{{tripId}}/live-tracking",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "user",
+                                "trips",
+                                "{{tripId}}",
+                                "live-tracking"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

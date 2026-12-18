@@ -1,0 +1,231 @@
+{
+    "info": {
+        "name": "Etiop - Ride Booking Testing Collection",
+        "description": "Dedicated Postman collection for testing Ride Booking end-to-end:\n1. Send User OTP\n2. Verify OTP (Auto-saves JWT Token)\n3. Fare Estimate (Bike, Auto, Sedan, Cargo)\n4. Book Ride (Dispatches Trip & Returns Start OTP)\n5. Live Tracking & OTP verification\n6. Cancel Ride",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://127.0.0.1:8000/api/v1",
+            "type": "string"
+        },
+        {
+            "key": "userPhone",
+            "value": "+919876543210",
+            "type": "string"
+        },
+        {
+            "key": "userToken",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "tripId",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Step 1: Send Customer Mobile OTP",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"phoneNumber\": \"{{userPhone}}\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/auth/send-otp",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "send-otp"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Step 2: Verify OTP (Auto-saves User Token)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.data && jsonData.data.accessToken) {",
+                            "    pm.collectionVariables.set(\"userToken\", jsonData.data.accessToken);",
+                            "    console.log(\"Customer Token automatically set:\", jsonData.data.accessToken);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"phoneNumber\": \"{{userPhone}}\",\n    \"otp\": \"719482\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/auth/verify-otp",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "verify-otp"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Step 3: Estimate Fare & Vehicle Matrix",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{userToken}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"pickup\": {\n        \"lat\": 23.2185,\n        \"lng\": 77.4328\n    },\n    \"dropoff\": {\n        \"lat\": 23.2325,\n        \"lng\": 77.4352\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/user/trips/estimate-fare",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "user",
+                        "trips",
+                        "estimate-fare"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Step 4: Book Ride (Instant Matching Dispatch) \ud83d\ude80",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.trip_id) {",
+                            "    pm.collectionVariables.set(\"tripId\", jsonData.trip_id);",
+                            "    console.log(\"Booked Trip ID automatically saved:\", jsonData.trip_id);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{userToken}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"service_type\": \"AUTO\",\n    \"pickup\": {\n        \"address\": \"Arera Colony, Bhopal\",\n        \"lat\": 23.2185,\n        \"lng\": 77.4328\n    },\n    \"dropoff\": {\n        \"address\": \"MP Nagar Zone 1, Bhopal\",\n        \"lat\": 23.2325,\n        \"lng\": 77.4352\n    },\n    \"payment_method\": \"CASH\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/user/trips/book",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "user",
+                        "trips",
+                        "book"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Step 5: Live Tracking & Start Ride OTP",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{userToken}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/user/trips/{{tripId}}/live-tracking",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "user",
+                        "trips",
+                        "{{tripId}}",
+                        "live-tracking"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Step 6: Cancel Ride (Optional)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{userToken}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"reason\": \"DRIVER_NOT_MOVING\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/user/trips/{{tripId}}/cancel",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "user",
+                        "trips",
+                        "{{tripId}}",
+                        "cancel"
+                    ]
+                }
+            }
+        }
+    ]
+}

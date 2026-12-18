@@ -1,0 +1,20 @@
+========================================================================
+"ETIOP RAPIDO - COMPREHENSIVE PROJECT REPORT"
+"Generated Date","04 December 2026, 05:47:35"
+"Project Name","Etiop Rapido Operations Dashboard"
+"Tech Stack","Laravel 12/13, PHP 8.4, MySQL (repaid-dashboard), Bootstrap 5.3"
+"Brand Theme","Red (#DC2626) & White"
+========================================================================
+
+"--- SECTION 1: USERS DIRECTORY ---"
+"User ID",Name,Email,Phone,Role,Status,"Registered Date"
+1,"Admin User",admin@etioprapido.com,"+251 91 123 4567",admin,active,"2026-12-04 05:47:35"
+2,"View Test Rider",viewrider@example.com,"+251 91 111 2233",user,active,"2026-12-04 05:47:35"
+
+"--- SECTION 2: DRIVERS & FLEET REGISTRY ---"
+"Driver ID",Name,Phone,Email,"Vehicle Type","Vehicle Model","Plate #","License #",Rating,Status,Verification,"Registered Date"
+1,"View Test Captain","+251 92 333 4455",viewcaptain@example.com,Bike,,ET-AA-2-12345,DL-12345,5.00,active,verified,"2026-12-04 05:47:35"
+
+"--- SECTION 3: RIDE BOOKINGS & TRIP SETTLEMENTS ---"
+"Trip Code",Passenger,Captain,Vehicle,Pickup,Dropoff,"Distance KM","Fare ETB",Status,"Payment Method","Payment Status","Trip Date"
+RAP-VIEW99,"View Test Rider","View Test Captain",Bike,"Bole Medhanealem",Kazanchis,4.50,120.00,completed,Telebirr,paid,"2026-12-04 05:47:35"
