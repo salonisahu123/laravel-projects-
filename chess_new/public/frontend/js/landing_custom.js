@@ -1,0 +1,1 @@
+$(".owl-testi").owlCarousel({loop:!0,margin:10,nav:!0,dots:!0,items:1}),$(".owl-prider").owlCarousel({loop:!0,nav:!0,responsive:{0:{items:1},576:{items:2,margin:10},1099:{items:2,margin:62}}});
