@@ -1,0 +1,334 @@
+/* Runtime HRMS - Time Rules Register Styling */
+
+.time-rules-page {
+    width: 100%;
+    padding: 8px 0 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+}
+
+/* STRICT GUARD: Prevent Laravel's unconstrained SVG arrows from blowing up */
+.time-rules-page svg,
+.pagination svg,
+.pagination-footer svg,
+nav[role="navigation"] svg {
+    width: 14px !important;
+    height: 14px !important;
+    max-width: 14px !important;
+    max-height: 14px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+.breadcrumb-text {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.page-head {
+    margin-bottom: 16px;
+}
+
+.page-title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.page-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* FILTER CARD */
+.filter-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.filter-box label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.filter-box select {
+    width: 100%;
+    height: 38px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #1e293b;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s ease-in-out;
+}
+
+.filter-box select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.report-action-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Month Navigation */
+.month-nav-group {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    height: 38px;
+}
+
+.month-nav-btn {
+    width: 34px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.month-nav-btn:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.month-display {
+    height: 38px;
+    min-width: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    padding: 0 8px;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+}
+
+.employee-select-wrap {
+    min-width: 240px;
+    flex: 1;
+    max-width: 320px;
+}
+
+.btn-group-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background-color: #4a5568;
+    color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+    background-color: #2d3748;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(45, 55, 72, 0.25);
+}
+
+/* REPORT TABLE CARD */
+.report-table-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    width: 100%;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.report-table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    border-bottom: 2px solid #e2e8f0;
+    border-right: 1px solid #f1f5f9;
+    white-space: nowrap;
+}
+
+.report-table thead th:last-child {
+    border-right: none;
+}
+
+.report-table tbody td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* Employee Header Row */
+.emp-header-row td {
+    background-color: #ffffff;
+    padding: 14px 16px 8px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.emp-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.no-hits-row td {
+    padding: 6px 16px 16px !important;
+    color: #64748b;
+    font-size: 13px;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.hit-row:hover td {
+    background-color: #fafbfc;
+}
+
+.date-cell {
+    font-weight: 500;
+    color: #1e293b;
+    white-space: nowrap;
+}
+
+.shift-time {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.shift-name {
+    font-size: 11px;
+    color: #d97706; /* amber / orange */
+    margin-top: 1px;
+    font-weight: 500;
+}
+
+.actual-cell {
+    color: #0f172a;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rule-cell {
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.hit-num-cell {
+    color: #64748b;
+}
+
+.desc-cell {
+    color: #334155;
+    font-size: 13px;
+}
+
+/* PAGINATION FOOTER */
+.pagination-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-info {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.pagination-links-wrap .pagination {
+    margin: 0;
+    display: flex;
+    gap: 4px;
+}
+
+.pagination-links-wrap .page-item .page-link {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: #475569;
+    border-color: #e2e8f0;
+}
+
+.pagination-links-wrap .page-item.active .page-link {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+@media (max-width: 992px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+    .report-action-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .employee-select-wrap {
+        max-width: 100%;
+        width: 100%;
+    }
+    .btn-group-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

@@ -1,0 +1,314 @@
+================================================================================
+SOMYA HRMS / PINGHR — COMPLETE BUSINESS SALARY & PAYROLL FLOW MANUAL
+संपूर्ण बिज़नेस सैलरी एवं पेरोल सेटअप, डेटा कैप्चर, प्रोसेसिंग, रिपोर्ट्स और एंड-टू-एंड टेस्टिंग गाइड
+================================================================================
+
+दस्तावेज़ का उद्देश्य (DOCUMENT PURPOSE):
+यह गाइड किसी भी नए या मौजूदा बिज़नेस के लिए सैलरी और पेरोल (Payroll) के संपूर्ण चक्र को बुनियादी 
+स्तर (Basic to Advanced) से समझाने के लिए तैयार की गई है। 
+यदि यह दस्तावेज़ किसी नए HR एडमिन, बिज़नेस ओनर, सॉफ्टवेयर डेवलपर या QA टेस्टर को दिया जाए, तो वे बिना 
+किसी बाहरी सहायता के:
+1. पूरे बिज़नेस का सैलरी और अटेंडेंस सेटअप कर सकेंगे।
+2. दैनिक और मासिक डेटा कैप्चर व वैरिफाई कर सकेंगे।
+3. सैलरी का सटीक फॉर्मूला समझकर पेरोल प्रोसेस कर सकेंगे।
+4. सभी आवश्यक रिपोर्ट्स (सैलरी रजिस्टर, पे-स्लिप, बैंक लेटर, PF/ESI/PT) डाउनलोड कर सकेंगे।
+5. दिए गए 29 टेस्ट केसेस के आधार पर सिस्टम की पूरी टेस्टिंग कर सकेंगे।
+
+
+--------------------------------------------------------------------------------
+सम्पूर्ण पेरोल फ्लो का 5-चरणीय चक्र (5-PHASE LIFECYCLE)
+--------------------------------------------------------------------------------
+चरण 1: फाउंडेशन व मास्टर सेटअप (Business Units, Locations, Depts, Shifts, Policies)
+   |
+   V
+चरण 2: कर्मचारी ऑनबोर्डिंग व सैलरी असाइनमेंट (Profile, Biometric Mapping, Bank, CTC)
+   |
+   V
+चरण 3: दैनिक व मासिक डेटा कैप्चर (Punches, Leaves, Variables, Deductions, Loans, TDS)
+   |
+   V
+चरण 4: सैलरी कैलकुलेशन इंजन (Payable Days, Pro-Rata Earnings, Statutory & Net Pay)
+   |
+   V
+चरण 5: रिपोर्ट्स व डिस्बर्समेंट (Salary Summary, Register, Payslips, Bank Transfer Letter)
+
+
+--------------------------------------------------------------------------------
+चरण 1: बिज़नेस मास्टर व फाउंडेशन सेटअप (ORGANIZATION MASTER SETUP)
+--------------------------------------------------------------------------------
+सैलरी बनाने से पहले सॉफ्टवेयर में कंपनी की बुनियादी संरचना दर्ज होना अनिवार्य है:
+
+1.1 सक्रिय बिजनेस चुनें (Switch Active Business)
+- नेविगेशन: टॉप हेडर पर बिज़नेस स्विच ड्रॉपडाउन।
+- विवरण: HRMS मल्टी-कंपनी सपोर्ट करता है। सुनिश्चित करें कि आप उसी कंपनी में हैं जिसका पेरोल 
+  सेट करना है। सिस्टम सत्र (Session) में active_business_id ट्रैक करता है।
+
+1.2 बिज़नेस यूनिट्स (Business Units)
+- नेविगेशन: Sidebar ➔ Setup ➔ Master Setup ➔ Business Units (/business-units)
+- कार्य: कंपनी के लीगल एंटिटी या प्रमुख डिवीज़न जोड़ें (उदा. Automobile Sales, Workshop Services)।
+
+1.3 लोकेशन्स / शाखाएं (Locations)
+- नेविगेशन: Sidebar ➔ Setup ➔ Master Setup ➔ Locations (/locations)
+- कार्य: शोरूम, वर्कशॉप या ब्रांच ऑफिस जोड़ें (उदा. Bhopal Main Showroom, Indore Branch)।
+- महत्वपूर्ण: लोकेशन का State (राज्य) सही चुनें, क्योंकि Professional Tax (PT) और Labour 
+  Welfare Fund (LWF) राज्य के नियमों पर आधारित होते हैं।
+
+1.4 विभाग, पद, कॉस्ट सेंटर व ग्रेड (Depts, Designations, Cost Centers, Grades)
+- Departments: Setup ➔ Master ➔ Departments (उदा. Sales, Service, Accounts, HR)
+- Designations: Setup ➔ Master ➔ Designations (उदा. Sales Executive, Technician, Manager)
+- Cost Centers & Grades: Setup ➔ Master ➔ Cost Centers / Grades (बजट ट्रैकिंग और पे-स्केल के लिए)
+
+
+--------------------------------------------------------------------------------
+चरण 2: अटेंडेंस, शिफ्ट और लीव पॉलिसी सेटअप (ATTENDANCE & POLICY SETUP)
+--------------------------------------------------------------------------------
+कर्मचारी की सैलरी उसके द्वारा किए गए कार्य दिवसों (Payable Days) पर बनती है:
+
+2.1 कार्य शिफ्ट (Work Shifts)
+- नेविगेशन: Sidebar ➔ Setup ➔ Attendance ➔ Work Shifts (/business/setup/attendance/shifts)
+- पैरामीटर्स:
+  * Shift Start Time (उदा. 09:30 AM)
+  * Shift End Time (उदा. 06:30 PM)
+  * Full Day के न्यूनतम घंटे (8 घंटे)
+  * Half Day के न्यूनतम घंटे (4 घंटे 30 मिनट)
+  * ब्रेक समय (60 मिनट)
+
+2.2 टाइम रूल्स व ग्रेस पीरियड (Time Rules)
+- नेविगेशन: Sidebar ➔ Setup ➔ Attendance ➔ Time Rules (/business/setup/attendance/time-rules)
+- नियम:
+  * Late Coming Grace Time (उदा. 15 मिनट — 09:45 AM तक कोई पेनाल्टी नहीं)
+  * Early Going Grace Time (उदा. 15 मिनट)
+  * Half Day Cutoff (उदा. 11:30 AM के बाद आने पर स्वतः Half Day मार्क होना)
+
+2.3 शिफ्ट व वीक-ऑफ नीतियां (Shift & Week Off Policies)
+- Shift Policies: Setup ➔ Attendance ➔ Shift Policies — बनाई गई शिफ्ट को नीति में बांधें।
+- Week Off Policies: Setup ➔ Attendance ➔ Week Off Policies — रविवार ऑफ (Sunday Off), दूसरा/चौथा 
+  शनिवार ऑफ (Alt Saturday Off), या रोटेशनल ऑफ।
+
+2.4 लीव टाइप्स व हॉलिडे कैलेंडर (Leave Types & Holidays)
+- Leave Types (/leave-types):
+  * CL (Casual Leave) — 12 दिन/वर्ष (Paid)
+  * SL (Sick Leave) — 8 दिन/वर्ष (Paid)
+  * EL / PL (Privilege Leave) — 15 दिन/वर्ष (Paid, Carry Forward/Encashable)
+  * LWP (Leave Without Pay) — अनअथॉराइज़्ड या बिना वेतन की छुट्टी (Unpaid / Absent)
+- Holidays (/holidays): वर्ष के पेड राष्ट्रीय व क्षेत्रीय अवकाश जोड़ें और लोकेशन पर लागू करें।
+
+
+--------------------------------------------------------------------------------
+चरण 3: सैलरी कॉम्पोनेंट, स्ट्रक्चर और स्टेट्यूटरी सेटअप (SALARY & STATUTORY SETUP)
+--------------------------------------------------------------------------------
+
+3.1 सैलरी कॉम्पोनेंट्स — अर्निंग्स (Salary Components)
+- नेविगेशन: Sidebar ➔ Setup ➔ Salary ➔ Components (/setup/salary/components)
+- मानक कॉम्पोनेंट्स:
+  1. Basic Salary: मूल वेतन (CTC का 40% से 50%)।
+  2. HRA: हाउस रेंट अलाउंस (Basic का 40% से 50%)।
+  3. Conveyance Allowance: यात्रा भत्ता।
+  4. Special Allowance: विशेष भत्ता।
+- फ्लैग्स: Active (चालू/बंद), Exclude from Gross Salary, Not Payable (Non-cash perk)।
+
+3.2 सैलरी कटौतियां (Salary Deductions)
+- नेविगेशन: Sidebar ➔ Setup ➔ Salary ➔ Deductions (/setup/salary/deductions)
+- मानक कटौतियां: PF, ESI, Professional Tax (PT), Labour Welfare Fund (LWF), TDS (Income Tax), 
+  Salary Advance Recovery, Loan EMI, Fine/Penalty।
+
+3.3 सैलरी स्ट्रक्चर (Salary Structure)
+- नेविगेशन: Sidebar ➔ Setup ➔ Salary ➔ Salary Structure (/setup/salary/structures)
+- घटकों का एक फॉर्मूला सेट (Allocation Rule)। उदाहरण:
+  * Basic = Gross का 50%
+  * HRA = Gross का 20%
+  * Special Allowance = शेष बची राशि (Balance)
+
+3.4 वैधानिक अनुपालन सेटअप (Statutory Compliance Settings)
+- नेविगेशन: Sidebar ➔ Setup ➔ Statutory
+
+A. EPF (भविष्य निधि) Settings (/business/setup/statutory/epf-settings):
+   - Employee Contribution: 12% (EPF वेज का)
+   - Employer Contribution: 12% (3.67% PF + 8.33% EPS पेंशन + 0.5% EDLI बीमा)
+   - Wage Ceiling: मानक ₹15,000 प्रति माह (यदि वेतन > ₹15k, तो केवल ₹15,000 पर कटेगा)
+
+B. ESI (कर्मचारी बीमा) Settings (/business/setup/statutory/esi-settings):
+   - Gross Wage Ceiling: ₹21,000 प्रति माह (यदि ग्रॉस > ₹21,000, तो ESI लागू नहीं होगा)
+   - Employee Share: 0.75% (ग्रॉस वेज का)
+   - Employer Share: 3.25% (ग्रॉस वेज का)
+
+C. Professional Tax (PT) Settings (/business/setup/statutory/ptax-settings):
+   - राज्यवार स्लैब तय होते हैं (उदा. मध्य प्रदेश में ₹18,750 से ऊपर ₹208/माह)।
+
+D. Labour Welfare Fund (LWF) (/business/setup/statutory/lwf-settings):
+   - राज्यवार कर्मचारी व नियोक्ता शेयर (उदा. ₹10 या ₹20 अर्धवार्षिक/मासिक)।
+
+
+--------------------------------------------------------------------------------
+चरण 4: कर्मचारी ऑनबोर्डिंग और सैलरी असाइनमेंट (EMPLOYEE & CTC SETUP)
+--------------------------------------------------------------------------------
+
+4.1 कर्मचारी जोड़ना (Add Employee)
+- नेविगेशन: Sidebar ➔ All Employees ➔ + Add Employee या Bulk Updates ➔ Employee Import (/bulk-upload)
+- अनिवार्य विवरण: Employee Code, Name, Email, Phone, Joining Date (DOJ), Location, Department, 
+  Designation, Shift Policy, Week Off Policy।
+
+4.2 बायोमेट्रिक कोड मैपिंग (Biometric Code Linking)
+- नेविगेशन: Sidebar ➔ Bulk Updates ➔ Biometric Codes (/bulk/biometric)
+- विवरण: बायोमेट्रिक मशीन में जो यूजर आईडी या पिन दर्ज है (उदा. 101 या MSO240), उसे सिस्टम के 
+  कर्मचारी से लिंक करें ताकि मशीन के पंच सही कर्मचारी के खाते में दर्ज हों।
+
+4.3 बैंक और पहचान पत्र विवरण (Bank & Identity Setup)
+- नेविगेशन: Sidebar ➔ Bulk Updates ➔ Bank Details (/bulk-upload-bank) या Profile ➔ Identity
+- विवरण: Bank Name, Account Number, IFSC Code, PAN Number (TDS हेतु), UAN (PF हेतु), ESIC Number दर्ज करें।
+
+4.4 कर्मचारी की सैलरी तय करना (Salary Revision & CTC Assignment)
+- नेविगेशन: कर्मचारी प्रोफाइल में Salary Tab (/business/employee/profile/salary?id=X) 
+  या बल्क में Bulk Updates ➔ Salary (/bulk-upload-salary)।
+- स्टेप्स:
+  1. Click + Add Revision
+  2. Effective Date दर्ज करें (उदा. 2026-10-01)
+  3. Salary Structure चुनें
+  4. Monthly CTC दर्ज करें (उदा. ₹25,000)
+  5. सिस्टम स्वतः Basic, HRA, Allowance, PF, ESI, Net Salary निकाल देगा
+  6. Save पर क्लिक करें।
+
+
+--------------------------------------------------------------------------------
+चरण 5: डेटा कैप्चर मॉड्यूल (MONTHLY DATA CAPTURE)
+--------------------------------------------------------------------------------
+महीना समाप्त होने पर पेरोल रन करने से पूर्व उस माह के इनपुट कैप्चर किए जाते हैं:
+
+5.1 अटेंडेंस और पंच मॉनिटरिंग
+- Daily Punches (/business/setup/attendance/daily-punches): मशीन से आए लाइव पंच, इन-टाइम, 
+  आउट-टाइम, वर्क ड्यूरेशन और लेट आने के इंडिकेटर्स।
+- Manual Attendance (/business/setup/attendance/manual): फील्ड वर्क, साइट विजिट या मशीन खराब 
+  होने पर HR द्वारा मैन्युअल प्रेजेंट लगाना।
+- Leave Requests & Corrections (/business/hr/requests): कर्मचारियों की लीव और मिस-पंच 
+  रेगुलराइजेशन को अप्रूव करना।
+
+5.2 प्री-पेरोल वेरिएबल डेटा कैप्चर (Sidebar ➔ Data Capture)
+
+| मॉड्यूल का नाम         | यूआरएल (URL)                   | क्या दर्ज किया जाता है                 | पेरोल पर प्रभाव           |
+|------------------------|--------------------------------|----------------------------------------|---------------------------|
+| Salary - Variable      | /capture/salaryvariable        | मासिक इंसेंटिव, कमीशन, बोनस, एरियर     | Gross में जुड़ेगा (+)     |
+| Salary - Units         | /capture/salaryunits           | पीस रेट प्रोडक्शन यूनिट्स, ट्रेवल     | Gross में जुड़ेगा (+)     |
+| Deductions             | /capture/deductionvariable     | एडवांस रिकवरी, यूनिफॉर्म चार्ज, जुर्माना| Deductions में जुड़ेगा (-)|
+| OT / Extra Hours       | /capture/othours               | तकनीशियन या स्टाफ के ओवरटाइम घंटे      | OT Pay में जुड़ेगा (+)    |
+| Extra Days             | /capture/extradays             | छुट्टी के दिन किए गए अतिरिक्त कार्य    | Gross में जुड़ेगा (+)     |
+| Loans                  | /capture/loans                 | कर्मचारी लोन और मासिक किस्त (EMI)      | EMI कटौती कटेगी (-)       |
+| Income Tax (TDS)       | /capture/tds                   | उस माह का टीडीएस आयकर कटौती मान        | TDS डिडक्शन कटेगा (-)     |
+
+
+--------------------------------------------------------------------------------
+चरण 6: सैलरी कैलकुलेशन इंजन (SALARY COMPUTATION FORMULA & LOGIC)
+--------------------------------------------------------------------------------
+सिस्टम का बैकएंड इंजन (SalaryCalculationService.php व SalaryReportController.php) इस गणितीय 
+विधि से सैलरी निकालता है:
+
+6.1 पे-डेज का निर्धारण (Payable Days)
+Payable Days = Presents + (0.5 * Half Days) + Week Offs + Paid Holidays + Approved Paid Leaves
+(नोट: अनधिकृत अनुपस्थिति Absent / LWP पे-डेज में नहीं जुड़ती और उस दिन का वेतन कट जाता है।)
+
+6.2 प्रो-राटा अर्निंग्स (Pro-Rata Earnings)
+Pro-Rata Ratio = Payable Days / Total Calendar Days in Month
+Earned Basic = Fixed Basic * Pro-Rata Ratio
+Earned HRA = Fixed HRA * Pro-Rata Ratio
+Earned Allowances = Fixed Allowances * Pro-Rata Ratio
+Total Gross Earned = Earned Basic + Earned HRA + Earned Allowances + Incentives + OT Pay + Extra Days
+
+6.3 स्टेट्यूटरी और वेरिएबल कटौतियां (Deductions)
+- Employee PF = Round(Base EPF Wage * 12%) [Max ₹15,000 वेज सीलिंग]
+- Employee ESI = Ceil(Gross Earned * 0.75%) [केवल यदि Gross <= ₹21,000]
+- Professional Tax (PT) = राज्य स्लैब के अनुसार (उदा. ₹208/माह)
+- LWF = राज्य अनुसार तय राशि
+- Total Deductions = PF + ESI + PT + LWF + TDS + Advance Recovery + Loan EMI + Other Deductions
+
+6.4 नेट इन-हैंड सैलरी (Net Payable Salary)
+Net Salary = Total Gross Earned - Total Deductions
+
+6.5 संख्यात्मक उदाहरण (Live Numerical Example)
+कर्मचारी: राहुल शर्मा | माह: अक्टूबर (31 दिन) | CTC: ₹25,000
+फिक्स्ड ब्रेकडाउन: Basic = ₹12,500, HRA = ₹5,000, Special = ₹7,500
+अटेंडेंस: Presents = 22, Week Off = 4, Holiday = 1, Paid Leave = 1, Absent = 3 ➔ Payable Days = 28 दिन
+वेरिएबल डेटा: इंसेंटिव = ₹2,000, एडवांस रिकवरी = ₹1,000, राज्य = MP
+
+कैलकुलेशन:
+- अनुपात (Ratio) = 28 / 31 = 0.903225
+- Earned Basic = ₹12,500 * 0.903225 = ₹11,290
+- Earned HRA = ₹5,000 * 0.903225 = ₹4,516
+- Earned Special = ₹7,500 * 0.903225 = ₹6,774
+- इंसेंटिव = ₹2,000
+- Total Gross Earned = ₹24,580
+- कटौतियां:
+  * PF (12% of ₹11,290) = ₹1,355
+  * ESI (ग्रॉस ₹24,580 > ₹21,000 होने के कारण) = ₹0
+  * PT (MP Slab > ₹18,750) = ₹208
+  * एडवांस रिकवरी = ₹1,000
+  * Total Deductions = ₹2,563
+- Net In-Hand Salary = ₹24,580 - ₹2,563 = ₹22,017
+
+
+--------------------------------------------------------------------------------
+चरण 7: पेरोल रिपोर्ट्स और डिस्बर्समेंट (PAYROLL REPORTS & BANK TRANSFER)
+--------------------------------------------------------------------------------
+नेविगेशन: Sidebar ➔ Reports (/report)
+
+| रिपोर्ट का नाम            | यूआरएल (URL)             | क्या जानकारी और उद्देश्य मिलता है                          |
+|---------------------------|--------------------------|-------------------------------------------------------------|
+| Salary Summary            | /salary_summary          | Cost Center, Location और Dept अनुसार कुल सैलरी खर्च का सारांश|
+| Salary Register           | /salary_register         | मास्टर मस्टर रोल (फॉर्म 25) — Days, Basic, HRA, Gross, Net  |
+| Salary Slips (Payslips)   | /salary_slip             | व्यक्तिगत पे-स्लिप्स PDF डाउनलोड व बल्क ईमेल डिलीवरी         |
+| Bank Transfer Letter      | /bank_transfer_letter    | बैंक को NEFT/RTGS ट्रांसफर के लिए आधिकारिक हस्ताक्षरित लेटर|
+| Cost to Company (CTC)     | /cost_to_company         | कंपनी का वास्तविक खर्च (Gross + Employer PF + ESI + LWF)    |
+| PF Deduction Register     | /pf_deduction            | EPFO पोर्टल पर ECR चालान फाइल करने हेतु UAN-वार डेटा         |
+| ESI Deduction Register    | /esi_deduction           | ESIC पोर्टल पर मासिक रिटर्न भरने के लिए वेज विवरण           |
+| Professional Tax (PT)     | /professional_tax        | राज्य वाणिज्यिक कर विभाग में PT चालान जमा करने के लिए        |
+| Overtime Register         | /overtime_register       | कर्मचारियों के OT घंटे और कुल OT भुगतान रिपोर्ट             |
+| Variable Salary Register  | /variable_salary         | इंसेंटिव और परफॉर्मेंस बोनस का विस्तृत विवरण                |
+| SAP Export                | /sap_export              | ERP सिस्टम में अकाउंटिंग GL जर्नल एंट्री अपलोड करने हेतु फाइल|
+
+
+--------------------------------------------------------------------------------
+चरण 8: एंड-टू-एंड QA टेस्टिंग टेस्ट केसेस (COMPREHENSIVE QA TESTING SUITE)
+--------------------------------------------------------------------------------
+
+सुइट 1: मास्टर व पॉलिसी सेटअप टेस्ट
+- TC-SET-01: बिज़नेस स्विचिंग टेस्ट ➔ केवल चुने हुए बिज़नेस का डेटा लोड होना चाहिए।
+- TC-SET-02: लोकेशन State टेस्ट ➔ State = MP करने पर PT और LWF में मध्य प्रदेश के स्लैब लागू होने चाहिए।
+- TC-SET-03: शिफ्ट ग्रेस टाइम टेस्ट ➔ 15 min ग्रेस पर 09:44 AM 'On Time', 09:46 AM 'Late' दिखना चाहिए।
+- TC-SET-04: वीक-ऑफ व हॉलिडे टेस्ट ➔ संडे पर 'WO' और 26 तारीख को 'H' दिखना चाहिए।
+
+सुइट 2: कर्मचारी व सैलरी स्ट्रक्चर टेस्ट
+- TC-EMP-01: ऑनबोर्डिंग टेस्ट ➔ नया कर्मचारी All Employees लिस्ट में दिखना चाहिए।
+- TC-EMP-02: बैंक डिटेल्स टेस्ट ➔ खाता संख्या और IFSC प्रोफाइल व बैंक लेटर में सही दिखना चाहिए।
+- TC-EMP-03: बायोमेट्रिक मैपिंग ➔ मशीन पंच इस कर्मचारी के रिकॉर्ड में सही सिंक होना चाहिए।
+- TC-EMP-04: स्ट्रक्चर टेस्ट ➔ Basic = 50%, HRA = 20% स्वतः ब्रेकडाउन होना चाहिए।
+- TC-EMP-05: PF सीलिंग टेस्ट ➔ Basic ₹20,000 पर भी PF केवल ₹15,000 का 12% = ₹1,800 कटना चाहिए।
+- TC-EMP-06: ESI सीलिंग टेस्ट ➔ Gross ₹25,000 (> ₹21,000) पर ESI Deduction ₹0 दिखना चाहिए।
+- TC-EMP-07: ESI कटौती टेस्ट ➔ Gross ₹18,000 (<= ₹21,000) पर Employee ESI 0.75% = ₹135 कटना चाहिए।
+
+सुइट 3: डेटा कैप्चर मॉड्यूल टेस्ट
+- TC-CAP-01: इंसेंटिव कैप्चर ➔ Salary Variable में ₹3,000 डालने पर Gross में ₹3,000 जुड़ना चाहिए।
+- TC-CAP-02: एडवांस रिकवरी ➔ Deductions में ₹2,000 डालने पर Deductions में ₹2,000 कटना चाहिए।
+- TC-CAP-03: लोन EMI टेस्ट ➔ ₹24,000 लोन (EMI ₹2,000) पर माह में ₹2,000 कटे और शेष लोन ₹22,000 दिखे।
+- TC-CAP-04: ओवरटाइम टेस्ट ➔ OT Hours में 10 घंटे दर्ज करने पर ओवर-टाइम वेतन जुड़ना चाहिए।
+- TC-CAP-05: TDS कटौती टेस्ट ➔ TDS में ₹1,500 डालने पर पे-स्लिप और रजिस्टर में TDS = ₹1,500 कटना चाहिए।
+
+सुइट 4: कैलकुलेशन व एज-केस टेस्ट
+- TC-CALC-01: 100% उपस्थिति ➔ 30 दिन उपस्थित होने पर पूरी फिक्स्ड सैलरी मिलनी चाहिए।
+- TC-CALC-02: हाफ डे का प्रभाव ➔ 1 दिन Half Day मार्क होने पर 0.5 दिन का वेतन कटना चाहिए।
+- TC-CALC-03: अनअथॉराइज़्ड एब्सेंट ➔ 5 दिन Absent होने पर सैलरी 25/30 अनुपात में बननी चाहिए।
+- TC-CALC-04: महीने के बीच में जॉइनिंग ➔ 16 तारीख को जॉइन करने पर केवल 15 दिनों की प्रो-राटा सैलरी बने।
+- TC-CALC-05: राउंडिंग टेस्ट ➔ PF निकटतम रुपये (Round) और ESI अगले रुपये (Ceil) में राउंड होना चाहिए।
+
+सुइट 5: रिपोर्ट्स व एक्सपोर्ट टेस्ट
+- TC-REP-01: Salary Summary ➔ Cost Center, Location और Department का ब्रेकअप लोड होना चाहिए।
+- TC-REP-02: Salary Register Excel ➔ /salary_register/download?format=excel से Excel सही डाउनलोड हो।
+- TC-REP-03: Payslip PDF डाउनलोड ➔ /salary_slip/download से A4 PDF खुले, Net in Words सही हो।
+- TC-REP-04: Payslip Email ➔ /salary_slip/email पर क्लिक करने पर कर्मचारी को ईमेल प्राप्त हो।
+- TC-REP-05: Bank Transfer Letter ➔ कुल नेट सैलरी का योग बैंक लेटर के कुल योग से मैच होना चाहिए।
+- TC-REP-06: PF ECR टेस्ट ➔ /pf_deduction में UAN, ग्रॉस वेज, EPF वेज (Max 15k) व 12% PF दिखे।
+- TC-REP-07: ESI Return टेस्ट ➔ /esi_deduction में केवल <= ₹21,000 ग्रॉस वाले कर्मचारी व सही शेयर दिखे।
+
+
+================================================================================
+दस्तावेज़ संस्करण: 3.0 (Plain Text Edition)
+सॉफ्टवेयर प्रोजेक्ट: Somya HRMS / PingHR (Laravel 10 / PHP 8.2)
+तैयार किया गया: HR Operations, Development Team & QA Testing Teams के लिए
+================================================================================

@@ -1,0 +1,562 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Somya HRMS / PingHR — Complete Business Salary & Payroll Flow Manual</title>
+<style>
+    body {
+        font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+        line-height: 1.6;
+        color: #2D3748;
+        padding: 20px;
+    }
+    h1 {
+        color: #1A365D;
+        text-align: center;
+        font-size: 24pt;
+        border-bottom: 3px solid #2B6CB0;
+        padding-bottom: 12px;
+        margin-bottom: 8px;
+    }
+    .subtitle {
+        text-align: center;
+        font-size: 13pt;
+        color: #4A5568;
+        font-style: italic;
+        margin-bottom: 25px;
+    }
+    h2 {
+        color: #2B6CB0;
+        border-bottom: 2px solid #CBD5E0;
+        padding-bottom: 6px;
+        font-size: 16pt;
+        margin-top: 30px;
+    }
+    h3 {
+        color: #2D3748;
+        font-size: 13pt;
+        margin-top: 18px;
+        background-color: #EDF2F7;
+        padding: 6px 10px;
+        border-left: 4px solid #3182CE;
+    }
+    h4 {
+        color: #2C5282;
+        font-size: 11.5pt;
+        margin-top: 12px;
+        margin-bottom: 4px;
+    }
+    p {
+        font-size: 11pt;
+        margin-bottom: 8px;
+    }
+    ul, ol {
+        font-size: 11pt;
+        margin-bottom: 12px;
+        padding-left: 25px;
+    }
+    li {
+        margin-bottom: 6px;
+    }
+    .highlight-box {
+        background-color: #EBF8FF;
+        border: 1px solid #BEE3F8;
+        border-left: 5px solid #3182CE;
+        padding: 12px 15px;
+        margin: 15px 0;
+        border-radius: 4px;
+    }
+    .formula-box {
+        background-color: #FEFCBF;
+        border: 1px solid #FAF089;
+        border-left: 5px solid #D69E2E;
+        padding: 10px 14px;
+        font-family: 'Consolas', monospace;
+        font-size: 10.5pt;
+        margin: 12px 0;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 10pt;
+    }
+    th, td {
+        border: 1px solid #CBD5E0;
+        padding: 8px 10px;
+        text-align: left;
+    }
+    th {
+        background-color: #2B6CB0;
+        color: #FFFFFF;
+        font-weight: bold;
+    }
+    tr:nth-child(even) {
+        background-color: #F7FAFC;
+    }
+    .badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 9pt;
+        font-weight: bold;
+    }
+    .badge-add { background-color: #C6F6D5; color: #22543D; }
+    .badge-sub { background-color: #FED7D7; color: #742A2A; }
+    .badge-info { background-color: #E2E8F0; color: #2D3748; }
+    .footer {
+        margin-top: 40px;
+        border-top: 1px solid #E2E8F0;
+        padding-top: 10px;
+        font-size: 9pt;
+        color: #718096;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<h1>Somya HRMS / PingHR — Complete Business Salary & Payroll Flow Manual</h1>
+<div class="subtitle">
+    संपूर्ण बिज़नेस सैलरी सेटअप, डेटा कैप्चर, प्रोसेसिंग फॉर्मूला, रिपोर्ट्स और एंड-टू-एंड QA टेस्टिंग मैनुअल
+</div>
+
+<div class="highlight-box">
+    <strong>📌 इस दस्तावेज़ का उद्देश्य (Document Purpose):</strong><br>
+    यह गाइड किसी भी नए या मौजूदा बिज़नेस के लिए <strong>सैलरी और पेरोल (Payroll)</strong> के संपूर्ण चक्र को बुनियादी स्तर (Basic to Advanced) से समझाने के लिए तैयार की गई है। 
+    यदि यह दस्तावेज़ किसी नए HR एडमिन, बिज़नेस ओनर, सॉफ्टवेयर डेवलपर या QA/टेस्टर को दिया जाए, तो वे बिना किसी बाहरी सहायता के:
+    <ol>
+        <li>पूरे बिज़नेस का सैलरी और अटेंडेंस सेटअप कर सकेंगे।</li>
+        <li>दैनिक और मासिक डेटा कैप्चर व वैरिफाई कर सकेंगे।</li>
+        <li>सैलरी का सटीक फॉर्मूला समझकर पेरोल प्रोसेस कर सकेंगे।</li>
+        <li>सभी आवश्यक रिपोर्ट्स (सैलरी रजिस्टर, पे-स्लिप, बैंक लेटर, PF/ESI/PT) डाउनलोड कर सकेंगे।</li>
+        <li>दिए गए 29 टेस्ट केसेस के आधार पर सिस्टम की पूरी टेस्टिंग कर सकेंगे।</li>
+    </ol>
+</div>
+
+<h2>🏗️ सम्पूर्ण पेरोल फ्लो का 5-चरणीय चक्र (5-Phase Lifecycle)</h2>
+<ol>
+    <li><strong>चरण 1: फाउंडेशन व मास्टर सेटअप</strong> — बिज़नेस यूनिट, लोकेशन, विभाग, पद, शिफ्ट्स, टाइम रूल्स, वीक-ऑफ और लीव पॉलिसी।</li>
+    <li><strong>चरण 2: कर्मचारी ऑनबोर्डिंग व सैलरी असाइनमेंट</strong> — कर्मचारी प्रोफ़ाइल, बायोमेट्रिक कोड मैपिंग, बैंक डिटेल्स, सैलरी स्ट्रक्चर व CTC असाइनमेंट।</li>
+    <li><strong>चरण 3: दैनिक व मासिक डेटा कैप्चर</strong> — बायोमेट्रिक पंच, लीव अप्रूवल, वेरिएबल इंसेंटिव, एरियर, एडवांस रिकवरी, लोन EMI, OT और TDS।</li>
+    <li><strong>चरण 4: सैलरी कैलकुलेशन इंजन</strong> — पे-डेज, प्रो-राटा अर्निंग्स, स्टेट्यूटरी कटौतियां (PF, ESI, PT, LWF, TDS) और नेट इन-हैंड सैलरी निर्धारण।</li>
+    <li><strong>चरण 5: रिपोर्ट्स व डिस्बर्समेंट</strong> — सैलरी सारांश, मास्टर सैलरी रजिस्टर, पे-स्लिप्स (PDF/Email), बैंक ट्रांसफर लेटर और कंप्लायंस रिपोर्ट्स।</li>
+</ol>
+
+<hr>
+
+<h2>चरण 1: बिज़नेस मास्टर व फाउंडेशन सेटअप (Organization Master Setup)</h2>
+<p>सैलरी बनाने से पहले सॉफ्टवेयर में कंपनी की बुनियादी संरचना दर्ज होना अनिवार्य है:</p>
+
+<h3>1.1 सक्रिय बिजनेस चुनें (Switch Active Business)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> टॉप हेडर पर बिज़नेस स्विच ड्रॉपडाउन।</li>
+    <li><strong>विवरण:</strong> HRMS मल्टी-कंपनी आर्किटेक्चर पर काम करता है। सुनिश्चित करें कि आप उसी कंपनी में हैं जिसका पेरोल सेट करना है। सिस्टम सत्र (Session) में <code>active_business_id</code> ट्रैक करता है।</li>
+</ul>
+
+<h3>1.2 बिज़नेस यूनिट्स (Business Units)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Master Setup ➔ Business Units</code> (URL: <code>/business-units</code>)</li>
+    <li><strong>कार्य:</strong> कंपनी के लीगल एंटिटी या प्रमुख डिवीज़न जोड़ें (उदा. <em>Automobile Sales</em>, <em>Workshop Services</em>)।</li>
+</ul>
+
+<h3>1.3 लोकेशन्स / शाखाएं (Locations)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Master Setup ➔ Locations</code> (URL: <code>/locations</code>)</li>
+    <li><strong>कार्य:</strong> शोरूम, वर्कशॉप या ब्रांच ऑफिस जोड़ें (उदा. <em>Bhopal Main Showroom</em>, <em>Indore Branch</em>)।</li>
+    <li><strong>महत्वपूर्ण:</strong> लोकेशन का <strong>State (राज्य)</strong> सही चुनें, क्योंकि <strong>Professional Tax (PT)</strong> और <strong>Labour Welfare Fund (LWF)</strong> राज्य के नियमों पर आधारित होते हैं।</li>
+</ul>
+
+<h3>1.4 विभाग, पद, कॉस्ट सेंटर व ग्रेड (Depts, Designations, Cost Centers, Grades)</h3>
+<ul>
+    <li><strong>Departments:</strong> <code>Setup ➔ Master ➔ Departments</code> (उदा. Sales, Service, Accounts, HR).</li>
+    <li><strong>Designations:</strong> <code>Setup ➔ Master ➔ Designations</code> (उदा. Sales Executive, Technician, Manager).</li>
+    <li><strong>Cost Centers & Grades:</strong> <code>Setup ➔ Master ➔ Cost Centers / Grades</code> (बजट ट्रैकिंग और पे-स्केल के लिए)।</li>
+</ul>
+
+<hr>
+
+<h2>चरण 2: अटेंडेंस, शिफ्ट और लीव पॉलिसी सेटअप (Attendance & Policy Setup)</h2>
+<p>कर्मचारी की सैलरी उसके द्वारा किए गए कार्य दिवसों (Payable Days) पर बनती है:</p>
+
+<h3>2.1 कार्य शिफ्ट (Work Shifts)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Attendance ➔ Work Shifts</code> (URL: <code>/business/setup/attendance/shifts</code>)</li>
+    <li><strong>पैरामीटर्स:</strong> Shift Start Time (उदा. 09:30 AM), Shift End Time (उदा. 06:30 PM), Full Day के न्यूनतम घंटे (8 घंटे), Half Day के न्यूनतम घंटे (4 घंटे 30 मिनट), ब्रेक समय (60 मिनट)।</li>
+</ul>
+
+<h3>2.2 टाइम रूल्स व ग्रेस पीरियड (Time Rules)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Attendance ➔ Time Rules</code> (URL: <code>/business/setup/attendance/time-rules</code>)</li>
+    <li><strong>नियम:</strong> Late Coming Grace Time (उदा. 15 मिनट — 09:45 AM तक कोई पेनाल्टी नहीं), Half Day Cutoff (उदा. 11:30 AM के बाद आने पर स्वतः Half Day मार्क होना)।</li>
+</ul>
+
+<h3>2.3 शिफ्ट व वीक-ऑफ नीतियां (Shift & Week Off Policies)</h3>
+<ul>
+    <li><strong>Shift Policies:</strong> <code>Setup ➔ Attendance ➔ Shift Policies</code> — बनाई गई शिफ्ट को नीति में बांधें।</li>
+    <li><strong>Week Off Policies:</strong> <code>Setup ➔ Attendance ➔ Week Off Policies</code> — रविवार ऑफ (Sunday Off), दूसरा/चौथा शनिवार ऑफ (Alt Saturday Off), या रोटेशनल ऑफ।</li>
+</ul>
+
+<h3>2.4 लीव टाइप्स व हॉलिडे कैलेंडर (Leave Types & Holidays)</h3>
+<ul>
+    <li><strong>Leave Types (`/leave-types`):</strong>
+        <ul>
+            <li><code>CL</code> (Casual Leave) — 12 दिन/वर्ष (Paid)</li>
+            <li><code>SL</code> (Sick Leave) — 8 दिन/वर्ष (Paid)</li>
+            <li><code>EL / PL</code> (Privilege Leave) — 15 दिन/वर्ष (Paid, Carry Forward/Encashable)</li>
+            <li><code>LWP</code> (Leave Without Pay) — अनअथॉराइज़्ड या बिना वेतन की छुट्टी (Unpaid / Absent)</li>
+        </ul>
+    </li>
+    <li><strong>Holidays (`/holidays`):</strong> वर्ष के पेड राष्ट्रीय व क्षेत्रीय अवकाश जोड़ें और लोकेशन पर लागू करें।</li>
+</ul>
+
+<hr>
+
+<h2>चरण 3: सैलरी कॉम्पोनेंट, स्ट्रक्चर और स्टेट्यूटरी सेटअप (Salary & Statutory Setup)</h2>
+
+<h3>3.1 सैलरी कॉम्पोनेंट्स — अर्निंग्स (Salary Components)</h3>
+<p><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Salary ➔ Components</code> (URL: <code>/setup/salary/components</code>)</p>
+<ul>
+    <li><strong>Basic Salary:</strong> मूल वेतन (CTC का 40% से 50%)।</li>
+    <li><strong>HRA:</strong> हाउस रेंट अलाउंस (Basic का 40% से 50%)।</li>
+    <li><strong>Conveyance Allowance:</strong> यात्रा भत्ता।</li>
+    <li><strong>Special Allowance:</strong> विशेष भत्ता।</li>
+    <li><strong>फ्लैग्स:</strong> <em>Active</em> (चालू/बंद), <em>Exclude from Gross Salary</em>, <em>Not Payable</em> (Non-cash perk)।</li>
+</ul>
+
+<h3>3.2 सैलरी कटौतियां (Salary Deductions)</h3>
+<p><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Salary ➔ Deductions</code> (URL: <code>/setup/salary/deductions</code>)</p>
+<ul>
+    <li>मानक कटौतियां: PF, ESI, Professional Tax (PT), Labour Welfare Fund (LWF), TDS (Income Tax), Salary Advance Recovery, Loan EMI, Fine/Penalty।</li>
+</ul>
+
+<h3>3.3 सैलरी स्ट्रक्चर (Salary Structure)</h3>
+<p><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Salary ➔ Salary Structure</code> (URL: <code>/setup/salary/structures</code>)</p>
+<ul>
+    <li>घटकों का एक फॉर्मूला सेट (Allocation Rule)। उदाहरण:
+        <br>• Basic = Gross का 50%
+        <br>• HRA = Gross का 20%
+        <br>• Special Allowance = शेष बची राशि (Balance)
+    </li>
+</ul>
+
+<h3>3.4 वैधानिक अनुपालन सेटअप (Statutory Compliance Settings)</h3>
+<p><strong>नेविगेशन:</strong> <code>Sidebar ➔ Setup ➔ Statutory</code></p>
+<table>
+    <tr>
+        <th>वैधानिक मद</th>
+        <th>कर्मचारी हिस्सा (Employee)</th>
+        <th>नियोक्ता हिस्सा (Employer)</th>
+        <th>वेज सीलिंग (Wage Ceiling)</th>
+    </tr>
+    <tr>
+        <td><strong>EPF (भविष्य निधि)</strong></td>
+        <td>12% (EPF वेज का)</td>
+        <td>12% (3.67% PF + 8.33% EPS + 0.5% EDLI)</td>
+        <td>₹15,000 प्रति माह (मानक सीलिंग)</td>
+    </tr>
+    <tr>
+        <td><strong>ESI (कर्मचारी बीमा)</strong></td>
+        <td>0.75% (ग्रॉस वेज का)</td>
+        <td>3.25% (ग्रॉस वेज का)</td>
+        <td>₹21,000 प्रति माह (ग्रॉस > ₹21k पर ESI नहीं कटता)</td>
+    </tr>
+    <tr>
+        <td><strong>PT (Professional Tax)</strong></td>
+        <td>राज्यवार स्लैब (उदा. ₹125/₹208)</td>
+        <td>लागू नहीं</td>
+        <td>राज्य की सीमा के अनुसार</td>
+    </tr>
+    <tr>
+        <td><strong>LWF (लेबर फंड)</strong></td>
+        <td>राज्यवार तय (उदा. ₹10 या ₹20)</td>
+        <td>राज्यवार तय</td>
+        <td>अर्धवार्षिक / मासिक</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>चरण 4: कर्मचारी ऑनबोर्डिंग और सैलरी असाइनमेंट (Employee & CTC Setup)</h2>
+
+<h3>4.1 कर्मचारी जोड़ना (Add Employee)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> <code>Sidebar ➔ All Employees ➔ + Add Employee</code> या बल्क में <code>Bulk Updates ➔ Employee Import</code> (URL: <code>/bulk-upload</code>)।</li>
+    <li><strong>अनिवार्य विवरण:</strong> Employee Code, Name, Email, Phone, Joining Date (DOJ), Location, Department, Designation, Shift Policy, Week Off Policy।</li>
+</ul>
+
+<h3>4.2 बायोमेट्रिक कोड मैपिंग (Biometric Code Linking)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> <code>Sidebar ➔ Bulk Updates ➔ Biometric Codes</code> (URL: <code>/bulk/biometric</code>)।</li>
+    <li><strong>विवरण:</strong> बायोमेट्रिक मशीन में जो यूजर आईडी या पिन दर्ज है (उदा. <code>101</code> या <code>MSO240</code>), उसे सिस्टम के कर्मचारी से लिंक करें ताकि मशीन के पंच सही कर्मचारी के खाते में दर्ज हों।</li>
+</ul>
+
+<h3>4.3 बैंक और पहचान पत्र विवरण (Bank & Identity Setup)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> <code>Sidebar ➔ Bulk Updates ➔ Bank Details</code> (URL: <code>/bulk-upload-bank</code>) या <code>Profile ➔ Identity</code>।</li>
+    <li><strong>विवरण:</strong> Bank Name, Account Number, IFSC Code, PAN Number (TDS हेतु), UAN (PF हेतु), ESIC Number दर्ज करें।</li>
+</ul>
+
+<h3>4.4 कर्मचारी की सैलरी तय करना (Salary Revision & CTC Assignment)</h3>
+<ul>
+    <li><strong>नेविगेशन:</strong> कर्मचारी प्रोफाइल में <code>Salary Tab</code> (URL: <code>/business/employee/profile/salary?id=X</code>) या बल्क में <code>Bulk Updates ➔ Salary</code> (URL: <code>/bulk-upload-salary</code>)।</li>
+    <li><strong>स्टेप्स:</strong> Click <strong>+ Add Revision</strong> ➔ Effective Date दर्ज करें ➔ Salary Structure चुनें ➔ Monthly CTC दर्ज करें (उदा. ₹25,000) ➔ सिस्टम स्वतः Basic, HRA, Allowance, PF, ESI, Net Salary निकाल देगा ➔ Save करें।</li>
+</ul>
+
+<hr>
+
+<h2>चरण 5: डेटा कैप्चर मॉड्यूल (Monthly Data Capture)</h2>
+<p>महीना समाप्त होने पर पेरोल रन करने से पूर्व उस माह के इनपुट कैप्चर किए जाते हैं:</p>
+
+<h3>5.1 अटेंडेंस और पंच मॉनिटरिंग</h3>
+<ul>
+    <li><strong>Daily Punches (`/business/setup/attendance/daily-punches`):</strong> मशीन से आए लाइव पंच, इन-टाइम, आउट-टाइम, वर्क ड्यूरेशन और लेट आने के इंडिकेटर्स।</li>
+    <li><strong>Manual Attendance (`/business/setup/attendance/manual`):</strong> फील्ड वर्क, साइट विजिट या मशीन खराब होने पर HR द्वारा मैन्युअल प्रेजेंट लगाना।</li>
+    <li><strong>Leave Requests & Corrections (`/business/hr/requests`):</strong> कर्मचारियों की लीव और मिस-पंच रेगुलराइजेशन को अप्रूव करना।</li>
+</ul>
+
+<h3>5.2 प्री-पेरोल वेरिएबल डेटा कैप्चर (Data Capture Modules)</h3>
+<p><strong>नेविगेशन:</strong> <code>Sidebar ➔ Data Capture</code></p>
+<table>
+    <tr>
+        <th>मॉड्यूल का नाम</th>
+        <th>यूआरएल (URL)</th>
+        <th>क्या दर्ज किया जाता है</th>
+        <th>पेरोल पर प्रभाव</th>
+    </tr>
+    <tr>
+        <td><strong>Salary - Variable</strong></td>
+        <td><code>/capture/salaryvariable</code></td>
+        <td>मासिक इंसेंटिव, सेल्स कमीशन, परफॉर्मेंस बोनस, एरियर</td>
+        <td><span class="badge badge-add">Gross में जुड़ेगा (+)</span></td>
+    </tr>
+    <tr>
+        <td><strong>Salary - Units</strong></td>
+        <td><code>/capture/salaryunits</code></td>
+        <td>पीस रेट प्रोडक्शन यूनिट्स, ट्रेवल यूनिट्स</td>
+        <td><span class="badge badge-add">Gross में जुड़ेगा (+)</span></td>
+    </tr>
+    <tr>
+        <td><strong>Deductions</strong></td>
+        <td><code>/capture/deductionvariable</code></td>
+        <td>एडवांस सैलरी रिकवरी, यूनिफॉर्म चार्ज, पेनल्टी</td>
+        <td><span class="badge badge-sub">Deductions में जुड़ेगा (-)</span></td>
+    </tr>
+    <tr>
+        <td><strong>OT / Extra Hours</strong></td>
+        <td><code>/capture/othours</code></td>
+        <td>तकनीशियन या स्टाफ के अतिरिक्त ओवरटाइम घंटे</td>
+        <td><span class="badge badge-add">OT Pay के रूप में जुड़ेगा (+)</span></td>
+    </tr>
+    <tr>
+        <td><strong>Extra Days</strong></td>
+        <td><code>/capture/extradays</code></td>
+        <td>अवकाश के दिन किए गए अतिरिक्त कार्य दिवस</td>
+        <td><span class="badge badge-add">Gross में जुड़ेगा (+)</span></td>
+    </tr>
+    <tr>
+        <td><strong>Loans</strong></td>
+        <td><code>/capture/loans</code></td>
+        <td>कर्मचारी लोन और मासिक किस्त (EMI) शेड्यूल</td>
+        <td><span class="badge badge-sub">EMI कटौती कटेगी (-)</span></td>
+    </tr>
+    <tr>
+        <td><strong>Income Tax (TDS)</strong></td>
+        <td><code>/capture/tds</code></td>
+        <td>उस माह का टीडीएस आयकर कटौती मान</td>
+        <td><span class="badge badge-sub">TDS डिडक्शन कटेगा (-)</span></td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>चरण 6: सैलरी कैलकुलेशन इंजन (Salary Computation Formula & Logic)</h2>
+<p>सिस्टम का बैकएंड इंजन (<code>SalaryCalculationService.php</code> व <code>SalaryReportController.php</code>) इस गणितीय विधि से सैलरी निकालता है:</p>
+
+<h3>6.1 पे-डेज का निर्धारण (Payable Days)</h3>
+<div class="formula-box">
+    Payable Days = Presents + (0.5 × Half Days) + Week Offs + Paid Holidays + Approved Paid Leaves
+</div>
+<p><em>नोट: अनधिकृत अनुपस्थिति (Absent / LWP) पे-डेज में नहीं जुड़ती और उस दिन का वेतन कट जाता है।</em></p>
+
+<h3>6.2 प्रो-राटा अर्निंग्स (Pro-Rata Earnings)</h3>
+<div class="formula-box">
+    Pro-Rata Ratio = Payable Days / Total Calendar Days in Month<br>
+    Earned Basic = Fixed Basic × Pro-Rata Ratio<br>
+    Earned HRA = Fixed HRA × Pro-Rata Ratio<br>
+    Earned Allowances = Fixed Allowances × Pro-Rata Ratio<br>
+    Total Gross Earned = Earned Basic + Earned HRA + Earned Allowances + Incentives + OT Pay + Extra Days
+</div>
+
+<h3>6.3 स्टेट्यूटरी और वेरिएबल कटौतियां (Deductions)</h3>
+<div class="formula-box">
+    • Employee PF = Round(Base EPF Wage × 12%) [Max ₹15,000 वेज सीलिंग]<br>
+    • Employee ESI = Ceil(Gross Earned × 0.75%) [केवल यदि Gross ≤ ₹21,000]<br>
+    • Professional Tax (PT) = राज्य स्लैब के अनुसार (उदा. ₹208/माह)<br>
+    • LWF = राज्य अनुसार तय राशि<br>
+    • Total Deductions = PF + ESI + PT + LWF + TDS + Advance Recovery + Loan EMI + Other Deductions
+</div>
+
+<h3>6.4 नेट इन-हैंड सैलरी (Net Payable Salary)</h3>
+<div class="formula-box" style="background-color: #C6F6D5; border-color: #38A169;">
+    Net Salary = Total Gross Earned - Total Deductions
+</div>
+
+<h3>6.5 संख्यात्मक उदाहरण (Live Numerical Example)</h3>
+<div class="highlight-box">
+    <strong>कर्मचारी:</strong> राहुल शर्मा | <strong>माह:</strong> अक्टूबर (31 दिन) | <strong>CTC:</strong> ₹25,000<br>
+    <strong>फिक्स्ड ब्रेकडाउन:</strong> Basic = ₹12,500, HRA = ₹5,000, Special = ₹7,500<br>
+    <strong>अटेंडेंस:</strong> Presents = 22, Week Off = 4, Holiday = 1, Paid Leave = 1, Absent = 3 ➔ <strong>Payable Days = 28 दिन</strong><br>
+    <strong>वेरिएबल डेटा:</strong> इंसेंटिव = ₹2,000, एडवांस रिकवरी = ₹1,000, राज्य = MP
+    <br><br>
+    <strong>कैलकुलेशन:</strong>
+    <ul>
+        <li>अनुपात (Ratio) = 28 / 31 = 0.903225</li>
+        <li>Earned Basic = ₹12,500 × 0.903225 = ₹11,290</li>
+        <li>Earned HRA = ₹5,000 × 0.903225 = ₹4,516</li>
+        <li>Earned Special = ₹7,500 × 0.903225 = ₹6,774</li>
+        <li>इंसेंटिव = ₹2,000</li>
+        <li><strong>Total Gross Earned = ₹24,580</strong></li>
+        <li>कटौतियां:
+            <br>• PF (12% of ₹11,290) = ₹1,355
+            <br>• ESI (ग्रॉस ₹24,580 > ₹21,000 होने के कारण) = ₹0
+            <br>• PT (MP Slab > ₹18,750) = ₹208
+            <br>• एडवांस रिकवरी = ₹1,000
+            <br>• <strong>Total Deductions = ₹2,563</strong>
+        </li>
+        <li><strong>Net In-Hand Salary = ₹24,580 - ₹2,563 = ₹22,017</strong></li>
+    </ul>
+</div>
+
+<hr>
+
+<h2>चरण 7: पेरोल रिपोर्ट्स और डिस्बर्समेंट (Payroll Reports & Bank Transfer)</h2>
+<p><strong>नेविगेशन:</strong> <code>Sidebar ➔ Reports</code> (URL: <code>/report</code>)</p>
+
+<table>
+    <tr>
+        <th>रिपोर्ट का नाम</th>
+        <th>यूआरएल (URL)</th>
+        <th>क्या जानकारी और उद्देश्य मिलता है</th>
+    </tr>
+    <tr>
+        <td><strong>Salary Summary</strong></td>
+        <td><code>/salary_summary</code></td>
+        <td>Cost Center, Location और Department अनुसार कुल सैलरी खर्च का सारांश (Summary & Detail Excel export).</td>
+    </tr>
+    <tr>
+        <td><strong>Salary Register</strong></td>
+        <td><code>/salary_register</code></td>
+        <td>संपूर्ण मास्टर मस्टर रोल (फॉर्म 25) — Days, Presents, Absents, WO, Holidays, Basic, HRA, Gross, Deductions, Net Salary, Bank A/C. (Excel व PDF डाउनलोड).</td>
+    </tr>
+    <tr>
+        <td><strong>Salary Slips (Payslips)</strong></td>
+        <td><code>/salary_slip</code></td>
+        <td>सभी कर्मचारियों की व्यक्तिगत पे-स्लिप्स PDF डाउनलोड (`/salary_slip/download`) और बल्क ईमेल डिलीवरी (`/salary_slip/email`).</td>
+    </tr>
+    <tr>
+        <td><strong>Bank Transfer Letter</strong></td>
+        <td><code>/bank_transfer_letter</code></td>
+        <td>बैंक को NEFT/RTGS कॉर्पोरेट पे-आउट ट्रांसफर के लिए आधिकारिक हस्ताक्षरित लेटर व लिस्ट (A/C No, IFSC, Net Amount).</td>
+    </tr>
+    <tr>
+        <td><strong>Cost to Company (CTC)</strong></td>
+        <td><code>/cost_to_company</code></td>
+        <td>कंपनी की कुल वास्तविक लागत (Gross + Employer PF + EPS + EDLI + Employer ESI + LWF).</td>
+    </tr>
+    <tr>
+        <td><strong>PF Deduction Register</strong></td>
+        <td><code>/pf_deduction</code></td>
+        <td>EPFO पोर्टल पर ECR चालान फाइल करने हेतु UAN-वार वैधानिक विवरण.</td>
+    </tr>
+    <tr>
+        <td><strong>ESI Deduction Register</strong></td>
+        <td><code>/esi_deduction</code></td>
+        <td>ESIC पोर्टल पर मासिक रिटर्न भरने के लिए वेज विवरण.</td>
+    </tr>
+    <tr>
+        <td><strong>Professional Tax (PT)</strong></td>
+        <td><code>/professional_tax</code></td>
+        <td>राज्य वाणिज्यिक कर विभाग में PT चालान जमा करने के लिए.</td>
+    </tr>
+    <tr>
+        <td><strong>Overtime Register</strong></td>
+        <td><code>/overtime_register</code></td>
+        <td>कर्मचारियों के OT घंटे और कुल OT भुगतान रिपोर्ट.</td>
+    </tr>
+    <tr>
+        <td><strong>Variable Salary Register</strong></td>
+        <td><code>/variable_salary</code></td>
+        <td>इंसेंटिव और परफॉर्मेंस बोनस का विस्तृत विवरण.</td>
+    </tr>
+    <tr>
+        <td><strong>SAP Export</strong></td>
+        <td><code>/sap_export</code></td>
+        <td>ERP सिस्टम में अकाउंटिंग GL जर्नल एंट्री अपलोड करने हेतु फाइल.</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>चरण 8: एंड-टू-एंड QA टेस्टिंग टेस्ट केसेस (Comprehensive QA Testing Suite)</h2>
+
+<h3>सुइट 1: मास्टर व पॉलिसी सेटअप टेस्ट</h3>
+<table>
+    <tr><th>ID</th><th>टेस्ट का शीर्षक</th><th>इनपुट डेटा / क्रिया</th><th>अपेक्षित परिणाम</th></tr>
+    <tr><td>TC-SET-01</td><td>बिज़नेस स्विचिंग टेस्ट</td><td>टॉप बार से बिज़नेस बदलें</td><td>सभी स्क्रीन्स पर केवल चुने हुए बिज़नेस का डेटा लोड होना चाहिए।</td></tr>
+    <tr><td>TC-SET-02</td><td>लोकेशन State टेस्ट</td><td>लोकेशन में State = Madhya Pradesh सेट करें</td><td>PT और LWF में स्वतः मध्य प्रदेश के स्लैब लागू होने चाहिए।</td></tr>
+    <tr><td>TC-SET-03</td><td>शिफ्ट ग्रेस टाइम टेस्ट</td><td>09:30 AM Shift, 15 min Grace Time दें</td><td>09:44 AM पंच पर 'On Time', 09:46 AM पर 'Late' टैग दिखना चाहिए।</td></tr>
+    <tr><td>TC-SET-04</td><td>वीक-ऑफ व हॉलिडे टेस्ट</td><td>Sunday Off व 26 Jan Holiday जोड़ें</td><td>मंथली अटेंडेंस में संडे पर 'WO' और 26 तारीख को 'H' दिखना चाहिए।</td></tr>
+</table>
+
+<h3>सुइट 2: कर्मचारी व सैलरी स्ट्रक्चर टेस्ट</h3>
+<table>
+    <tr><th>ID</th><th>टेस्ट का शीर्षक</th><th>इनपुट डेटा / क्रिया</th><th>अपेक्षित परिणाम</th></tr>
+    <tr><td>TC-EMP-01</td><td>सिंगल ऑनबोर्डिंग</td><td>नया कर्मचारी (Code: TEST01) जोड़ें</td><td>कर्मचारी All Employees लिस्ट में दिखना चाहिए।</td></tr>
+    <tr><td>TC-EMP-02</td><td>बैंक डिटेल्स मैपिंग</td><td>बैंक नाम, खाता संख्या, IFSC कोड डालें</td><td>प्रोफाइल में सेव हो और बैंक ट्रांसफर लेटर में सही खाता दिखे।</td></tr>
+    <tr><td>TC-EMP-03</td><td>बायोमेट्रिक मैपिंग</td><td>Bulk Biometric में User ID TEST01 मैप करें</td><td>मशीन पंच इस कर्मचारी के रिकॉर्ड में सही सिंक होना चाहिए।</td></tr>
+    <tr><td>TC-EMP-04</td><td>सैलरी स्ट्रक्चर टेस्ट</td><td>CTC = ₹20,000 (50% Basic, 20% HRA)</td><td>Basic = ₹10,000, HRA = ₹4,000 स्वतः ब्रेकडाउन होना चाहिए।</td></tr>
+    <tr><td>TC-EMP-05</td><td>PF सीलिंग लिमिट टेस्ट</td><td>CTC ₹40,000 (Basic ₹20,000) डालें</td><td>PF केवल ₹15,000 सीलिंग का 12% = ₹1,800 कटना चाहिए।</td></tr>
+    <tr><td>TC-EMP-06</td><td>ESI सीलिंग टेस्ट</td><td>Gross ₹25,000 ( > ₹21,000) डालें</td><td>ESI Deduction ₹0 दिखना चाहिए।</td></tr>
+    <tr><td>TC-EMP-07</td><td>ESI कटौती टेस्ट</td><td>Gross ₹18,000 ( ≤ ₹21,000) डालें</td><td>Employee ESI 0.75% = ₹135 कटना चाहिए।</td></tr>
+</table>
+
+<h3>सुइट 3: डेटा कैप्चर मॉड्यूल टेस्ट</h3>
+<table>
+    <tr><th>ID</th><th>टेस्ट का शीर्षक</th><th>इनपुट डेटा / क्रिया</th><th>अपेक्षित परिणाम</th></tr>
+    <tr><td>TC-CAP-01</td><td>इंसेंटिव कैप्चर</td><td>Salary Variable में ₹3,000 इंसेंटिव डालें</td><td>सैलरी रजिस्टर में Gross में ₹3,000 जुड़ना चाहिए।</td></tr>
+    <tr><td>TC-CAP-02</td><td>एडवांस रिकवरी</td><td>Deductions में ₹2,000 एडवांस रिकवरी डालें</td><td>सैलरी रजिस्टर और पे-स्लिप में Deductions में ₹2,000 कटना चाहिए।</td></tr>
+    <tr><td>TC-CAP-03</td><td>लोन EMI टेस्ट</td><td>₹24,000 लोन (EMI ₹2,000) बनाएं</td><td>चालू माह में ₹2,000 EMI कटे और शेष लोन ₹22,000 दिखे।</td></tr>
+    <tr><td>TC-CAP-04</td><td>ओवरटाइम टेस्ट</td><td>OT Hours में 10 घंटे दर्ज करें</td><td>Overtime Register में 10 घंटे और निर्धारित OT रेट के अनुसार राशि दिखे।</td></tr>
+    <tr><td>TC-CAP-05</td><td>TDS कटौती टेस्ट</td><td>Data Capture ➔ TDS में ₹1,500 डालें</td><td>पे-स्लिप और सैलरी रजिस्टर में TDS = ₹1,500 कटना चाहिए।</td></tr>
+</table>
+
+<h3>सुइट 4: कैलकुलेशन व एज-केस टेस्ट</h3>
+<table>
+    <tr><th>ID</th><th>टेस्ट का शीर्षक</th><th>परिदृश्य</th><th>अपेक्षित परिणाम</th></tr>
+    <tr><td>TC-CALC-01</td><td>100% उपस्थिति</td><td>30 दिन के महीने में 30 दिन उपस्थित</td><td>पूरी फिक्स्ड सैलरी मिलनी चाहिए (कोई कटौती नहीं)।</td></tr>
+    <tr><td>TC-CALC-02</td><td>हाफ डे का प्रभाव</td><td>1 दिन Half Day मार्क हुआ</td><td>0.5 दिन का मूल वेतन व अलाउंस कटना चाहिए।</td></tr>
+    <tr><td>TC-CALC-03</td><td>अनअथॉराइज़्ड एब्सेंट</td><td>30 दिन के महीने में 5 दिन Absent (Payable = 25)</td><td>सैलरी 25/30 अनुपात में बननी चाहिए।</td></tr>
+    <tr><td>TC-CALC-04</td><td>महीने के बीच में जॉइनिंग</td><td>16 तारीख को जॉइन किया (30 दिन का महीना)</td><td>केवल 15 दिनों (16 से 30) की प्रो-राटा सैलरी बननी चाहिए।</td></tr>
+    <tr><td>TC-CALC-05</td><td>राउंडिंग टेस्ट</td><td>दशमलव मान आने पर (उदा. ₹1,855.45)</td><td>PF निकटतम रुपये (Round) और ESI अगले रुपये (Ceil) में राउंड होना चाहिए।</td></tr>
+</table>
+
+<h3>सुइट 5: रिपोर्ट्स व एक्सपोर्ट टेस्ट</h3>
+<table>
+    <tr><th>ID</th><th>टेस्ट का शीर्षक</th><th>क्रिया</th><th>अपेक्षित परिणाम</th></tr>
+    <tr><td>TC-REP-01</td><td>Salary Summary</td><td>`/salary_summary` खोलें</td><td>Cost Center, Location और Department का ब्रेकअप लोड होना चाहिए।</td></tr>
+    <tr><td>TC-REP-02</td><td>Salary Register Excel</td><td>`/salary_register/download?format=excel`</td><td>Excel शीट सफलतापूर्वक डाउनलोड हो, फॉर्मूला और कॉलम बिल्कुल सटीक हों।</td></tr>
+    <tr><td>TC-REP-03</td><td>Payslip PDF डाउनलोड</td><td>`/salary_slip/download` से PDF डाउनलोड करें</td><td>A4 साइज PDF खुले, जिसमें कंपनी लोगो, बैंक विवरण, और "Net in Words" सही हो।</td></tr>
+    <tr><td>TC-REP-04</td><td>Payslip Email डिलीवरी</td><td>`/salary_slip/email` पर क्लिक करें</td><td>कर्मचारी के इनबॉक्स में पे-स्लिप अटैचमेंट के साथ ईमेल पहुंचना चाहिए।</td></tr>
+    <tr><td>TC-REP-05</td><td>Bank Transfer Letter</td><td>`/bank_transfer_letter` खोलें</td><td>सैलरी रजिस्टर की कुल नेट सैलरी का योग बैंक लेटर के कुल योग से हूबहू मैच होना चाहिए।</td></tr>
+    <tr><td>TC-REP-06</td><td>PF ECR वेरिफिकेशन</td><td>`/pf_deduction` खोलें</td><td>UAN नंबर, ग्रॉस वेज, EPF वेज (Max 15k) और 12% PF राशि प्रदर्शित हो।</td></tr>
+    <tr><td>TC-REP-07</td><td>ESI Return वेरिफिकेशन</td><td>`/esi_deduction` खोलें</td><td>केवल ₹21,000 या कम ग्रॉस वाले कर्मचारी दिखें और 0.75% व 3.25% शेयर सही हो।</td></tr>
+</table>
+
+<div class="footer">
+    <strong>Somya HRMS / PingHR — Complete Business Salary & Payroll Flow Manual</strong><br>
+    दस्तावेज़ संस्करण: 3.0 (Word Document Edition) | तकनीकी स्टैक: Laravel 10 / PHP 8.2 / MySQL<br>
+    तैयार किया गया: HR Operations, Development Team & QA Testing Teams के लिए
+</div>
+
+</body>
+</html>

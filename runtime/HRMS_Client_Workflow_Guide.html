@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS Workflow & Module Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f9fafc;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #4a6ee0;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: #1a2b5e;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #4a6ee0;
+            border-bottom: 1px solid #e0e5f2;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+        }
+        .phase-box {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid #4a6ee0;
+        }
+        .module-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .module-list li {
+            margin-bottom: 15px;
+            background: #f1f4fb;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .module-name {
+            font-weight: bold;
+            color: #0056b3;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .flow-arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #4a6ee0;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        @media print {
+            body { background: #fff; }
+            .phase-box { box-shadow: none; border: 1px solid #ddd; border-left: 5px solid #4a6ee0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>HRMS Complete Workflow Guide</h1>
+        <p>A step-by-step guide for configuring and operating the Human Resource Management System</p>
+    </div>
+
+    <p>This document is intended for Administrators and HR Managers to understand the correct sequence of operations within the software. Following this flow ensures data integrity and smooth HR operations.</p>
+
+    <!-- Phase 1 -->
+    <div class="phase-box">
+        <h2>Phase 1: Initial System Configuration</h2>
+        <p>Before any employees can be added, the foundation rules and settings of the company must be established.</p>
+        
+        <ul class="module-list">
+            <li>
+                <span class="module-name">1. Setup Module</span>
+                Configures the core backbone of the software. Here you define Company Details, Departments, Designations, Shifts, Holiday Calendars, Leave Types, and general system policies.
+            </li>
+            <li>
+                <span class="module-name">2. User Management (Users & Roles)</span>
+                Defines system access. You must create 'Roles' (e.g., HR, Manager, Employee) and assign specific module permissions to each role. Then, assign these roles to administrative 'Users'.
+            </li>
+        </ul>
+    </div>
+
+    <div class="flow-arrow">⬇</div>
+
+    <!-- Phase 2 -->
+    <div class="phase-box">
+        <h2>Phase 2: Employee Data Entry & Verification</h2>
+        <p>Once the company rules are set, you bring your workforce into the system.</p>
+        
+        <ul class="module-list">
+            <li>
+                <span class="module-name">3. Bulk Updates</span>
+                For adding multiple employees at once. Modules include: <i>Employee Import, Employee Address, Bank Details, Salary, Deductions, Work Profile, and Biometric Codes.</i> Use Excel/CSV uploads to populate the database quickly.
+            </li>
+            <li>
+                <span class="module-name">4. Onboarding</span>
+                For adding employees manually, one by one. This walks you through their personal, professional, and financial details.
+            </li>
+            <li>
+                <span class="module-name">5. All Employees</span>
+                The master directory. After importing or onboarding, visit this module to verify employee profiles, check their documents, and ensure their profiles are 100% complete.
+            </li>
+        </ul>
+    </div>
+
+    <div class="flow-arrow">⬇</div>
+
+    <!-- Phase 3 -->
+    <div class="phase-box">
+        <h2>Phase 3: Day-to-Day Operations & Tracking</h2>
+        <p>These modules are used daily by employees and HR to track time and handle internal communications.</p>
+        
+        <ul class="module-list">
+            <li>
+                <span class="module-name">6. Attendance</span>
+                The core of time tracking. 
+                <br><b>Flow:</b> Create a <i>Shift Roster</i> &rarr; Employees log <i>Daily Punches</i> &rarr; HR reviews <i>Daily/Monthly Attendance</i> &rarr; HR makes adjustments via <i>Manual Attendance</i> or <i>Leave Correction</i>.
+            </li>
+            <li>
+                <span class="module-name">7. HR Management</span>
+                Handles internal communications and requests. 
+                <br><b>Flow:</b> Process <i>Requests (Attendance/Leave/Helpdesk)</i> &rarr; Publish company <i>Policies</i> &rarr; Generate <i>Letters</i> (Offer/Increment) &rarr; Send <i>Broadcast Alerts</i> or <i>Greetings</i> (Birthdays/Anniversaries).
+            </li>
+            <li>
+                <span class="module-name">8. Helpdesk</span>
+                Manages internal ticketing. Employees raise <i>Tickets</i> or <i>Access Requests</i>, and the respective department resolves them here.
+            </li>
+        </ul>
+    </div>
+
+    <div class="flow-arrow">⬇</div>
+
+    <!-- Phase 4 -->
+    <div class="phase-box">
+        <h2>Phase 4: Month-End Payroll Preparation</h2>
+        <p>Executed towards the end of the month to prepare accurate data for payroll processing.</p>
+        
+        <ul class="module-list">
+            <li>
+                <span class="module-name">9. Data Capture</span>
+                Captures all financial variables for the month. 
+                <br><b>Modules include:</b> <i>Salary Variables, Salary Units, Deductions, Income Tax (TDS), Extra Days, Extra Hours, OT Hours, Loans, IT Declarations, IT Exemptions, TDS Challans, and TDS Returns.</i> Ensure all data is captured before running payroll reports.
+            </li>
+        </ul>
+    </div>
+
+    <div class="flow-arrow">⬇</div>
+
+    <!-- Phase 5 -->
+    <div class="phase-box">
+        <h2>Phase 5: Performance, Rewards & Analytics</h2>
+        <p>Used periodically (Quarterly/Annually) for employee growth and management oversight.</p>
+        
+        <ul class="module-list">
+            <li>
+                <span class="module-name">10. Performance</span>
+                Appraisal tracking. Set up <i>Appraisal Periods</i>, define the <i>KRA & Goals Library</i>, gather <i>360° Feedback</i>, and finalize via <i>Manage Ratings</i>.
+            </li>
+            <li>
+                <span class="module-name">11. Rewards</span>
+                Boost morale by viewing the <i>Leaderboard</i>, giving <i>Badges</i>, distributing <i>Gifts</i>, or sending <i>Cheers</i>.
+            </li>
+            <li>
+                <span class="module-name">12. Dashboards & Reports</span>
+                For management review. View the visual <i>Dashboards (Overview, Attendance, Flight Risk, Org Chart)</i>. Use <i>Reports</i> to download granular CSV/PDF data for auditing and payroll finalization.
+            </li>
+        </ul>
+    </div>
+
+    <div class="flow-arrow">⬇</div>
+
+    <!-- Phase 6 -->
+    <div class="phase-box">
+        <h2>Phase 6: Employee Exit</h2>
+        <p>The final stage of the employee lifecycle.</p>
+        
+        <ul class="module-list">
+            <li>
+                <span class="module-name">13. Separation</span>
+                When an employee leaves, use this module to process their resignation, conduct exit workflows, calculate full and final settlements, and revoke system access.
+            </li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>Generated for HRMS Platform Usage. <br> <b>Tip:</b> Press Ctrl+P (or Cmd+P on Mac) to save this document as a PDF.</p>
+    </div>
+
+</body>
+</html>

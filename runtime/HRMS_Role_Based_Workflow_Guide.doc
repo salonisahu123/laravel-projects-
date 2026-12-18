@@ -1,0 +1,111 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>HRMS Role-Based User Guide</title>
+<style>
+    body { font-family: 'Calibri', sans-serif; line-height: 1.5; }
+    h1 { color: #2C3E50; text-align: center; font-size: 24pt; }
+    h2 { color: #2980B9; border-bottom: 1px solid #BDC3C7; padding-bottom: 5px; font-size: 18pt; margin-top: 30px; }
+    h3 { color: #34495E; font-size: 14pt; margin-top: 20px; }
+    p { font-size: 12pt; margin-bottom: 10px; }
+    ul { font-size: 12pt; margin-bottom: 15px; }
+    li { margin-bottom: 8px; }
+    .role-box { background-color: #ECF0F1; padding: 15px; border-left: 5px solid #2980B9; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<h1>HRMS Step-by-Step User Guide</h1>
+<p style="text-align: center;"><em>A simple, non-technical guide on how to use the HRMS software, categorized by user roles.</em></p>
+
+<br>
+
+<div class="role-box">
+    <h2>1. The Administrator (Admin)</h2>
+    <p><strong>Goal:</strong> To configure the system, set up company rules, and give access to other users.</p>
+    
+    <h3>Step 1: Company Setup</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>Setup Module</em></li>
+        <li><strong>What to do:</strong> This is the very first thing you do. Add your Company Details, define your Departments, Designations, and work Shifts. You also set up your Holiday Calendar and Leave Types here.</li>
+    </ul>
+
+    <h3>Step 2: User Access & Permissions</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>User Management</em></li>
+        <li><strong>What to do:</strong> Decide who gets to see what. First, create "Roles" (like HR Manager, Team Lead, Employee). Then, create "Users" and assign them these roles so they can log in.</li>
+    </ul>
+
+    <h3>Step 3: Monitoring the Company</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>Dashboards & Reports</em></li>
+        <li><strong>What to do:</strong> View a bird's-eye summary of the company. See the Organization Chart, monitor Attendance trends, and download full system reports.</li>
+    </ul>
+</div>
+
+<div class="role-box">
+    <h2>2. The HR / Staff User</h2>
+    <p><strong>Goal:</strong> To manage employees, track daily attendance, handle requests, and prepare payroll data.</p>
+    
+    <h3>Step 1: Adding Employees</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>Onboarding</em> OR <em>Bulk Updates</em></li>
+        <li><strong>What to do:</strong> Bring your workforce into the system. Use "Onboarding" to add a single employee manually. If you have many employees, use "Bulk Updates" to upload an Excel sheet with their details, bank information, and addresses all at once.</li>
+    </ul>
+
+    <h3>Step 2: Tracking Attendance</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>Attendance</em></li>
+        <li><strong>What to do:</strong> Every day, you can check the "Daily Punches" to see who is logged in. At the end of the month, check the "Monthly Attendance." If an employee forgot to punch in, you can fix it using "Manual Attendance" or "Leave Correction."</li>
+    </ul>
+
+    <h3>Step 3: Handling Employee Requests & Letters</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>HR Management</em></li>
+        <li><strong>What to do:</strong> Approve or reject leave requests. You can also upload company Policies, generate Offer/Increment Letters, and send out Broadcast Alerts (like "Office closed tomorrow") or Birthday Greetings.</li>
+    </ul>
+
+    <h3>Step 4: Month-End Payroll Preparation</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>Data Capture</em></li>
+        <li><strong>What to do:</strong> Before running payroll, you must gather the financial data. Enter any Extra Hours, overtime (OT), deductions, and Loans. Collect the employees' Income Tax (TDS) Declarations here.</li>
+    </ul>
+
+    <h3>Step 5: Employee Exit</h3>
+    <ul>
+        <li><strong>Go to:</strong> <em>Separation</em></li>
+        <li><strong>What to do:</strong> When an employee leaves the company, use this module to close their account, process their resignation, and calculate their final settlement.</li>
+    </ul>
+</div>
+
+<div class="role-box">
+    <h2>3. The Employee (Web Website & Mobile App)</h2>
+    <p><strong>Goal:</strong> To log their working hours, request time off, and communicate with HR effortlessly.</p>
+    
+    <h3>Activity 1: Logging Time (Punch In/Out)</h3>
+    <ul>
+        <li><strong>Where to do it:</strong> Web Dashboard or Mobile App Home Screen</li>
+        <li><strong>What to do:</strong> When you start work, simply click "Punch In." When you finish your day, click "Punch Out." The system will automatically calculate your working hours.</li>
+    </ul>
+
+    <h3>Activity 2: Applying for Leaves & Attendance Requests</h3>
+    <ul>
+        <li><strong>Where to do it:</strong> <em>HR Management -> Requests</em> (on Web) or <em>Leave Section</em> (on App)</li>
+        <li><strong>What to do:</strong> If you are sick or planning a vacation, submit a Leave Request. If you forgot to punch in yesterday, submit an Attendance Request for HR to approve.</li>
+    </ul>
+
+    <h3>Activity 3: Raising an IT or HR Issue</h3>
+    <ul>
+        <li><strong>Where to do it:</strong> <em>Helpdesk</em></li>
+        <li><strong>What to do:</strong> Need a new mouse? Have a question about your salary? Open a Helpdesk Ticket. It will directly alert the correct department to help you.</li>
+    </ul>
+
+    <h3>Activity 4: Performance and Rewards</h3>
+    <ul>
+        <li><strong>Where to do it:</strong> <em>Performance</em> and <em>Rewards</em></li>
+        <li><strong>What to do:</strong> During appraisal time, fill out your feedback forms and view your goals. You can also view the Leaderboard and see Badges or Cheers you have received from your team for doing a great job!</li>
+    </ul>
+</div>
+
+</body>
+</html>

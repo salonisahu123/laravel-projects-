@@ -1,0 +1,140 @@
+    public function monthlyAttendance(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'user_id' => 'required|exists:users,id',
+            'business_id' => 'required',
+            'month' => 'required|numeric|between:1,12',
+            'year' => 'required|numeric',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['status' => false, 'errors' => $validator->errors()], 422);
+        }
+
+        $employee = \App\Models\Employee::where('user_id', $request->user_id)->where('business_id', $request->business_id)->first();
+        if (!$employee) return response()->json(['status' => false, 'message' => 'Employee not found'], 404);
+
+        $month = $request->month;
+        $year = $request->year;
+        $startDate = \Carbon\Carbon::create($year, $month, 1)->startOfDay();
+        $endDate = $startDate->copy()->endOfMonth();
+
+        // 1. Fetch data
+        $holidays = \App\Models\Holiday::where('business_id', $request->business_id)
+                        ->whereBetween('date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])
+                        ->get();
+
+        $leaves = \App\Models\LeaveRequest::with('leaveType')->where('employee_id', $employee->id)
+                        ->where('status', 'Approved')
+                        ->where(function($q) use ($startDate, $endDate) {
+                            $q->whereBetween('from_date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])
+                              ->orWhereBetween('to_date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')]);
+                        })
+                        ->get();
+
+        $attendances = \App\Models\AttendanceDaily::with('details')->where('employee_id', $request->user_id)
+                        ->whereBetween('attendance_date', [$startDate->format('Y-m-d'), $endDate->format('Y-m-d')])
+                        ->get()->keyBy('attendance_date');
+
+        // 2. Build calendar
+        $calendar = [];
+        $counts = [
+            'present' => 0,
+            'absent' => 0,
+            'half_day' => 0,
+            'holiday' => 0,
+            'week_off' => 0,
+            'total_leaves' => 0,
+            'leave_breakdown' => [] // Will store dynamic counts like 'CL' => 2, 'Sick Leave' => 1
+        ];
+
+        $today = \Carbon\Carbon::today();
+
+        for ($date = $startDate->copy(); $date->lte($endDate); $date->addDay()) {
+            $dateStr = $date->format('Y-m-d');
+            $status = 'Absent'; // Default for past days
+            $leaveTypeName = null;
+            $holidayName = null;
+
+            // Check Holiday
+            $isHoliday = $holidays->firstWhere('date', $dateStr);
+            
+            // Check Leave
+            $isLeave = $leaves->first(function($leave) use ($dateStr) {
+                return $dateStr >= $leave->from_date && $dateStr <= $leave->to_date;
+            });
+
+            // Check Present
+            $attendance = $attendances->get($dateStr);
+
+            // Check Week Off (Sunday)
+            $isWeekOff = $date->isSunday();
+
+            if ($attendance && strtolower($attendance->status) !== 'absent') {
+                $status = strtolower($attendance->status) == 'half_day' ? 'Half Day' : 'Present';
+            } elseif ($isLeave) {
+                $status = 'Leave';
+                $leaveTypeName = $isLeave->leaveType ? $isLeave->leaveType->name : 'Other Leave';
+                $holidayName = $leaveTypeName;
+            } elseif ($isHoliday) {
+                $status = 'Holiday';
+                $holidayName = $isHoliday->name;
+            } elseif ($isWeekOff) {
+                $status = 'Week Off';
+                $holidayName = 'Sunday Off';
+            } elseif ($date->gt($today)) {
+                $status = 'Future';
+            }
+
+            // Increment counts only if date is past or today
+            if ($date->lte($today)) {
+                if ($status == 'Present') $counts['present']++;
+                if ($status == 'Half Day') $counts['half_day']++;
+                if ($status == 'Absent') $counts['absent']++;
+                if ($status == 'Holiday') $counts['holiday']++;
+                if ($status == 'Week Off') $counts['week_off']++;
+                
+                if ($status == 'Leave') {
+                    $counts['total_leaves']++;
+                    if (!isset($counts['leave_breakdown'][$leaveTypeName])) {
+                        $counts['leave_breakdown'][$leaveTypeName] = 0;
+                    }
+                    $counts['leave_breakdown'][$leaveTypeName]++;
+                }
+            }
+
+            // Extract punches
+            $punches = [];
+            $totalWorkingMinutes = 0;
+            if ($attendance && $attendance->details) {
+                foreach ($attendance->details as $detail) {
+                    $punches[] = [
+                        'punch_in_time' => $detail->punch_in_time ? \Carbon\Carbon::parse($detail->punch_in_time)->format('h:i A') : null,
+                        'punch_out_time' => $detail->punch_out_time ? \Carbon\Carbon::parse($detail->punch_out_time)->format('h:i A') : null,
+                        'punch_in_location' => $detail->punch_in_location,
+                        'punch_out_location' => $detail->punch_out_location,
+                        'punch_in_type' => $detail->punch_in_type,
+                        'punch_out_type' => $detail->punch_out_type,
+                        'status_daily' => $detail->status_daily
+                    ];
+                    $totalWorkingMinutes += (int)$detail->total_working_time;
+                }
+            }
+
+            $calendar[] = [
+                'date' => $dateStr,
+                'day' => $date->format('l'),
+                'status' => $status,
+                'detail_name' => $holidayName,
+                'total_working_minutes' => $totalWorkingMinutes,
+                'total_working_hours_formatted' => floor($totalWorkingMinutes / 60) . 'h ' . ($totalWorkingMinutes % 60) . 'm',
+                'punches' => $punches
+            ];
+        }
+
+        return response()->json([
+            'status' => true,
+            'summary' => $counts,
+            'calendar' => $calendar
+        ]);
+    }

@@ -1,0 +1,260 @@
+.salary-variable-page {
+    padding: 20px 24px;
+    background: #ffffff;
+    min-height: 100vh;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Breadcrumb */
+.breadcrumb-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.breadcrumb-back {
+    color: #e11d48;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.breadcrumb-back:hover {
+    color: #be123c;
+    text-decoration: underline;
+}
+
+.breadcrumb-sep {
+    color: #cbd5e1;
+}
+
+/* Page Header */
+.page-head {
+    margin-bottom: 20px;
+}
+
+.page-title {
+    margin: 0 0 4px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.page-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* Filter Row */
+.filter-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-box {
+    flex: 1;
+    min-width: 220px;
+    max-width: 300px;
+}
+
+.filter-box label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.filter-box select {
+    width: 100%;
+    height: 38px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0 12px;
+    background: #ffffff;
+    font-size: 13px;
+    color: #1e293b;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-box select:focus {
+    border-color: #133C5A;
+    box-shadow: 0 0 0 3px rgba(19, 60, 90, 0.08);
+}
+
+/* Action Row */
+.action-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+/* Month Pill */
+.month-pill-container {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    height: 38px;
+    overflow: hidden;
+}
+
+.month-nav-btn {
+    width: 36px;
+    height: 38px;
+    border: none;
+    background: #64748b;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.2s;
+}
+
+.month-nav-btn:hover {
+    background: #475569;
+}
+
+.month-pill-text {
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: 0.5px;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Employee Search */
+.employee-search {
+    width: 240px;
+    height: 38px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #1e293b;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.employee-search:focus {
+    border-color: #133C5A;
+    box-shadow: 0 0 0 3px rgba(19, 60, 90, 0.08);
+}
+
+/* Export Button */
+.export-btn {
+    height: 38px;
+    border: none;
+    border-radius: 6px;
+    padding: 0 18px;
+    background: #64748b;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.export-btn:hover {
+    background: #475569;
+}
+
+/* Table */
+.table-wrapper {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.salary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.salary-table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.salary-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.salary-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.salary-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.salary-table tfoot td {
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-top: 2px solid #e2e8f0;
+    font-size: 13px;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-end {
+    text-align: right !important;
+}
+
+.fw-bold {
+    font-weight: 600;
+}
+
+.empty-cell {
+    padding: 20px 16px !important;
+    color: #64748b;
+    font-size: 13px;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .filter-box {
+        max-width: 100%;
+    }
+    .employee-search {
+        width: 100%;
+    }
+}

@@ -1,0 +1,310 @@
+.pf-deduction-page {
+    padding: 24px;
+    background: #fff;
+    min-height: 85vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Breadcrumb */
+.breadcrumb-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.breadcrumb-back {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.breadcrumb-back:hover {
+    color: #1e293b;
+    text-decoration: underline;
+}
+
+.breadcrumb-sep {
+    color: #cbd5e1;
+}
+
+/* Page Head */
+.page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.page-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Help Button (Green Pill) */
+.help-btn {
+    height: 30px;
+    border: none;
+    border-radius: 20px;
+    padding: 0 14px;
+    background: #00a65a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 166, 90, 0.2);
+}
+
+.help-btn:hover {
+    background: #008d4c;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Filter Row */
+.filter-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.filter-box {
+    flex: 1;
+    min-width: 170px;
+    max-width: 240px;
+}
+
+.filter-box label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.filter-box select {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #d7dce3;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0 10px;
+    font-size: 12px;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.filter-box select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* Ignore NCP Days Checkbox */
+.checkbox-box {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding-bottom: 2px;
+}
+
+.ncp-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #1e293b;
+    cursor: pointer;
+    margin: 0;
+    user-select: none;
+}
+
+.ncp-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #3b82f6;
+    border-radius: 3px;
+}
+
+.ncp-info-icon {
+    color: #b91c1c;
+    font-size: 14px;
+    cursor: help;
+    line-height: 1;
+}
+
+/* Month Action Row */
+.month-action-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.month-pill-wrap {
+    display: flex;
+    align-items: center;
+    background: #71859f;
+    border-radius: 5px;
+    padding: 0;
+    height: 36px;
+    overflow: hidden;
+}
+
+.month-nav-btn {
+    width: 32px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s ease;
+}
+
+.month-nav-btn:hover {
+    background: rgba(0,0,0,0.15);
+}
+
+.month-btn-text {
+    min-width: 90px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    padding: 0 8px;
+    letter-spacing: 0.5px;
+}
+
+/* Action Buttons */
+.action-btn {
+    height: 36px;
+    border: none;
+    border-radius: 5px;
+    padding: 0 16px;
+    background: #71859f;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(113, 133, 159, 0.15);
+}
+
+.action-btn:hover {
+    background: #5a6e87;
+    transform: translateY(-1px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* Table Wrap */
+.pf-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.pf-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    min-width: 1300px;
+}
+
+.pf-table thead th {
+    height: 38px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1e293b;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.pf-table tbody td {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.pf-table tbody tr:hover td {
+    background: #fbfcfe;
+}
+
+.emp-name {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.emp-code {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.table-total-row td {
+    background: #f8fafc;
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 12.5px;
+    padding: 12px;
+}
+
+@media(max-width: 768px){
+    .filter-box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .checkbox-box {
+        width: 100%;
+    }
+
+    .month-action-row {
+        gap: 6px;
+    }
+
+    .action-btn,
+    .month-pill-wrap {
+        width: 100%;
+        justify-content: center;
+    }
+}

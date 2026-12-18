@@ -1,0 +1,2667 @@
+{
+    "info": {
+        "name": "Runtime HRMS API Collection",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "api\/shift-change-request",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/shift-change-request",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "shift-change-request"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/shift-change-request-list\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/shift-change-request-list\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "shift-change-request-list",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/approved-shift-change-list\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/approved-shift-change-list\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "approved-shift-change-list",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee-documents\/upload",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee-documents\/upload",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee-documents",
+                        "upload"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee-documents\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee-documents\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee-documents",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/document-types\/{business_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/document-types\/{business_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "document-types",
+                        "{business_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/leave-policies\/{business_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/leave-policies\/{business_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "leave-policies",
+                        "{business_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/maternity-policy",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/maternity-policy",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "maternity-policy"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/maternity-policy\/update",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/maternity-policy\/update",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "maternity-policy",
+                        "update"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/holidays\/{business_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/holidays\/{business_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "holidays",
+                        "{business_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee-profile\/{user_id}",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee-profile\/{user_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee-profile",
+                        "{user_id}"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/profile\/{user_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/profile\/{user_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "profile",
+                        "{user_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/profile\/{user_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/profile\/{user_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "profile",
+                        "{user_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/assets\/{user_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/assets\/{user_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "assets",
+                        "{user_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/permissions\/{user_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/permissions\/{user_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "permissions",
+                        "{user_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/register-face",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/register-face",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "register-face"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/verify-face",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/verify-face",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "verify-face"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/get-face\/{user_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/get-face\/{user_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "get-face",
+                        "{user_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/today-attendance\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/today-attendance\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "today-attendance",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/attendance-relaxation\/request",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/attendance-relaxation\/request",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "attendance-relaxation",
+                        "request"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/attendance-relaxation\/pending\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/attendance-relaxation\/pending\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "attendance-relaxation",
+                        "pending",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/attendance-relaxation\/approved\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/attendance-relaxation\/approved\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "attendance-relaxation",
+                        "approved",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/leave\/request",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/leave\/request",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "leave",
+                        "request"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/leave\/employee\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/leave\/employee\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "leave",
+                        "employee",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/leave\/approved\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/leave\/approved\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "leave",
+                        "approved",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/leave\/rejected\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/leave\/rejected\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "leave",
+                        "rejected",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/leave-types\/{business_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/leave-types\/{business_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "leave-types",
+                        "{business_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/login",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "login"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/logout",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/logout",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "logout"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/change-password",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/change-password",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "change-password"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/dashboard-summary",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/dashboard-summary",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "dashboard-summary"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/mark-viewed",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/mark-viewed",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "mark-viewed"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/app-settings\/{user_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/app-settings\/{user_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "app-settings",
+                        "{user_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/app-settings",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/app-settings",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "app-settings"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/hr-policies",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/hr-policies",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "hr-policies"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/missing-punch-request",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/missing-punch-request",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "missing-punch-request"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/missing-punch-request\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/missing-punch-request\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "missing-punch-request",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/approved-missing-punch-request\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/approved-missing-punch-request\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "approved-missing-punch-request",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/attendance\/{employee_id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/attendance\/{employee_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "attendance",
+                        "{employee_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/punch-in",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/punch-in",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "punch-in"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/punch-out",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/punch-out",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "punch-out"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/qr-punch",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/qr-punch",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "qr-punch"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/daily-attendance",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/daily-attendance",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "daily-attendance"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/monthly-attendance",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/monthly-attendance",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "monthly-attendance"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/face-punch-in",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/face-punch-in",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "face-punch-in"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/face-punch-out",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/face-punch-out",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "face-punch-out"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/attendance\/show\/{id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/attendance\/show\/{id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "attendance",
+                        "show",
+                        "{id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/biometric\/sync",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/biometric\/sync",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "biometric",
+                        "sync"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/notifications",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/notifications",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "notifications"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/notifications\/read",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/notifications\/read",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "notifications",
+                        "read"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/feed",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/feed",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "feed"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/post",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/post",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "post"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/{post_id}\/comment",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/{post_id}\/comment",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "{post_id}",
+                        "comment"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/{post_id}\/like",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/{post_id}\/like",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "{post_id}",
+                        "like"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/{post_id}",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/{post_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "{post_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/{post_id}",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/{post_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "{post_id}"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/comment\/{comment_id}",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/comment\/{comment_id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "comment",
+                        "{comment_id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/wall\/suggestions",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/wall\/suggestions",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "wall",
+                        "suggestions"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/ticket-categories",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/ticket-categories",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "ticket-categories"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/departments",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/departments",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "departments"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/create",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/create",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "create"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/my-raised",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/my-raised",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "my-raised"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/my-assigned",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/my-assigned",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "my-assigned"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/my-closed",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/my-closed",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "my-closed"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/{id}",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/{id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "{id}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/{id}\/reply",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/{id}\/reply",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "{id}",
+                        "reply"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/tickets\/{id}\/status",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/tickets\/{id}\/status",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "tickets",
+                        "{id}",
+                        "status"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/helpdesk-permission\/request",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/helpdesk-permission\/request",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "helpdesk-permission",
+                        "request"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/employee\/helpdesk-permission\/status",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/employee\/helpdesk-permission\/status",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "employee",
+                        "helpdesk-permission",
+                        "status"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/user",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/user",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "user"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/alerts\/dashboard",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/alerts\/dashboard",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "alerts",
+                        "dashboard"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/alerts",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/alerts",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "alerts"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/alerts\/broadcast",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/alerts\/broadcast",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "alerts",
+                        "broadcast"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/alerts\/{id}\/read",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/alerts\/{id}\/read",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "alerts",
+                        "{id}",
+                        "read"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/alerts\/{id}\/resolve",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/alerts\/{id}\/resolve",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "alerts",
+                        "{id}",
+                        "resolve"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/alert-rules",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/alert-rules",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "alert-rules"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "api\/alert-rules\/{id}",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/api\/alert-rules\/{id}",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "api",
+                        "alert-rules",
+                        "{id}"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "iclock\/cdata",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/iclock\/cdata",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "iclock",
+                        "cdata"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "iclock\/getrequest",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/iclock\/getrequest",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "iclock",
+                        "getrequest"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "iclock\/cdata",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application\/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application\/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "https:\/\/somya.acttconnect.com\/iclock\/cdata",
+                    "host": [
+                        "somya",
+                        "acttconnect",
+                        "com"
+                    ],
+                    "path": [
+                        "iclock",
+                        "cdata"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\t\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "response": []
+        }
+    ]
+}

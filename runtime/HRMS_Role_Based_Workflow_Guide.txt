@@ -1,0 +1,79 @@
+
+HRMS Step-by-Step User Guide
+A comprehensive, non-technical guide on how to configure and use the HRMS software, categorized by user roles.
+
+--------------------------------------------------
+1. THE ADMINISTRATOR (Admin)
+Goal: To configure the system, add businesses, set up company rules, and give access to other users.
+
+Step 1: Adding Your Business (First Time Setup)
+Before you can configure anything else, you must register your company into the system.
+- Go to: The Top Right Corner of the screen and click on your "User Profile Icon".
+- What to do: A dropdown menu will open. Click on "Business List". From here, select the option to "Add Business" to register your core business details into the software.
+
+Step 2: Configuring Company Units & Addresses
+Once the business is added, you need to tell the system where your offices are located.
+- Go to: The left sidebar menu and click on "Setup". 
+- What to do: Scroll down to the 3rd last option in the Setup menu (Units / Addresses). Click here to add your specific office locations, branch units, and physical addresses.
+
+Step 3: Detailed Setup Configuration (Completing the Rules)
+Now you must define the structure of your company. In the same "Setup" menu on the left sidebar, please go through the other modules one by one:
+- Departments: Create your company's departments (e.g., IT, Sales, HR, Accounts).
+- Designations: Add job titles for your employees (e.g., Software Engineer, Sales Manager).
+- Shifts: Define the standard working hours and shifts for your staff.
+- Holiday Calendar: Add the public and company holidays for the current year.
+- Leave Types: Define the leave categories like Casual Leave, Sick Leave, Earned Leave, etc.
+
+Step 4: User Access & Permissions
+- Go to: "User Management" on the left sidebar.
+- What to do: Decide who gets access to the software. First, create "Roles" (like HR Manager, Team Lead, Employee) and select what screens they can see. Then, create "Users", enter their email, and assign them one of these roles so they can log in securely.
+
+Step 5: Monitoring the Company
+- Go to: Dashboards & Reports
+- What to do: Once the system is running, the Admin can use Dashboards to view a bird's-eye summary of the company. See the Organization Chart, monitor Attendance trends, and download full system reports.
+
+
+--------------------------------------------------
+2. THE HR / STAFF USER
+Goal: To manage employees, track daily attendance, handle requests, and prepare payroll data.
+
+Step 1: Adding Employees
+- Go to: Onboarding OR Bulk Updates
+- What to do: Bring your workforce into the system. Use "Onboarding" to add a single employee manually. If you have many employees, use "Bulk Updates" to upload an Excel sheet with their details, bank information, and addresses all at once.
+
+Step 2: Tracking Attendance
+- Go to: Attendance
+- What to do: Every day, you can check the "Daily Punches" to see who is logged in. At the end of the month, check the "Monthly Attendance." If an employee forgot to punch in, you can fix it using "Manual Attendance" or "Leave Correction."
+
+Step 3: Handling Employee Requests & Letters
+- Go to: HR Management
+- What to do: Approve or reject leave requests. You can also upload company Policies, generate Offer/Increment Letters, and send out Broadcast Alerts (like "Office closed tomorrow") or Birthday Greetings.
+
+Step 4: Month-End Payroll Preparation
+- Go to: Data Capture
+- What to do: Before running payroll, you must gather the financial data. Enter any Extra Hours, overtime (OT), deductions, and Loans. Collect the employees' Income Tax (TDS) Declarations here.
+
+Step 5: Employee Exit
+- Go to: Separation
+- What to do: When an employee leaves the company, use this module to close their account, process their resignation, and calculate their final settlement.
+
+
+--------------------------------------------------
+3. THE EMPLOYEE (Web Website & Mobile App)
+Goal: To log their working hours, request time off, and communicate with HR effortlessly.
+
+Activity 1: Logging Time (Punch In/Out)
+- Where to do it: Web Dashboard or Mobile App Home Screen
+- What to do: When you start work, simply click "Punch In." When you finish your day, click "Punch Out." The system will automatically calculate your working hours.
+
+Activity 2: Applying for Leaves & Attendance Requests
+- Where to do it: "HR Management -> Requests" (on Web) or "Leave Section" (on App)
+- What to do: If you are sick or planning a vacation, submit a Leave Request. If you forgot to punch in yesterday, submit an Attendance Request for HR to approve.
+
+Activity 3: Raising an IT or HR Issue
+- Where to do it: Helpdesk
+- What to do: Need a new mouse? Have a question about your salary? Open a Helpdesk Ticket. It will directly alert the correct department to help you.
+
+Activity 4: Performance and Rewards
+- Where to do it: Performance and Rewards
+- What to do: During appraisal time, fill out your feedback forms and view your goals. You can also view the Leaderboard and see Badges or Cheers you have received from your team for doing a great job!
