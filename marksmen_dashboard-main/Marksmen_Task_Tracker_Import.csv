@@ -1,0 +1,12 @@
+﻿"Project Name","Start Date","Completed Date",Task,Status,Remarks
+"Marksmen Dashboard",14/10/2026,15/10/2026,"Admin Authentication & Role Authorization System",Completed,"Admin login, Bcrypt hashing, AdminMiddleware authorization, change password module, session security."
+"Marksmen Dashboard",15/10/2026,17/10/2026,"Admin Control Center & KPI Analytics Dashboard",Completed,"KPI cards (Categories, Gallery, Enquiries, Jobs, Candidates, Clients), dynamic Customer Activity & Recruitment feeds."
+"Marksmen Dashboard",17/10/2026,19/10/2026,"Media Gallery & Gallery Categories Module",Completed,"Gallery category taxonomy, media item CRUD, multi-image upload, category linking, and visibility toggle."
+"Marksmen Dashboard",19/10/2026,21/10/2026,"Product Catalog & Product Categories Management",Completed,"Product category hierarchy, complete Product CRUD with specs, image uploads, and brand showcase integration."
+"Marksmen Dashboard",21/10/2026,23/10/2026,"Journals & Company News/Articles Module",Completed,"Journal article CRUD, rich editorial content management, featured thumbnail upload, and publishing workflow."
+"Marksmen Dashboard",23/10/2026,24/10/2026,"Clients, Partners Network & Testimonials Module",Completed,"Enterprise client logos directory, partner showcase, client testimonial management with ratings and reviews."
+"Marksmen Dashboard",24/10/2026,26/10/2026,"Product Enquiries Management & Excel/CSV Export",Completed,"Lead tracking table, detail view, status update (New/Contacted/Closed), and direct Excel/CSV streamed export with UTF-8 BOM."
+"Marksmen Dashboard",25/10/2026,26/10/2026,"Contact Enquiries Management & Excel/CSV Export",Completed,"Contact message management, search & date filters, status tracking, and streamed CSV/Excel export functionality."
+"Marksmen Dashboard",26/10/2026,27/10/2026,"Job Openings & Career Postings Management",Completed,"Job opening CRUD (department, location, type, experience, deadline, JD), active/closed status toggle."
+"Marksmen Dashboard",26/10/2026,27/10/2026,"Candidate Applications Pipeline & Resume Download",Completed,"Job applicant review list, application status workflow (Reviewing/Shortlisted/Hired), and direct resume download."
+"Marksmen Dashboard",14/10/2026,27/10/2026,"User/Candidate Portal & Frontend Website Integration",Completed,"Candidate auth & dashboard, public brand pages, online enquiry forms, and legacy storage route compatibility."
