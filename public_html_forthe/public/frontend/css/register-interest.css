@@ -1,0 +1,458 @@
+/*====================================================
+REGISTER INTEREST - EXACT DESIGN REPLICATION WITH SELECT2 TEAL PILLS
+====================================================*/
+
+.register-interest-page {
+    padding: 50px 0 90px !important;
+    background-color: #f9f6f0 !important;
+    min-height: 85vh;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    color: #17352d !important;
+}
+
+.register-interest-page .container {
+    width: 100% !important;
+    max-width: 880px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+}
+
+/* Header & Titles */
+.register-interest-page .ri-header {
+    margin-bottom: 25px !important;
+}
+
+.register-interest-page .ri-header h1 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 42px !important;
+    font-weight: 700 !important;
+    color: #17352d !important;
+    margin-bottom: 10px !important;
+    line-height: 1.2 !important;
+}
+
+.register-interest-page .ri-header p {
+    font-size: 16px !important;
+    color: #556b63 !important;
+    line-height: 1.6 !important;
+}
+
+/* Progress Lines */
+.register-interest-page .ri-progress {
+    display: flex !important;
+    gap: 12px !important;
+    margin-bottom: 25px !important;
+}
+
+.register-interest-page .ri-progress .progress-line {
+    flex: 1 !important;
+    height: 4px !important;
+    background: #eae3d5 !important;
+    border-radius: 4px !important;
+    transition: all 0.3s ease !important;
+}
+
+.register-interest-page .ri-progress .progress-line.active {
+    background: #17352d !important;
+}
+
+/* Floating Form Card Container */
+.register-interest-page .ri-card {
+    background: #fdfbf7 !important;
+    border: 1px solid #e6ddd0 !important;
+    border-radius: 24px !important;
+    padding: 42px 42px 35px 42px !important;
+    box-shadow: 0 15px 45px rgba(23, 53, 45, 0.05) !important;
+    margin-top: 15px !important;
+}
+
+@media (max-width: 768px) {
+    .register-interest-page .ri-card {
+        padding: 28px 20px !important;
+        border-radius: 18px !important;
+    }
+}
+
+/* Step Visibility Control */
+.register-interest-page .step {
+    display: none !important;
+}
+
+.register-interest-page .step.active {
+    display: block !important;
+    animation: riFadeUp 0.35s ease !important;
+}
+
+@keyframes riFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Step Header */
+.register-interest-page .step-header h2 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 34px !important;
+    font-weight: 700 !important;
+    color: #17352d !important;
+    margin-bottom: 8px !important;
+    letter-spacing: -0.02em !important;
+}
+
+.register-interest-page .step-header p {
+    font-size: 15px !important;
+    color: #556b63 !important;
+    line-height: 1.5 !important;
+    margin-bottom: 28px !important;
+}
+
+/* Grid Layout */
+.register-interest-page .ri-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 22px 28px !important;
+}
+
+@media (max-width: 768px) {
+    .register-interest-page .ri-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+}
+
+.register-interest-page .full-width {
+    grid-column: 1 / -1 !important;
+}
+
+/* Form Groups & Labels */
+.register-interest-page .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    margin-bottom: 0 !important;
+}
+
+.register-interest-page .form-group label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #17352d !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    margin-bottom: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.register-interest-page .form-group label span.opt-span {
+    font-weight: 400 !important;
+    color: #778880 !important;
+    font-size: 13px !important;
+    margin-left: 4px !important;
+    text-transform: lowercase !important;
+}
+
+.register-interest-page .form-group label span.req-star {
+    color: #dc3545 !important;
+    font-weight: 700 !important;
+    margin-left: 2px !important;
+}
+
+/* Input Fields & Select Boxes - EXCLUDE SELECT2 INTERNAL TEXTAREA & HIDDEN SELECTS */
+.register-interest-page .form-group input[type="text"],
+.register-interest-page .form-group input[type="email"],
+.register-interest-page .form-group input[type="tel"],
+.register-interest-page .form-group select:not(.select2-hidden-accessible):not(.select2-multi),
+.register-interest-page .form-group textarea:not(.select2-search__field) {
+    width: 100% !important;
+    height: 50px !important;
+    padding: 0 18px !important;
+    background-color: #f3efe6 !important;
+    border: 1px solid #e3dcce !important;
+    border-radius: 14px !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    font-family: 'DM Sans', sans-serif !important;
+    color: #17352d !important;
+    outline: none !important;
+    transition: all 0.25s ease !important;
+    box-shadow: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+}
+
+.register-interest-page .form-group select:not(.select2-hidden-accessible):not(.select2-multi) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2317352d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 18px center !important;
+    background-size: 14px !important;
+    padding-right: 44px !important;
+    cursor: pointer !important;
+}
+
+.register-interest-page .form-group textarea:not(.select2-search__field) {
+    height: auto !important;
+    min-height: 120px !important;
+    padding: 14px 18px !important;
+    resize: vertical !important;
+    line-height: 1.5 !important;
+}
+
+.register-interest-page .form-group input::placeholder,
+.register-interest-page .form-group textarea::placeholder {
+    color: #8c9993 !important;
+    font-weight: 400 !important;
+}
+
+.register-interest-page .form-group input:focus,
+.register-interest-page .form-group select:focus,
+.register-interest-page .form-group textarea:focus {
+    background-color: #ffffff !important;
+    border-color: #17352d !important;
+    box-shadow: 0 0 0 3px rgba(23, 53, 45, 0.12) !important;
+}
+
+/* Error States */
+.register-interest-page .input-error {
+    border-color: #dc3545 !important;
+    background-color: #fff8f8 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12) !important;
+}
+
+.register-interest-page .text-danger {
+    color: #dc3545 !important;
+    font-size: 13px !important;
+    margin-top: 5px !important;
+    display: block !important;
+    font-weight: 500 !important;
+}
+
+/* Step Footer & Buttons */
+.register-interest-page .step-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 35px !important;
+    padding-top: 20px !important;
+    border-top: none !important;
+}
+
+.register-interest-page .step-count {
+    font-size: 14px !important;
+    color: #64746d !important;
+}
+
+.register-interest-page .step-count strong {
+    color: #17352d !important;
+}
+
+.register-interest-page .continue-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 13px 30px !important;
+    height: 48px !important;
+    border: none !important;
+    border-radius: 30px !important;
+    background: #102d24 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 4px 15px rgba(16, 45, 36, 0.15) !important;
+}
+
+.register-interest-page .continue-btn:hover {
+    background: #091e18 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(16, 45, 36, 0.25) !important;
+}
+
+.register-interest-page .prev-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    color: #17352d !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    padding: 10px 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+.register-interest-page .prev-btn:hover {
+    color: #b88a44 !important;
+}
+
+/* ABSOLUTE HIDE ON HIDDEN SELECT2 ACCESSORIES */
+.register-interest-page select.select2-hidden-accessible,
+.register-interest-page .form-group select.select2-hidden-accessible {
+    border: 0 !important;
+    clip: rect(0, 0, 0, 0) !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: absolute !important;
+    width: 1px !important;
+    white-space: nowrap !important;
+}
+
+/* SELECT2 CONTAINER - SLEEK DYNAMIC HEIGHT MATCHING INPUTS */
+.register-interest-page .select2-container {
+    width: 100% !important;
+    display: block !important;
+}
+
+.register-interest-page .select2-container--default .select2-selection--multiple {
+    background-color: #f3efe6 !important;
+    border: 1px solid #e3dcce !important;
+    border-radius: 14px !important;
+    min-height: 50px !important;
+    height: auto !important;
+    padding: 3px 10px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 15px !important;
+    color: #17352d !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+}
+
+.register-interest-page .select2-container--default.select2-container--focus .select2-selection--multiple {
+    background-color: #ffffff !important;
+    border-color: #17352d !important;
+    box-shadow: 0 0 0 3px rgba(23, 53, 45, 0.12) !important;
+}
+
+.register-interest-page .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+/* PILL TAGS - COLOR #1d5740 WITH DIVIDER | AND ABSOLUTE RIGHT CROSS × */
+.register-interest-page .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    position: relative !important;
+    background-color: #1d5740 !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 20px !important;
+    padding: 4px 28px 4px 12px !important; /* Right padding 28px for cross */
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    font-family: 'DM Sans', sans-serif !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 3px 4px 3px 0 !important;
+    box-shadow: 0 2px 5px rgba(29, 87, 64, 0.18) !important;
+}
+
+/* PILL TEXT ON LEFT */
+.register-interest-page .select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+    color: #ffffff !important;
+    padding-right: 0 !important;
+}
+
+/* REMOVE CROSS × PINNED ABSOLUTE TO THE RIGHT WITH VERTICAL DIVIDER LINE | */
+.register-interest-page .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    position: absolute !important;
+    right: 8px !important;
+    left: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    padding: 0 0 0 6px !important;
+    border: none !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.4) !important; /* Divider Line | */
+    background: transparent !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+    float: none !important;
+}
+
+.register-interest-page .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+    background-color: transparent !important;
+    color: #ffcccc !important;
+}
+
+/* INLINE SEARCH FIELD COMPACT HEIGHT */
+.register-interest-page .select2-container--default .select2-search--inline {
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.register-interest-page .select2-container--default .select2-search--inline .select2-search__field,
+.register-interest-page .form-group textarea.select2-search__field {
+    min-height: 24px !important;
+    height: 24px !important;
+    max-height: 24px !important;
+    resize: none !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 4px !important;
+    margin: 0 !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 14px !important;
+    color: #17352d !important;
+}
+
+/* DROPDOWN MENU */
+.register-interest-page .select2-dropdown {
+    background-color: #ffffff !important;
+    border: 1px solid #e3dcce !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+    overflow: hidden !important;
+    z-index: 99999 !important;
+    margin-top: 4px !important;
+}
+
+.register-interest-page .select2-results__option {
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    color: #222222 !important;
+    border-bottom: 1px solid #f4f0e8 !important;
+}
+
+.register-interest-page .select2-results__option:last-child {
+    border-bottom: none !important;
+}
+
+.register-interest-page .select2-results__option--highlighted[aria-selected] {
+    background-color: #f2eee5 !important;
+    color: #17352d !important;
+    font-weight: 500 !important;
+}
+
+.register-interest-page .select2-results__option[aria-selected="true"] {
+    background-color: #e6ded0 !important;
+    color: #1d5740 !important;
+    font-weight: 600 !important;
+}

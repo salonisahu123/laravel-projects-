@@ -1,0 +1,387 @@
+@extends('admin.layouts.app')
+
+@section('title', 'Edit Job')
+
+@section('content')
+
+@include('admin.partials.breadcrumb', [
+    'title' => 'Edit Job',
+    'breadcrumb' => [
+        ['name' => 'Dashboard', 'url' => route('dashboard')],
+        ['name' => 'Job List', 'url' => route('job-portal.job-listings.index')],
+        ['name' => 'Edit Job']
+    ]
+])
+
+<div class="content-wrapper">
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Edit Job</h4>
+
+            <a href="{{ route('job-portal.job-listings.index') }}"
+               class="btn btn-sm btn-light border">
+                Back
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  action="{{ route('job-portal.job-listings.update', $jobListing->id) }}">
+
+                @csrf
+                @method('PUT')
+
+                <div class="row">
+
+                    @if($isSuperAdmin)
+                        {{-- Recruiter - only Super Admin --}}
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                Recruiter
+                            </label>
+
+                            <select name="job_recruiter_id"
+                                    class="form-control @error('job_recruiter_id') is-invalid @enderror">
+                                <option value="">Select Recruiter</option>
+
+                                @foreach($jobRecruiters as $jobRecruiter)
+                                    <option value="{{ $jobRecruiter->id }}"
+                                        {{ old('job_recruiter_id', $jobListing->job_recruiter_id) == $jobRecruiter->id ? 'selected' : '' }}>
+                                        {{ $jobRecruiter->first_name ?? '' }}
+                                        {{ $jobRecruiter->last_name ?? '' }}
+
+                                        @if(empty($jobRecruiter->first_name) && empty($jobRecruiter->last_name))
+                                            Recruiter #{{ $jobRecruiter->id }}
+                                        @endif
+                                    </option>
+                                @endforeach
+                            </select>
+
+                            @error('job_recruiter_id')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+                    @endif
+                    
+                    @if($isSuperAdmin || $canSelectProperty)
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Property
+                        </label>
+                
+                        <select name="property_listing_id"
+                                class="form-control @error('property_listing_id') is-invalid @enderror">
+                
+                            <option value="">Select Property</option>
+                
+                            @foreach($properties as $property)
+                                <option value="{{ $property->id }}"
+                                    {{ old('property_listing_id', $jobListing->property_listing_id) == $property->id ? 'selected' : '' }}>
+                                    {{ $property->property_title }}
+                                </option>
+                            @endforeach
+                
+                        </select>
+                
+                        @error('property_listing_id')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+                
+                @endif
+
+                    {{-- Job Title --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Job Title <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="job_title"
+                               value="{{ old('job_title', $jobListing->job_title) }}"
+                               class="form-control @error('job_title') is-invalid @enderror"
+                               placeholder="Example: Hotel Manager"
+                               required>
+
+                        @error('job_title')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Company Name --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Company Name
+                        </label>
+
+                        <input type="text"
+                               name="company_name"
+                               value="{{ old('company_name', $jobListing->company_name) }}"
+                               class="form-control @error('company_name') is-invalid @enderror"
+                               placeholder="Example: Taj Hotels">
+
+                        @error('company_name')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                 {{-- Job Category --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Job Category
+                        </label>
+
+                        <select name="job_category_id"
+                                id="job_category_id"
+                                class="form-control @error('job_category_id') is-invalid @enderror">
+                            <option value="">Select Job Category</option>
+
+                            @foreach($jobCategories as $jobCategory)
+                                <option value="{{ $jobCategory->id }}"
+                                    {{ old('job_category_id', $jobListing->job_category_id) == $jobCategory->id ? 'selected' : '' }}>
+                                    {{ $jobCategory->name }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        @error('job_category_id')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+                    
+                    {{-- Job Role --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Job Role
+                        </label>
+                    
+                        <select name="job_role_id"
+                                id="job_role_id"
+                                class="form-control @error('job_role_id') is-invalid @enderror">
+                    
+                            <option value="">Select Job Role</option>
+                    
+                            @foreach($jobRoles as $jobRole)
+                                <option value="{{ $jobRole->id }}"
+                                        data-category="{{ $jobRole->job_category_id }}"
+                                        {{ old('job_role_id', $jobListing->job_role_id) == $jobRole->id ? 'selected' : '' }}>
+                                    {{ $jobRole->name }}
+                                </option>
+                            @endforeach
+                    
+                        </select>
+                    
+                        @error('job_role_id')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Location --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Location
+                        </label>
+
+                        <input type="text"
+                               name="location"
+                               value="{{ old('location', $jobListing->location) }}"
+                               class="form-control @error('location') is-invalid @enderror"
+                               placeholder="Example: Mumbai">
+
+                        @error('location')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Job Type --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Job Type
+                        </label>
+
+                        <select name="job_type"
+                                class="form-control @error('job_type') is-invalid @enderror">
+                            <option value="">Select Job Type</option>
+
+                            <option value="Full Time"
+                                {{ old('job_type', $jobListing->job_type) == 'Full Time' ? 'selected' : '' }}>
+                                Full Time
+                            </option>
+
+                            <option value="Part Time"
+                                {{ old('job_type', $jobListing->job_type) == 'Part Time' ? 'selected' : '' }}>
+                                Part Time
+                            </option>
+
+                            <option value="Contract"
+                                {{ old('job_type', $jobListing->job_type) == 'Contract' ? 'selected' : '' }}>
+                                Contract
+                            </option>
+
+                            <option value="Internship"
+                                {{ old('job_type', $jobListing->job_type) == 'Internship' ? 'selected' : '' }}>
+                                Internship
+                            </option>
+                        </select>
+
+                        @error('job_type')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Salary Range --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Salary Range
+                        </label>
+
+                        <input type="text"
+                               name="salary_range"
+                               value="{{ old('salary_range', $jobListing->salary_range) }}"
+                               class="form-control @error('salary_range') is-invalid @enderror"
+                               placeholder="Example: ₹30,000 - ₹50,000">
+
+                        @error('salary_range')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Experience Required --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Experience Required
+                        </label>
+
+                        <input type="text"
+                               name="experience_required"
+                               value="{{ old('experience_required', $jobListing->experience_required) }}"
+                               class="form-control @error('experience_required') is-invalid @enderror"
+                               placeholder="Example: 2-5 Years">
+
+                        @error('experience_required')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Skills --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Skills
+                        </label>
+
+                        <input type="text"
+                               name="skills"
+                               value="{{ old('skills', $jobListing->skills) }}"
+                               class="form-control @error('skills') is-invalid @enderror"
+                               placeholder="Example: Communication, Team Management">
+
+                        @error('skills')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Application Deadline --}}
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">
+                            Application Deadline
+                        </label>
+
+                        <input type="date"
+                               name="application_deadline"
+                               value="{{ old('application_deadline', $jobListing->application_deadline) }}"
+                               class="form-control @error('application_deadline') is-invalid @enderror">
+
+                        @error('application_deadline')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    {{-- Job Description --}}
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-bold">
+                            Job Description
+                        </label>
+
+                        <textarea name="job_description"
+                                  rows="5"
+                                  class="form-control @error('job_description') is-invalid @enderror"
+                                  placeholder="Write job details...">{{ old('job_description', $jobListing->job_description) }}</textarea>
+
+                        @error('job_description')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{{ route('job-portal.job-listings.index') }}"
+                       class="btn btn-light border">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="btn text-white"
+                            style="background:#1a3d26;">
+                        Update Job
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const categorySelect = document.getElementById('job_category_id');
+    const roleSelect = document.getElementById('job_role_id');
+
+    if (!categorySelect || !roleSelect) {
+        return;
+    }
+
+    const roleOptions = Array.from(roleSelect.options);
+
+    function filterJobRoles() {
+        const selectedCategory = categorySelect.value;
+        const selectedRole = roleSelect.value;
+
+        roleSelect.innerHTML = '';
+
+        roleOptions.forEach(function (option) {
+            if (
+                option.value === '' ||
+                option.dataset.category === selectedCategory
+            ) {
+                roleSelect.appendChild(option);
+            }
+        });
+
+        const selectedRoleExists = Array.from(roleSelect.options)
+            .some(function (option) {
+                return option.value === selectedRole;
+            });
+
+        roleSelect.value = selectedRoleExists ? selectedRole : '';
+    }
+
+    categorySelect.addEventListener('change', function () {
+        roleSelect.value = '';
+        filterJobRoles();
+    });
+
+    filterJobRoles();
+});
+</script>
+@endpush
