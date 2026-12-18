@@ -1,0 +1,625 @@
+/* ==========================================================================
+   SCOPED RESEARCH & DEVELOPMENT (R&D) PAGE STYLES (CSE RESPARK UI FOR SRGI PHARMACY)
+   Theme: Royal Navy (var(--color-navy-900) / var(--color-navy-700)) & Pharmacy Logo Crest Gold (var(--color-accent) / var(--color-accent-hover))
+   ========================================================================== */
+
+.page-banner {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  color: var(--color-text-inverse);
+  border-bottom: 3px solid var(--color-accent-warm);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+  padding: clamp(44px, 5vw, 64px) 0;
+  text-align: left;
+}
+
+.page-banner::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -100px;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.banner-title {
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  margin: 0;
+}
+
+.banner-subtitle {
+  color: var(--color-accent-bright);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.banner-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.banner-breadcrumb a {
+  color: var(--color-accent-bright);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.banner-breadcrumb a:hover {
+  color: var(--color-text-inverse);
+  text-decoration: underline;
+}
+
+.about-hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  background: rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(8px);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ==========================================================================
+   IITM RESEARCH PARK (RESPARK) STYLE R&D PAGE
+   ========================================================================== */
+.respark-wrapper {
+  padding-top: 40px;
+  padding-bottom: 70px;
+}
+
+/* Respark Hero Intro Banner */
+.respark-hero-banner {
+  background: var(--color-bg-surface);
+  border-radius: 16px;
+  padding: 45px 40px;
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent, var(--color-accent));
+  margin-bottom: 45px;
+}
+
+.respark-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: rgba(11, 37, 69, 0.08);
+  color: var(--primary-blue, var(--color-navy-900));
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 18px;
+}
+
+.respark-badge i {
+  color: var(--color-accent-warm);
+}
+
+.respark-headline {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-blue, var(--color-navy-900));
+  line-height: 1.3;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.respark-lead {
+  font-size: 1.02rem;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  max-width: 950px;
+  margin-bottom: 25px;
+}
+
+.respark-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.respark-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: var(--color-bg-public);
+  border: 1px solid var(--color-border);
+  color: var(--primary-blue, var(--color-navy-900));
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.respark-pill-item i {
+  color: var(--color-accent-hover, var(--color-accent-hover));
+}
+
+.respark-pill-item:hover {
+  background: var(--primary-blue, var(--color-navy-900));
+  color: var(--color-text-inverse);
+}
+
+.respark-pill-item:hover i {
+  color: var(--color-accent-bright);
+}
+
+/* Counters Row (Respark Metrics) */
+.respark-counters-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-bottom: 55px;
+}
+
+.respark-counter-card {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  color: var(--color-text-inverse);
+  padding: 26px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, 0.12);
+  border-bottom: 3px solid var(--color-accent-warm);
+  text-align: center;
+  transition: transform var(--transition-slow);
+}
+
+.respark-counter-card:hover {
+  transform: translateY(-5px);
+}
+
+.respark-counter-card i {
+  font-size: 1.6rem;
+  color: var(--color-accent-bright);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.respark-counter-number {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: var(--font-heading, inherit);
+  display: block;
+  line-height: 1.2;
+}
+
+.respark-counter-label {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  letter-spacing: 0.4px;
+  margin-top: 6px;
+  display: block;
+  text-transform: uppercase;
+}
+
+/* The 4 Core Pillars of R&D Section */
+.respark-section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.respark-section-title span {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-warning-icon);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.respark-section-title h2 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--primary-blue, var(--color-navy-900));
+  margin-bottom: 12px;
+}
+
+.respark-section-title p {
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.respark-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.respark-pillar-card {
+  background: var(--color-bg-surface);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 22px rgba(11, 37, 69, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s ease;
+}
+
+.respark-pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(11, 37, 69, 0.12);
+  border-color: var(--color-border-strong);
+}
+
+.respark-pillar-img-box {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.respark-pillar-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.respark-pillar-card:hover .respark-pillar-img-box img {
+  transform: scale(1.06);
+}
+
+.respark-pillar-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(11, 37, 69, 0.85);
+  color: var(--color-text-inverse);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.respark-pillar-badge i {
+  color: var(--color-accent-warm);
+}
+
+.respark-pillar-body {
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.respark-pillar-body h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-blue, var(--color-navy-900));
+  margin-bottom: 12px;
+}
+
+.respark-pillar-body p {
+  color: var(--color-text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.respark-pillar-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.respark-pillar-points li {
+  font-size: 0.88rem;
+  color: var(--color-text-slate);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.respark-pillar-points li i {
+  color: var(--color-accent-hover, var(--color-accent-hover));
+  font-size: 0.82rem;
+}
+
+.respark-pillar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-blue, var(--color-navy-900));
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  margin-top: auto;
+  transition: color var(--transition-base);
+}
+
+.respark-pillar-link:hover {
+  color: var(--color-warning-icon);
+}
+
+.respark-pillar-link i {
+  transition: transform var(--transition-base);
+}
+
+.respark-pillar-link:hover i {
+  transform: translateX(4px);
+}
+
+/* Centres of Excellence (CoE) Grid */
+.respark-coe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.respark-coe-card {
+  background: var(--color-bg-surface);
+  border-radius: 14px;
+  padding: 28px 24px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 16px rgba(11, 37, 69, 0.05);
+  transition: all var(--transition-slow);
+  display: flex;
+  flex-direction: column;
+}
+
+.respark-coe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(11, 37, 69, 0.1);
+  border-color: var(--color-accent);
+}
+
+.respark-coe-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: rgba(11, 37, 69, 0.08);
+  color: var(--primary-blue, var(--color-navy-900));
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: all var(--transition-slow);
+}
+
+.respark-coe-card:hover .respark-coe-icon {
+  background: var(--primary-blue, var(--color-navy-900));
+  color: var(--color-accent-bright);
+}
+
+.respark-coe-card h4 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--primary-blue, var(--color-navy-900));
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.respark-coe-card p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* IPR, Patents & Publications Row */
+.respark-ipr-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.respark-ipr-box {
+  background: var(--color-bg-surface);
+  border-radius: 16px;
+  padding: 34px 30px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.06);
+}
+
+.respark-ipr-box h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-blue, var(--color-navy-900));
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.respark-ipr-box h3 i {
+  color: var(--color-accent-hover, var(--color-accent-hover));
+}
+
+.respark-ipr-box p {
+  color: var(--color-text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.respark-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.respark-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--color-bg-public);
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 3px solid var(--primary-blue, var(--color-navy-900));
+}
+
+.respark-step-num {
+  width: 28px;
+  height: 28px;
+  background: var(--primary-blue, var(--color-navy-900));
+  color: var(--color-text-inverse);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.respark-step-content strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--primary-blue, var(--color-navy-900));
+  margin-bottom: 2px;
+}
+
+.respark-step-content span {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Call to Action Bar (Respark Bottom Box) */
+.respark-cta-box {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  border-radius: 16px;
+  padding: 40px 35px;
+  color: var(--color-text-inverse);
+  border-left: 6px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.16);
+}
+
+.respark-cta-content h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-text-inverse);
+  margin: 0 0 8px 0;
+}
+
+.respark-cta-content p {
+  color: var(--color-border-strong);
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 650px;
+  line-height: 1.6;
+}
+
+.respark-cta-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.respark-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  background: linear-gradient(135deg, var(--color-accent, var(--color-accent)), var(--color-warning));
+  border: 1px solid var(--color-warning);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.respark-cta-primary:hover {
+  background: linear-gradient(135deg, var(--color-warning), var(--color-warning-icon));
+  transform: translateY(-2px);
+}
+
+.respark-cta-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.respark-cta-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-accent-bright);
+}
+
+@media (max-width: 1024px) {
+  .respark-counters-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .respark-coe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .respark-ipr-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .respark-headline {
+    font-size: 1.55rem;
+  }
+
+  .respark-hero-banner {
+    padding: 30px 20px;
+  }
+
+  .respark-counters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .respark-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .respark-coe-grid {
+    grid-template-columns: 1fr;
+  }
+}

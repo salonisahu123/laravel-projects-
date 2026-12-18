@@ -1,0 +1,234 @@
+/* ==========================================================================
+   GLOBAL UNIFIED TYPOGRAPHY & INTERACTIVE POLISH SYSTEM
+   Loaded after all page-specific stylesheets in layouts/app.blade.php
+   so Headings (h1–h6), Subheadings, Body Copy, and Interactive States
+   stay 100% consistent across every public page via :root tokens.
+   ========================================================================== */
+
+/* 1. Base Heading Font Family & Leading Contract */
+h1, h2, h3, h4, h5, h6,
+.banner-title,
+.section-heading,
+.srgi-section-title,
+.club-banner-heading,
+.club-sec-heading {
+  font-family: var(--font-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+/* 2. H1 — Hero & Page Banner Titles */
+h1,
+.page-banner-content h1,
+.banner-title,
+.srgi-clubs-hero__content h1,
+.club-banner-heading,
+.life-at-srgi-page .srgi-hero__title,
+.stanford-hero-title,
+.hero-slider .slide-title,
+.home-cse-page .hero-slider .slide-title {
+  font-size: var(--fs-h1) !important;
+  font-weight: var(--fw-extrabold) !important;
+  line-height: var(--lh-tight) !important;
+}
+
+/* 3. H2 — Main Section Headings Across Entire Website */
+h2,
+.section-header h2,
+.section-heading,
+.sec-title h2,
+.srgi-section-title,
+.bg-title,
+.research-hero-title,
+.home-cse-page .research-hero-title,
+.chairman-message-content h2,
+.director-message-content h2,
+.news-events-header h2,
+.home-cse-page .news-events-header h2,
+.welcome-box h2,
+.top-recruiters-title,
+.srgi-clubs-directory__header h2,
+.club-sec-heading,
+.life-at-srgi-page .srgi-section-title,
+.life-at-srgi-page .srgi-feature-heading h2,
+.life-at-srgi-page .srgi-cta h2,
+.stanford-chapter-title,
+.stanford-statement-headline,
+.stanford-cta-title,
+.stanford-about-title,
+.video-image-wrapper .section-heading {
+  font-size: var(--fs-h2) !important;
+  font-weight: var(--fw-extrabold) !important;
+  line-height: var(--lh-tight) !important;
+}
+
+/* 4. H3 — Card Headings & Sub-Section Titles */
+h3,
+.pg-card h3,
+.pg-card h4,
+.action-card h3,
+.why-ref-title,
+.home-cse-page .why-ref-title,
+.course-card-body h3,
+.lab-card-content h3,
+.approval-details h3,
+.pillar-content-box h3,
+.faculty-card-name,
+.campus-card-info h3,
+.event-info h3,
+.home-cse-page .event-info h3,
+.testimonial-card .student-name,
+.home-cse-page .testimonial-card .student-name,
+.recruiters-box-header h3,
+.chairman-details h3,
+.director-details h3,
+.srgi-club-card__details h2,
+.club-highlight-title,
+.club-pillar-title,
+.ri-title,
+.srgi-fac-card h4,
+.srgi-lab-body h4,
+.srgi-why-body h4,
+.srgi-prog-title,
+.srgi-facil-body h4,
+.life-at-srgi-page .srgi-event-box h3,
+.life-at-srgi-page .srgi-highlight-card h3,
+.life-at-srgi-page .srgi-card-title,
+.stanford-home-feature-card h3,
+.stanford-infra-content h4,
+.gallery-caption h4,
+.notice-board-header h3 {
+  font-size: var(--fs-h3) !important;
+  font-weight: var(--fw-bold) !important;
+  line-height: var(--lh-snug) !important;
+}
+
+/* 5. H4, H5, H6 — Minor Headings & Structural Labels */
+h4:not(.strength-label):not(.gallery-caption h4):not(.pg-card h4):not(.srgi-fac-card h4):not(.srgi-lab-body h4):not(.srgi-why-body h4):not(.srgi-facil-body h4):not(.stanford-infra-content h4) {
+  font-size: var(--fs-h4) !important;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug) !important;
+}
+
+h5 {
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+h6 {
+  font-size: var(--fs-h6);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+/* 6. Subheadings — Consistent Scale, Weight & Style Site-Wide */
+.section-subtitle,
+.hero-sub,
+.card-subtitle,
+.section-header p,
+.home-cse-page .section-header p,
+.why-lead-desc,
+.home-cse-page .why-lead-desc,
+.srgi-section-description,
+.srgi-clubs-directory__header p,
+.club-banner-desc {
+  font-family: var(--font-sans);
+  font-size: var(--fs-subtitle) !important;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+}
+
+/* 7. Body & Paragraph Text — Identical Size & Reading Comfort Site-Wide */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--color-text-body);
+}
+
+body p:not(.footer-brand-desc):not(.footer-bottom-bar p):not(.slide-subtitle):not(.designation):not(.institution):not(.signoff):not(.sig-name):not(.sig-title):not(.srgi-clubs-eyebrow):not(.life-at-srgi-page .srgi-hero__eyebrow):not(.faculty-card-body p):not(.stat-item p):not(.db-card p):not(.section-header p):not(.why-lead-desc):not(.srgi-clubs-directory__header p):not(.club-banner-desc),
+.page-section p,
+.recruiters-box-header p,
+.bg-para,
+.message-body p,
+.slide-desc,
+.research-hero-desc,
+.home-cse-page .research-hero-desc,
+.ri-desc,
+.why-ref-desc,
+.home-cse-page .why-ref-desc,
+.course-duration,
+.lab-card-content p,
+.event-info p,
+.home-cse-page .event-info p,
+.testimonial-card .testimonial-quote,
+.home-cse-page .testimonial-card .testimonial-quote,
+.action-card p,
+.pg-intro p,
+.pg-card p,
+.welcome-box p,
+.banner-desc,
+.srgi-clubs-hero__description,
+.club-overview-p,
+.club-highlight-desc,
+.club-pillar-bullet-list li,
+.club-pillar-bullet-list li span,
+.club-objectives-list li,
+.life-at-srgi-page .srgi-section-description,
+.life-at-srgi-page .srgi-feature-heading p,
+.life-at-srgi-page .srgi-highlight-card p,
+.life-at-srgi-page .srgi-card-subtitle,
+.life-at-srgi-page .srgi-cta p,
+.life-at-srgi-page .srgi-event-box p,
+.stanford-statement-body,
+.stanford-prose-para,
+.stanford-home-lead-text,
+.stanford-home-feature-card p,
+.stanford-infra-content p,
+.stanford-cta-desc,
+.srgi-about-text-card p,
+.srgi-lead-text,
+.srgi-why-body p,
+.srgi-lab-body p,
+.srgi-fac-card p,
+.srgi-facil-body p,
+.srgi-testi-quote,
+.srgi-contact-detail p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body) !important;
+  line-height: var(--lh-normal) !important;
+}
+
+/* Prevent awkward hyphenation & stretched spacing inside narrow cards */
+.why-ref-desc,
+.section-header p,
+.why-lead-desc,
+.action-card p,
+.pg-card p,
+.lab-card-content p,
+.event-info p,
+.testimonial-card .testimonial-quote,
+.srgi-clubs-directory__header p,
+.club-highlight-desc,
+.stanford-infra-content p {
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  word-break: normal !important;
+}
+
+.testimonial-card .testimonial-quote {
+  text-align: center !important;
+}
+
+/* 8. Consistent Smooth Interactive Feedback Across Buttons, Links & Cards */
+a,
+button,
+.btn,
+[role="button"] {
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-base), transform var(--transition-fast);
+}
+
+button:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}

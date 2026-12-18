@@ -1,0 +1,449 @@
+/* ==========================================================================
+   SCOPED CONTACT US PAGE STYLES (CSE REFERENCE UI FOR SRGI PHARMACY)
+   Theme: Royal Navy (var(--color-navy-900) / var(--color-navy-700)) & Pharmacy Logo Crest Gold (var(--color-accent) / var(--color-warning))
+   ========================================================================== */
+
+:root {
+  --sage-crimson: var(--color-accent-hover);
+  --sage-crimson-dark: var(--color-warning-icon);
+  --sage-gold: var(--color-accent);
+  --sage-navy: var(--color-navy-900);
+  --sage-text-dark: var(--color-text-body);
+  --sage-text-muted: var(--color-text-muted);
+  --sage-border: var(--color-border-strong);
+  --sage-bg-light: var(--color-bg-public);
+}
+
+.page-banner {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  color: var(--color-text-inverse);
+  border-bottom: 3px solid var(--color-accent-warm);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+  padding: clamp(44px, 5vw, 64px) 0;
+  text-align: left;
+}
+
+.page-banner::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -100px;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.banner-title {
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  margin: 0;
+}
+
+.banner-subtitle {
+  color: var(--color-accent-bright);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.banner-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.banner-breadcrumb a {
+  color: var(--color-accent-bright);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.banner-breadcrumb a:hover {
+  color: var(--color-text-inverse);
+  text-decoration: underline;
+}
+
+/* Page Section Container */
+.sage-contact-section {
+  padding: 36px 0 60px;
+  background-color: var(--color-bg-public);
+}
+
+/* 2-Column Equal-Height Balanced Grid */
+.sage-contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: 2 DETAILS (TABLE FORM) + CAMPUS MAP
+   ========================================================================== */
+.sage-contact-details {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+.sage-cards-row {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 16px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.sage-info-card {
+  padding: 18px 20px;
+  border: 1px solid var(--sage-border);
+  border-radius: 8px;
+  background: var(--color-bg-surface);
+  transition: all var(--transition-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.sage-info-card:hover {
+  box-shadow: 0 6px 18px rgba(240, 187, 11, 0.14);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.text-contect {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--sage-navy);
+  margin-top: 0;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-accent-amber-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.text-contect i {
+  font-size: 1rem;
+  color: var(--color-accent-hover);
+}
+
+/* Tabular Contact Table */
+.tabular-contact-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabular-contact-table tr {
+  border-bottom: 1px solid var(--color-bg-muted);
+}
+
+.tabular-contact-table tr:last-child {
+  border-bottom: none;
+}
+
+.tabular-contact-table td {
+  padding: 6px 2px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.tabular-contact-table td:first-child {
+  width: 1%;
+  padding-right: 10px;
+  color: var(--sage-navy);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabular-contact-table td:last-child {
+  color: var(--color-text-slate);
+}
+
+.tabular-contact-table td a {
+  color: var(--color-warning-icon);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-base);
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+
+.tabular-contact-table td a:hover {
+  color: var(--sage-navy);
+  text-decoration: underline;
+}
+
+/* Campus Address Pill inside left column */
+.sage-address-strip {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--sage-border);
+  border-left: 4px solid var(--sage-navy);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--color-text-slate);
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.sage-address-strip i {
+  color: var(--color-accent-hover);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Campus Map Card */
+.sage-map-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--sage-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  background: var(--color-bg-surface);
+  box-sizing: border-box;
+}
+
+.map-card-header {
+  padding: 10px 16px;
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.map-card-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sage-navy);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.map-card-header a {
+  color: var(--color-warning-icon);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.map-card-header a:hover {
+  text-decoration: underline;
+}
+
+.map-frame-box {
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+}
+
+.map-frame-box iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: SAGE STYLE CONTACT US FORM (.bg-contact-90)
+   ========================================================================== */
+.sage-contact-form-col {
+  height: 100%;
+}
+
+.bg-contact-90 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-surface);
+  border-radius: 10px;
+  border: 1px solid var(--sage-border);
+  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.07);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.form-header-sage {
+  background: linear-gradient(135deg, var(--color-navy-900), var(--color-navy-700));
+  color: var(--color-text-inverse);
+  padding: 14px 20px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.form-header-sage::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sage-gold), var(--color-warning-light));
+}
+
+.form-header-sage h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text-inverse);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-body-sage {
+  padding: 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.form-group-sage {
+  margin-bottom: 13px;
+}
+
+.form-group-sage label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sage-navy);
+  margin-bottom: 5px;
+}
+
+.form-group-sage label span {
+  color: var(--color-warning);
+}
+
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon-wrapper i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+  font-size: 0.9rem;
+  pointer-events: none;
+  transition: color var(--transition-base);
+}
+
+.input-icon-wrapper.textarea-icon i {
+  top: 14px;
+  transform: none;
+}
+
+.form-control-sage {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  font-size: 0.9rem;
+  color: var(--sage-text-dark);
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  transition: all var(--transition-base);
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.form-control-sage:focus {
+  outline: none;
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(240, 187, 11, 0.16);
+}
+
+.input-icon-wrapper:focus-within i {
+  color: var(--color-accent-hover);
+}
+
+textarea.form-control-sage {
+  height: 82px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.btn-sage-submit {
+  width: 100%;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-warning));
+  color: var(--color-text-inverse);
+  font-size: 0.96rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-base);
+  box-shadow: 0 3px 10px rgba(240, 187, 11, 0.28);
+  margin-top: 6px;
+}
+
+.btn-sage-submit:hover {
+  background: linear-gradient(135deg, var(--color-warning), var(--color-warning-icon));
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(240, 187, 11, 0.36);
+}
+
+.btn-sage-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+  .sage-contact-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .sage-cards-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .map-frame-box,
+  .map-frame-box iframe {
+    min-height: 260px;
+  }
+}

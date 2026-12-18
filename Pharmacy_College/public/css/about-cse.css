@@ -1,0 +1,1019 @@
+/* ==========================================================================
+   SCOPED ENHANCED STYLES FOR ABOUT US PAGE (CSE REFERENCE UI)
+   Theme: Royal Navy Blue (var(--color-navy-850) / var(--color-navy-700)) & Pharmacy Logo Gold (var(--color-accent))
+   ========================================================================== */
+
+.page-banner {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  color: var(--color-text-inverse);
+  border-bottom: 3px solid var(--color-accent-warm);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+  padding: clamp(44px, 5vw, 64px) 0;
+  text-align: left;
+}
+
+.page-banner::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -100px;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.banner-title {
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  margin: 0;
+}
+
+.banner-subtitle {
+  color: var(--color-accent-bright);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.banner-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.banner-breadcrumb a {
+  color: var(--color-accent-bright);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.banner-breadcrumb a:hover {
+  color: var(--color-text-inverse);
+  text-decoration: underline;
+}
+
+.about-hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  background: rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(8px);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Page Wrapper */
+.about-page-wrapper {
+  background-color: var(--color-bg-public);
+  padding: 50px 0 70px;
+}
+
+/* 2. Top Overview: Balanced Text & Full-Height Matching Image */
+.about-overview-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+  margin-bottom: 50px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 38px 40px;
+  box-shadow: 0 4px 20px rgba(10, 37, 64, 0.05);
+}
+
+.about-image-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.about-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 37, 64, 0.08);
+  color: var(--color-navy-850);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.about-overview-heading {
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-weight: 800;
+  color: var(--color-navy-850);
+  line-height: 1.3;
+  margin: 0 0 16px;
+}
+
+.about-lead-p {
+  font-size: 0.95rem;
+  color: var(--color-text-slate);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.about-body-p {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+/* Sleek Callout Box with Crest Gold Left Border */
+.about-callout-box {
+  display: flex;
+  gap: 16px;
+  background: var(--color-warning-tint);
+  border: 1px solid var(--color-accent-amber-soft);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  margin: 18px 0;
+  box-shadow: 0 2px 8px rgba(240, 187, 11, 0.08);
+}
+
+.callout-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(240, 187, 11, 0.16);
+  color: var(--color-warning-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.callout-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy-850);
+  margin: 0 0 4px;
+}
+
+.callout-desc {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* 2-Column Checklist */
+.about-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+  margin-top: 18px;
+}
+
+.about-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-body);
+}
+
+.checklist-icon {
+  color: var(--color-accent-hover);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* Right-Side Image Card (Fills Full Content Height) */
+.about-image-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(10, 37, 64, 0.12);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+  display: flex;
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.about-image-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(10, 37, 64, 0.16);
+}
+
+.about-featured-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  border-radius: 14px;
+  transition: transform 0.4s ease;
+}
+
+.about-image-card:hover .about-featured-img {
+  transform: scale(1.02);
+}
+
+/* 3. Key Highlights / Stats Strip */
+.about-stats-strip {
+  background: var(--color-navy-850);
+  border-radius: 14px;
+  padding: 26px 36px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 50px;
+  box-shadow: 0 8px 25px rgba(10, 37, 64, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-stats-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light), var(--color-accent));
+}
+
+.stat-strip-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(240, 187, 11, 0.16);
+  border: 1px solid rgba(240, 187, 11, 0.4);
+  color: var(--color-accent-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.about-stats-strip .stat-number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-text-inverse);
+  line-height: 1.1;
+  font-family: var(--font-heading);
+}
+
+.about-stats-strip .stat-accent {
+  color: var(--color-accent);
+  font-weight: 800;
+  margin-left: 2px;
+}
+
+.about-stats-strip .stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-border-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-top: 3px;
+}
+
+/* 4. Heritage & Campus Cards */
+.about-dual-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 55px;
+}
+
+.about-dual-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-navy-850);
+  border-radius: 14px;
+  padding: 32px 34px;
+  box-shadow: 0 4px 18px rgba(10, 37, 64, 0.05);
+  transition: all 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.about-dual-card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--color-accent);
+  box-shadow: 0 14px 30px rgba(10, 37, 64, 0.1);
+}
+
+.dual-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dual-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(10, 37, 64, 0.08);
+  color: var(--color-navy-850);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  transition: all var(--transition-base);
+}
+
+.about-dual-card:hover .dual-icon-box {
+  background: rgba(240, 187, 11, 0.16);
+  color: var(--color-warning-icon);
+}
+
+.dual-card-subtitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-warning-icon);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.dual-card-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-navy-850);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.dual-card-body p {
+  font-size: 0.91rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.dual-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Scoped Leadership Cards in CSE Theme */
+.about-leadership-section {
+  margin-bottom: 60px;
+}
+
+.about-leadership-section .leadership-card-row {
+  border-top: 4px solid var(--color-navy-850);
+  border-radius: 16px;
+  margin-bottom: 28px;
+  transition: all 0.28s ease;
+}
+
+.about-leadership-section .leadership-card-row:last-child {
+  margin-bottom: 0;
+}
+
+.about-leadership-section .leadership-card-row:hover {
+  border-top-color: var(--color-accent);
+}
+
+.about-leadership-section .leadership-role {
+  color: var(--color-warning-icon);
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.about-leadership-section .leadership-quote-icon {
+  color: rgba(240, 187, 11, 0.25);
+}
+
+/* 5. World-Class Infrastructure Section (3-Column) */
+.about-infra-section {
+  margin-bottom: 60px;
+}
+
+.about-section-header-center {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-section-tag {
+  display: inline-block;
+  color: var(--color-warning-icon);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.about-section-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  color: var(--color-navy-850);
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+}
+
+.about-section-title-bar {
+  width: 55px;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 0 auto 12px;
+  border-radius: 2px;
+}
+
+.about-section-subtitle-text {
+  font-size: 0.93rem;
+  color: var(--color-text-muted);
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.about-infra-3col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.about-facility-card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(10, 37, 64, 0.05);
+  transition: all 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-facility-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(10, 37, 64, 0.1);
+  border-color: var(--color-border-strong);
+}
+
+.facility-img-wrap {
+  width: 100%;
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-navy-850);
+}
+
+.facility-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.about-facility-card:hover .facility-img {
+  transform: scale(1.05);
+}
+
+.facility-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(10, 37, 64, 0.85);
+  backdrop-filter: blur(4px);
+  color: var(--color-text-inverse);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.facility-card-body {
+  padding: 22px 22px 24px;
+  border-top: 3px solid var(--color-accent);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.facility-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-navy-850);
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.facility-desc {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 6. Philosophy Quote Banner */
+.about-philosophy-box {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-navy-850);
+  border-radius: 14px;
+  padding: 36px 42px;
+  margin-bottom: 55px;
+  position: relative;
+  box-shadow: 0 4px 18px rgba(10, 37, 64, 0.05);
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.philosophy-quote-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(240, 187, 11, 0.16);
+  color: var(--color-warning-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.philosophy-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-warning-icon);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.philosophy-heading {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-navy-850);
+  margin: 0 0 12px;
+}
+
+.philosophy-lead {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-text-body);
+  line-height: 1.65;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.philosophy-sub {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 7. Student Life Section */
+.about-studentlife-wrapper {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 60px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 4px 20px rgba(10, 37, 64, 0.05);
+}
+
+.studentlife-heading-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.studentlife-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(240, 187, 11, 0.16);
+  color: var(--color-warning-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.studentlife-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-warning-icon);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.studentlife-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-navy-850);
+  margin: 0;
+}
+
+.studentlife-desc {
+  font-size: 0.91rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.studentlife-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+}
+
+.studentlife-pill {
+  background: var(--color-bg-public);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-slate);
+  transition: all var(--transition-base);
+}
+
+.studentlife-pill i {
+  color: var(--color-accent-hover);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.studentlife-pill:hover {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border-strong);
+  transform: translateX(3px);
+}
+
+.studentlife-showcase-card {
+  position: relative;
+  height: 380px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(10, 37, 64, 0.1);
+  background: var(--color-navy-850);
+}
+
+.studentlife-showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.studentlife-showcase-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 37, 64, 0.95) 0%, rgba(10, 37, 64, 0.35) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  border-left: 4px solid var(--color-accent);
+  margin: 14px;
+  border-radius: 0 8px 8px 0;
+}
+
+.showcase-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--color-accent);
+  color: var(--color-navy-850);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  width: fit-content;
+}
+
+.showcase-card-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--color-text-inverse);
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.showcase-card-desc {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* 8. Why Choose SRGI (Numbered Grid) */
+.about-why-section {
+  margin-bottom: 60px;
+}
+
+.about-why-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.why-card-item {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+  transition: all var(--transition-base);
+}
+
+.why-card-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(10, 37, 64, 0.08);
+  border-color: var(--color-border-strong);
+}
+
+.why-card-number {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-navy-850);
+  color: var(--color-text-inverse);
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  transition: all var(--transition-base);
+}
+
+.why-card-item:hover .why-card-number {
+  background: var(--color-accent);
+  color: var(--color-navy-850);
+}
+
+.why-card-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--color-navy-850);
+  margin: 0 0 4px;
+  line-height: 1.35;
+}
+
+.why-card-text {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* 9. Vision & Future CTA Card */
+.about-cta-vision-box {
+  background: linear-gradient(135deg, var(--color-navy-850) 0%, var(--color-navy-700) 100%);
+  border-radius: 16px;
+  padding: 45px 50px;
+  color: var(--color-text-inverse);
+  position: relative;
+  overflow: hidden;
+  border-left: 6px solid var(--color-accent);
+  box-shadow: 0 12px 32px rgba(10, 37, 64, 0.18);
+}
+
+.about-cta-vision-box::after {
+  content: '';
+  position: absolute;
+  right: -80px;
+  bottom: -100px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 187, 11, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-vision-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+}
+
+.cta-vision-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(240, 187, 11, 0.22);
+  border: 1px solid rgba(240, 187, 11, 0.45);
+  color: var(--color-accent-bright);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.cta-vision-heading {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
+  color: var(--color-text-inverse);
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+
+.cta-vision-body {
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
+  margin-bottom: 26px;
+}
+
+.cta-vision-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-cta-crimson {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-warning));
+  color: var(--color-text-inverse);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(240, 187, 11, 0.35);
+  transition: all var(--transition-base);
+  border: 1.5px solid var(--color-warning);
+}
+
+.btn-cta-crimson:hover {
+  background: linear-gradient(135deg, var(--color-warning), var(--color-warning-icon));
+  border-color: var(--color-warning-icon);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(240, 187, 11, 0.45);
+}
+
+.btn-cta-outline {
+  background: transparent;
+  color: var(--color-text-inverse);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  transition: all var(--transition-base);
+}
+
+.btn-cta-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-bg-surface);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Mobile & Tablet)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .about-overview-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 30px 24px;
+  }
+  .about-image-col {
+    height: auto;
+  }
+  .about-image-card {
+    height: auto;
+    min-height: 300px;
+  }
+  .about-featured-img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .about-stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 22px 24px;
+  }
+  .about-infra-3col-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-why-grid-12 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-studentlife-wrapper {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+  }
+  .studentlife-showcase-card {
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-dual-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-infra-3col-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-why-grid-12 {
+    grid-template-columns: 1fr;
+  }
+  .about-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+  .studentlife-pills-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-stats-strip {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .about-philosophy-box {
+    flex-direction: column;
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .about-cta-vision-box {
+    padding: 30px 20px;
+  }
+  .cta-vision-buttons {
+    flex-direction: column;
+  }
+  .btn-cta-crimson, .btn-cta-outline {
+    width: 100%;
+    justify-content: center;
+  }
+}

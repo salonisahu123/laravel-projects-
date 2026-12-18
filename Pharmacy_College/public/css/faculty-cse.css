@@ -1,0 +1,414 @@
+/* ==========================================================================
+   SCOPED FACULTY & STAFF DIRECTORY STYLES (CSE REFERENCE UI FOR SRGI PHARMACY)
+   Theme: Royal Navy (var(--color-navy-900) / var(--color-primary-royal)) & Pharmacy Logo Gold Bordered Cards (var(--color-accent))
+   ========================================================================== */
+
+.page-banner {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  color: var(--color-text-inverse);
+  border-bottom: 3px solid var(--color-accent-warm);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+  padding: clamp(44px, 5vw, 64px) 0;
+  text-align: left;
+}
+
+.page-banner::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -100px;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.12) 0%, rgba(255, 255, 255, 0.03) 60%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.banner-title {
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  margin: 0;
+}
+
+.banner-subtitle {
+  color: var(--color-accent-bright);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.banner-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.banner-breadcrumb a {
+  color: var(--color-accent-bright);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+.banner-breadcrumb a:hover {
+  color: var(--color-text-inverse);
+  text-decoration: underline;
+}
+
+.about-hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  background: rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(8px);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.faculty-directory-section {
+  background: var(--color-bg-public);
+  padding: 44px 0 65px;
+}
+
+/* Search & Filter Toolbar */
+.faculty-search-filter-wrapper {
+  background: var(--color-bg-surface);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px rgba(10, 37, 64, 0.05);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faculty-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.faculty-filter-btn {
+  padding: 6px 14px;
+  background: var(--color-bg-surface);
+  color: var(--color-navy-900);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.faculty-filter-btn:hover,
+.faculty-filter-btn.active {
+  background: var(--color-primary-royal);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary-royal);
+  box-shadow: 0 6px 20px rgba(13, 71, 161, 0.25);
+  transform: translateY(-2px);
+}
+
+.faculty-filter-btn .faculty-count-badge {
+  background: rgba(13, 71, 161, 0.1);
+  color: var(--color-primary-royal);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.faculty-filter-btn:hover .faculty-count-badge,
+.faculty-filter-btn.active .faculty-count-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-text-inverse);
+}
+
+/* CSE 4-Column Compact Faculty Card Grid */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.faculty-card {
+  background: var(--color-bg-surface);
+  border-radius: 12px;
+  border: 1.5px solid var(--color-accent);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.faculty-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(240, 187, 11, 0.22);
+  border-color: var(--color-accent-hover);
+}
+
+/* Portrait Image / Avatar Box */
+.faculty-card-img-box {
+  height: 210px;
+  background: var(--color-bg-muted);
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.faculty-card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.faculty-card:hover .faculty-card-img-box img {
+  transform: scale(1.05);
+}
+
+.faculty-card-img-box .faculty-role-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: auto;
+  max-width: calc(100% - 20px);
+  z-index: 5;
+  color: var(--color-text-inverse);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  display: inline-block;
+  line-height: 1.35;
+}
+
+/* Dignified Academic Avatar Fallback */
+.faculty-placeholder-avatar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.faculty-placeholder-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.f-avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: transform var(--transition-slow);
+}
+
+.faculty-card:hover .f-avatar-circle {
+  transform: scale(1.08);
+}
+
+.f-avatar-dept-tag {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Clean Card Body (Name, Subtitle & View Profile Pill Button) */
+.faculty-card-body {
+  padding: 13px 14px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-bg-muted);
+}
+
+.faculty-card-name {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin: 0 0 3px;
+  line-height: 1.28;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: color var(--transition-base);
+}
+
+.faculty-card:hover .faculty-card-name {
+  color: var(--color-warning-icon);
+}
+
+.faculty-card-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 11px;
+  text-align: center;
+}
+
+.faculty-card-btn-group {
+  display: flex;
+  gap: 7px;
+  width: 100%;
+  align-items: center;
+}
+
+.faculty-card-btn {
+  flex: 1;
+  width: 100%;
+  padding: 7px 12px;
+  background: var(--color-bg-public);
+  color: var(--color-navy-900);
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-sizing: border-box;
+}
+
+.faculty-card-btn i {
+  font-size: 0.78rem;
+  transition: transform var(--transition-base);
+}
+
+.faculty-card:hover .faculty-card-btn {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-warning));
+  border-color: var(--color-warning);
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 14px rgba(240, 187, 11, 0.28);
+}
+
+.faculty-card:hover .faculty-card-btn i {
+  transform: translateX(4px);
+}
+
+.faculty-card-btn-outline {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  background: var(--color-bg-public);
+  color: var(--color-navy-900);
+  border: 1.5px solid var(--color-border);
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.faculty-card-btn-outline:hover {
+  background: var(--color-navy-900);
+  border-color: var(--color-navy-900);
+  color: var(--color-text-inverse);
+}
+
+.faculty-directory-section .support-staff-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 22px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.faculty-cta-banner {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  border-radius: 16px;
+  padding: 32px 36px;
+  color: var(--color-text-inverse);
+  border-left: 5px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  box-shadow: 0 10px 28px rgba(10, 37, 64, 0.14);
+}

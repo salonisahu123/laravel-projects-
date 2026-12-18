@@ -1,0 +1,268 @@
+/* ==========================================================================
+   SR GROUP OF INSTITUTIONS (COLLEGE OF PHARMACY), JHANSI
+   MASTER DESIGN TOKENS & TYPOGRAPHY FOUNDATION
+   Single source of truth for colors, typography, spacing, radii & motion.
+   Loaded first across public layouts, admin ERP layouts, auth & print views.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Playball&display=swap');
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. BRAND & INTERACTIVE PALETTE
+     ------------------------------------------------------------------------ */
+  --color-primary: #163974;            /* Official Royal Blue */
+  --color-primary-royal: #0d47a1;      /* Deep Academic Royal Blue */
+  --color-primary-dark: #0d244c;       /* Deep Midnight Navy */
+  --color-primary-darker: #0b1f42;     /* Sidebar Header Deep Navy */
+  --color-primary-hover: #102b59;      /* Interactive Hover Blue */
+  --color-primary-bright: #1e4b96;     /* Hero Gradient Accent Blue */
+  --color-primary-vivid: #1d4ed8;      /* Vivid Accent Blue */
+  --color-primary-light: #e8f0fe;      /* Soft Blue Tint */
+  --color-primary-soft: rgba(22, 57, 116, 0.14);
+
+  /* Navy Surface & Hero Gradient Scale */
+  --color-navy-950: #071e3d;           /* Deepest Topbar & Hero Base */
+  --color-navy-900: #0b2545;           /* Executive Banner / Dark Card Base */
+  --color-navy-850: #0a2540;           /* Crisp Dark Navy Ink / Marquee Bg */
+  --color-navy-800: #0a1e3f;           /* Deep Navy Section Surface */
+  --color-navy-700: #153e70;           /* Banner Secondary Gradient Stop */
+  --color-navy-mid: #0d3b66;           /* Topbar Secondary Gradient Stop */
+
+  /* Secondary Pharmacy Emerald Scale */
+  --color-secondary: #16a34a;          /* Pharmacy Emerald Green */
+  --color-secondary-hover: #15803d;    /* Deep Emerald Hover */
+  --color-secondary-deep: #166534;     /* High-Contrast Forest Emerald */
+  --color-secondary-soft: #dcfce7;     /* Soft Emerald Tint */
+  --color-secondary-tint: #f0fdf4;     /* Ultra-Light Emerald Surface */
+
+  /* Brand Crest Gold & Warm Amber Accent Scale */
+  --color-accent: #f0bb0b;             /* Crest Gold */
+  --color-accent-hover: #d4a307;       /* Deep Gold Hover */
+  --color-accent-warm: #ffb300;        /* Warm Banner Border Gold */
+  --color-accent-bright: #ffd54f;      /* Bright Gold on Dark Surfaces */
+  --color-accent-light: #fde047;       /* Topbar Hover Gold */
+  --color-accent-soft: #fef9c3;        /* Soft Gold Tint */
+  --color-accent-amber-soft: #fde68a;  /* Amber Pill Border */
+
+  /* ------------------------------------------------------------------------
+     2. SURFACE, NEUTRAL & BORDER TOKENS
+     ------------------------------------------------------------------------ */
+  --color-bg-page: #f4f7fb;            /* Admin Dashboard Canvas */
+  --color-bg-public: #f8fafc;          /* Public Portal Canvas */
+  --color-bg-surface: #ffffff;         /* Cards, Popovers, Inputs */
+  --color-bg-subtle: #f8fafc;          /* Elevated Neutral Sub-surfaces */
+  --color-bg-muted: #f1f5f9;           /* Table Headers, Filter Bars */
+  --color-bg-tint-blue: #f4f8ff;       /* Unread Notification Row */
+  --color-bg-hover-blue: #eef4ff;      /* Subtle Interactive Highlight */
+  --color-bg-soft-indigo: #f0f4ff;     /* Soft Blue Wash */
+  --color-bg-dark: #0d244c;            /* Footer, Topbar, Dark Sections */
+  --color-black: #000000;              /* High-Contrast Print & Mask Stop */
+
+  --color-text-primary: #0f172a;       /* High-Emphasis Headings & Labels */
+  --color-text-navy: #0d244c;          /* Executive Dark Navy Copy */
+  --color-text-body: #1e293b;          /* Primary Readable Body Copy */
+  --color-text-slate: #334155;         /* Secondary Body / Strong Slate */
+  --color-text-secondary: #475569;     /* Secondary Labels & Subheadings */
+  --color-text-muted: #64748b;         /* Captions, Timestamps, Metadata */
+  --color-text-subtle: #94a3b8;        /* Placeholders & Empty Hints */
+  --color-text-inverse: #ffffff;       /* Text on Dark/Brand Surfaces */
+
+  --color-border: #e2e8f0;             /* Default Card & Table Borders */
+  --color-border-subtle: #f1f5f9;      /* Row Dividers */
+  --color-border-strong: #cbd5e1;      /* Form Controls & Outlined Buttons */
+  --color-border-info: #bfdbfe;        /* Info / Selected Highlight Border */
+
+  /* ------------------------------------------------------------------------
+     3. SEMANTIC STATUS & CATEGORY COLORS
+     ------------------------------------------------------------------------ */
+  --color-success: #16a34a;
+  --color-success-bright: #22c55e;
+  --color-success-mint: #86efac;
+  --color-success-light: #34d399;
+  --color-success-soft: #dcfce7;
+  --color-success-border: #bbf7d0;
+  --color-success-text: #15803d;
+  --color-whatsapp: #25d366;
+
+  --color-warning: #d97706;
+  --color-warning-strong: #eab308;
+  --color-warning-soft: #fef3c7;
+  --color-warning-light: #fef08a;
+  --color-warning-tint: #fefce8;
+  --color-warning-border: #fcd34d;
+  --color-warning-text: #92400e;
+  --color-warning-icon: #b45309;
+  --color-gold-dark: #a16207;
+
+  --color-danger: #dc2626;
+  --color-danger-bright: #ef4444;
+  --color-danger-soft: #fee2e2;
+  --color-danger-tint: #fff1f2;
+  --color-danger-border: #fca5a5;
+  --color-rose-border: #fecdd3;
+  --color-danger-text: #b91c1c;
+
+  --color-info: #2563eb;
+  --color-info-deep: #1e40af;
+  --color-info-soft: #eff6ff;
+  --color-info-tint: #dbeafe;
+  --color-info-sky: #e0f2fe;
+  --color-info-sky-bright: #0284c7;
+  --color-info-text: #0369a1;
+  --color-info-light-blue: #93c5fd;
+
+  --color-purple: #7c3aed;
+  --color-purple-bright: #8b5cf6;
+  --color-purple-soft: #f5f3ff;
+  --color-purple-border: #ddd6fe;
+
+  --color-orange: #ea580c;
+  --color-orange-soft: #fff7ed;
+  --color-orange-border: #fed7aa;
+
+  --color-teal: #0d9488;
+  --color-teal-dark: #0f766e;
+  --color-cyan: #06b6d4;
+  --color-pink-accent: #c2185b;
+
+  /* ------------------------------------------------------------------------
+     4. SHARED GRADIENTS
+     ------------------------------------------------------------------------ */
+  --gradient-topbar: linear-gradient(135deg, var(--color-navy-950) 0%, var(--color-navy-mid) 100%);
+  --gradient-navy: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  --gradient-brand: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--color-accent) 0%, var(--color-warning) 100%);
+  --gradient-gold-hover: linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning-icon) 100%);
+
+  /* ------------------------------------------------------------------------
+     5. TYPOGRAPHY SCALE (Change here to update fonts & scale globally)
+     ------------------------------------------------------------------------ */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-display: 'Playball', 'Brush Script MT', cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --fs-root-desktop: 17.5px;
+  --fs-root-tablet: 16.5px;
+  --fs-root-mobile: 15.5px;
+
+  --fs-h1: clamp(1.75rem, 2.3vw, 2.1rem);
+  --fs-h2: clamp(1.42rem, 1.8vw, 1.65rem);
+  --fs-h3: 1.03rem;
+  --fs-h4: 0.95rem;
+  --fs-h5: 0.9rem;
+  --fs-h6: 0.86rem;
+  --fs-subtitle: 0.94rem;
+  --fs-body: 0.86rem;                  /* Uniform compact readable body text */
+  --fs-body-sm: 0.82rem;               /* Secondary copy & table metadata */
+  --fs-caption: 0.78rem;               /* Badges, chips & compact labels */
+  --fs-kpi: 2.25rem;                   /* Executive KPI counter values */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --lh-tight: 1.2;
+  --lh-snug: 1.35;
+  --lh-normal: 1.6;
+  --lh-relaxed: 1.7;
+  --ls-heading: -0.01em;
+
+  /* ------------------------------------------------------------------------
+     6. SPACING, RADII, SHADOWS & TRANSITIONS
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;                  /* 4px */
+  --space-2: 0.5rem;                   /* 8px */
+  --space-3: 0.75rem;                  /* 12px */
+  --space-4: 1rem;                     /* 16px */
+  --space-5: 1.25rem;                  /* 20px */
+  --space-6: 1.5rem;                   /* 24px */
+  --space-8: 2rem;                     /* 32px */
+  --space-10: 2.5rem;                  /* 40px */
+  --space-12: 3rem;                    /* 48px */
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 16px rgba(22, 57, 116, 0.06);
+  --shadow-md: 0 8px 24px -4px rgba(22, 57, 116, 0.10);
+  --shadow-lg: 0 18px 40px -6px rgba(13, 36, 76, 0.20);
+  --shadow-xl: 0 20px 45px rgba(13, 36, 76, 0.28);
+  --focus-ring: 0 0 0 3px rgba(22, 57, 116, 0.18);
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --container-max: 1400px;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-header: 1030;
+  --z-modal: 1050;
+
+  /* ------------------------------------------------------------------------
+     7. LEGACY VARIABLE ALIASES (Backwards compatibility for all sheets)
+     ------------------------------------------------------------------------ */
+  --primary-blue: var(--color-primary);
+  --primary-dark: var(--color-primary-dark);
+  --primary-light: var(--color-primary-light);
+  --accent-gold: var(--color-accent);
+  --accent-gold-hover: var(--color-accent-hover);
+  --accent-yellow: var(--color-accent);
+  --accent-red: var(--color-accent);
+  --accent-red-hover: var(--color-accent-hover);
+  --secondary-green: var(--color-secondary);
+  --accent-green: var(--color-secondary);
+  --accent-green-hover: var(--color-secondary-hover);
+  --bg-light: var(--color-bg-page);
+  --bg-white: var(--color-bg-surface);
+  --bg-card: var(--color-bg-surface);
+  --bg-dark: var(--color-bg-dark);
+  --text-dark: var(--color-text-primary);
+  --text-slate: var(--color-text-body);
+  --text-muted: var(--color-text-secondary);
+  --text-light: var(--color-bg-public);
+  --font-body: var(--font-sans);
+  --transition-smooth: all var(--transition-slow);
+  --shadow-sm-legacy: var(--shadow-xs);
+  --border-radius-sm: 6px;
+  --border-radius-md: var(--radius-md);
+  --border-radius-lg: var(--radius-2xl);
+}
+
+/* Base Heading & Subheading Scale Contract */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+}
+
+/* Accessible Focus Ring & Reduced Motion Guard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

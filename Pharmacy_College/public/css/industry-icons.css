@@ -1,0 +1,62 @@
+/* ==========================================================================
+   INDUSTRY-STANDARD LUCIDE SVG ICON HOST & OPTICAL ALIGNMENT
+   Replaces heavy FontAwesome solid glyphs with crisp stroke SVG icons while
+   preserving layout classes, brand logos (.fa-brands), and dynamic hover CSS.
+   ========================================================================== */
+
+i.has-lucide-svg,
+span.has-lucide-svg {
+  font-style: normal !important;
+  font-family: inherit !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: -0.14em;
+  flex-shrink: 0;
+}
+
+.has-lucide-svg::before {
+  content: none !important;
+  display: none !important;
+}
+
+.has-lucide-svg > svg.lucide-svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Slightly cleaner optical weight for large feature/hero icons */
+.strength-icon .has-lucide-svg > svg.lucide-svg,
+.why-ref-icon .has-lucide-svg > svg.lucide-svg,
+.srm-prestige-icon > svg.lucide-svg,
+.srm-award-icon-badge .has-lucide-svg > svg.lucide-svg,
+.kpi-icon-circle .has-lucide-svg > svg.lucide-svg,
+.rbac-stat-icon .has-lucide-svg > svg.lucide-svg,
+.placement-stat-icon .has-lucide-svg > svg.lucide-svg {
+  stroke-width: 1.7;
+}
+
+/* Crisp compact action button icon weight */
+.btn .has-lucide-svg > svg.lucide-svg,
+.nav-icon-badge .has-lucide-svg > svg.lucide-svg,
+.badge .has-lucide-svg > svg.lucide-svg {
+  stroke-width: 2;
+}
+
+.lucide-spin > svg.lucide-svg {
+  animation: lucideSpin 1s linear infinite;
+}
+
+@keyframes lucideSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
